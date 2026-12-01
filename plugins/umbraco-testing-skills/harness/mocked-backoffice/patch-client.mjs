@@ -24,7 +24,18 @@ const MARKER = '.mocked-backoffice-patched.json';
 const log = (m) => console.log(`[mocked-backoffice] ${m}`);
 
 function normalizeEdits(entry) {
-	return entry.edits ?? [{ find: entry.find, replace: entry.replace }];
+	return entry.edits ?? [entry];
+}
+
+// An edit is either a single { find, replace } or { variants: [{ name, find, replace }, ...] }
+// for anchors whose shape differs across client versions — the first variant present wins.
+function resolveEdit(edit, content) {
+	if (!edit.variants) return content.includes(edit.find) ? edit : null;
+	return edit.variants.find((v) => content.includes(v.find)) ?? null;
+}
+
+function describeAnchors(edit) {
+	return (edit.variants ?? [edit]).map((v) => (v.name ? `[${v.name}]\n` : '') + v.find).join('\n---\n');
 }
 
 export function applyExternalExampleSupport(clientPath) {
@@ -49,14 +60,16 @@ export function applyExternalExampleSupport(clientPath) {
 			continue;
 		}
 
-		for (const { find, replace } of normalizeEdits(entry)) {
-			if (!content.includes(find)) {
+		for (const edit of normalizeEdits(entry)) {
+			const match = resolveEdit(edit, content);
+			if (!match) {
 				throw new Error(
 					`${entry.file}: injection anchor not found — the client version may differ from the ` +
-						`overlay in external-example-support.js. Update the anchor.\nAnchor:\n${find}`,
+						`overlay in external-example-support.mjs. Update the anchor.\nAnchor(s):\n${describeAnchors(edit)}`,
 				);
 			}
-			content = content.replace(find, replace);
+			if (match.name) log(`${entry.file}: using ${match.name}`);
+			content = content.replace(match.find, match.replace);
 		}
 
 		copyFileSync(filePath, `${filePath}.mocked-backoffice.bak`);

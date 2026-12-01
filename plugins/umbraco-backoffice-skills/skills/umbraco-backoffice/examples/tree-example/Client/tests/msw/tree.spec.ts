@@ -79,7 +79,7 @@ test.describe('Our Tree Extension (MSW Handlers)', () => {
     await page.waitForSelector('our-tree-workspace-editor', { timeout: 15000 });
 
     await expect(page.getByText('Tree Item Details')).toBeVisible({ timeout: 15000 });
-    await expect(page.getByText('Name')).toBeVisible({ timeout: 15000 });
-    await expect(page.getByText('ID')).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText('Name', { exact: true })).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText('ID', { exact: true })).toBeVisible({ timeout: 15000 });
   });
 });
