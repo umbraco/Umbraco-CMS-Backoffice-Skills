@@ -1,0 +1,57 @@
+name: Mocked-backoffice harness anchors
+
+# Early warning for upstream drift. The mocked-backoffice harness patches a stock Umbraco
+# client by exact find/replace on "anchor" lines (external-example-support.mjs). Upstream
+# refactors such as Umbraco-CMS #24149 and #24870 silently break those anchors, and nothing else
+# notices until a mocked suite runs against a newer client. This job downloads only the patched
+# client files for each relevant Umbraco-CMS ref (no clone, no npm), runs the real apply +
+# revert, and fails if any required ref no longer patches cleanly. It takes seconds.
+#
+# Scheduled runs only fire from the default branch, so the nightly run checks out BOTH
+# integration branches itself (dev → Umbraco 18 line, v17/dev → Umbraco 17 line). PRs check
+# their own head against the line their base branch targets.
+
+on:
+  schedule:
+    - cron: '30 2 * * *' # 02:30 UTC nightly (before validate-full)
+  pull_request:
+    branches: [dev, main, v17/dev, v17/main]
+    paths:
+      - 'plugins/umbraco-testing-skills/harness/**'
+      - '.github/workflows/harness-anchors.yml'
+      - '.github/workflows/validate-full.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  anchors:
+    name: Anchors (Umbraco ${{ matrix.line }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(github.event_name == 'pull_request' && (startsWith(github.base_ref, 'v17/') && '[{"line":"17","ref":""}]' || '[{"line":"18","ref":""}]') || '[{"line":"18","ref":"dev"},{"line":"17","ref":"v17/dev"}]') }}
+    steps:
+      - name: Checkout skills repo
+        uses: actions/checkout@v4
+        with:
+          # Empty ref = the event's own commit (the PR head).
+          ref: ${{ matrix.ref }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check harness anchors against Umbraco-CMS
+        working-directory: plugins/umbraco-testing-skills/harness/mocked-backoffice
+        run: |
+          # The stock client validate-full pins for this line also has to keep working.
+          pinned=$(grep -oE "client_ref \|\| '[^']+'" "$GITHUB_WORKSPACE/.github/workflows/validate-full.yml" | grep -oE "release-[0-9.]+[^']*" || true)
+          args=(--line "${{ matrix.line }}" --advisory main)
+          if [ -n "$pinned" ]; then args+=(--ref "$pinned"); fi
+          # Required: vNN/dev + latest release-NN.* stable/prerelease tags + the pinned client.
+          # Advisory: Umbraco-CMS main (next major), reported but never failing the run.
+          node check-anchors.mjs "${args[@]}"

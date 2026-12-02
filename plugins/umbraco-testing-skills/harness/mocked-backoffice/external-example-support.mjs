@@ -17,14 +17,23 @@
 // --- index.ts: example injector (relative unchanged; absolute served via Vite /@fs/) ---
 // The injector's shape differs by client version, so this entry lists anchor VARIANTS and
 // patch-client.mjs applies the first one whose `find` is present:
-// - multi-example: Umbraco-CMS #24149 (Nov 2026, on `main` + `v17/dev`) replaced the single
-//   VITE_EXAMPLE_PATH import with getExamplePaths() + Promise.allSettled(examplePaths.map(...)).
-// - single-example: the original injector in released 17.x / 18.0.x clients.
+// - multi-example + bare url: Umbraco-CMS #24870 (01-12-2026) builds the import specifier in a
+//   `url` variable first so esbuild's dependency scan doesn't expand it into a glob. Keep it a
+//   bare variable when patching.
+// - multi-example: Umbraco-CMS #24149 (20-11-2026, on `main` + `v18/dev` + `v17/dev`) replaced the
+//   single VITE_EXAMPLE_PATH import with getExamplePaths() + Promise.allSettled(examplePaths.map(...)).
+// - single-example: the original injector in released 17.x / 18.x clients.
+// check-anchors.mjs (run nightly in CI) reports when none of these match a current client.
 export const INDEX_TS = {
 	file: 'index.ts',
 	// Marker proving support is already present (WIP branch or a previous patch).
 	marker: '/@fs',
 	variants: [
+		{
+			name: 'multi-example injector, bare url (Umbraco-CMS #24870+)',
+			find: "\t\t\tconst url = './' + path + '/index.ts';",
+			replace: "\t\t\tconst url = (path.startsWith('/') ? '/@fs' + path : './' + path) + '/index.ts';",
+		},
 		{
 			name: 'multi-example injector (Umbraco-CMS #24149+)',
 			find: "\t\t\tconst js = await import(/* @vite-ignore */ './' + path + '/index.ts');",
