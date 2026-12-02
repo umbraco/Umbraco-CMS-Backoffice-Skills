@@ -43,7 +43,7 @@ export class DeleteNoteEntityAction extends UmbEntityActionBase<never> {
 
     try {
       // Call API to delete
-      await NoteswikiService.deleteNote({
+      await NoteswikiService.deleteNotesById({
         path: { id: unique },
       });
 

@@ -10,7 +10,7 @@ export interface TimeDataSource {
 export class TimeManagementDataSource implements TimeDataSource {
 
     async getTime(): Promise<UmbDataSourceResponse<string>> {
-        const { data, error } = await TimedashboardService.getTime();
+        const { data, error } = await TimedashboardService.getTimeTime();
         if (error) {
             const err = new Error(String(error));
             return { error: err };
@@ -19,7 +19,7 @@ export class TimeManagementDataSource implements TimeDataSource {
     }
 
     async getDate(): Promise<UmbDataSourceResponse<string>> {
-        const { data, error } = await TimedashboardService.getDate();
+        const { data, error } = await TimedashboardService.getTimeDate();
         if (error) {
             const err = new Error(String(error));
             return { error: err };

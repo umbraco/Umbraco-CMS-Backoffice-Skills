@@ -38,7 +38,7 @@ export class CreateFolderEntityAction extends UmbEntityActionBase<never> {
       const parentUnique = this.args.unique ?? null;
       const unique = crypto.randomUUID();
 
-      await NoteswikiService.createFolder({
+      await NoteswikiService.postFolders({
         body: { unique, name: result.name, parentUnique },
       });
 

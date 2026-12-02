@@ -105,7 +105,7 @@ export class NotesCollectionElement extends UmbLitElement {
 
     try {
       // Get folder info to build breadcrumbs
-      const response = await NoteswikiService.getFolder({
+      const response = await NoteswikiService.getFoldersById({
         path: { id: folderUnique },
       });
 

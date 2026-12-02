@@ -144,6 +144,7 @@ fetch(swaggerUrl)
         {
           name: "@hey-api/sdk",
           asClass: true,
+          classNameBuilder: "{{name}}Service",
         },
       ],
     });
@@ -220,18 +221,26 @@ const response = await MyExtensionService.getItems({
   query: { skip: 0, take: 50 },
 });
 
-const item = await MyExtensionService.getItem({
+const item = await MyExtensionService.getItemsById({
   path: { id: "some-guid" },
 });
 
-await MyExtensionService.createItem({
+await MyExtensionService.postItems({
   body: { name: "New Item", value: 123 },
 });
 ```
 
+> **Method names come from the route in Umbraco 18+.** The v18 OpenAPI stack derives each
+> `operationId` from the HTTP verb and route, not from the C# action name, so
+> `GET items/{id}` becomes `getItemsById` and `POST items` becomes `postItems`, the same
+> convention as Umbraco's own Management API. Clients generated under v17 (Swashbuckle)
+> used action names (`getItem`, `createItem`), so update call sites when you regenerate.
+> Keep `classNameBuilder: "{{name}}Service"` in the generator config: from
+> `@hey-api/openapi-ts` 0.98 the class name no longer gets a `Service` suffix by default.
+
 ## Generation Workflow
 
-1. **Start Umbraco** - The swagger.json endpoint must be accessible
+1. **Start Umbraco** - The OpenAPI document (`/umbraco/openapi/{ApiName}.json`) must be accessible
 2. **Run generation**: `npm run generate-client`
 3. **Generated files** appear in `src/api/`:
    - `types.gen.ts` - TypeScript types from your C# models
@@ -269,7 +278,7 @@ See the complete working implementation in:
 
 ## Key Files to Create
 
-1. `Composers/MyApiComposer.cs` - Swagger registration
+1. `Composers/MyApiComposer.cs` - OpenAPI document registration
 2. `Client/scripts/generate-openapi.js` - Generation script
 3. `Client/src/entrypoints/entrypoint.ts` - Auth configuration
 4. `Client/src/api/` - Generated (don't edit manually)

@@ -15,7 +15,7 @@ if (swaggerUrl === undefined) {
   );
   console.error(
     `Example: node generate-openapi.js ${chalk.yellow(
-      "https://localhost:44331/umbraco/swagger/REPLACE_ME/swagger.json"
+      "https://localhost:44325/umbraco/openapi/umbtreeclient.json"
     )}`
   );
   process.exit();
@@ -70,6 +70,7 @@ fetch(swaggerUrl)
         {
           name: "@hey-api/sdk",
           asClass: true,
+          classNameBuilder: "{{name}}Service",
         },
       ],
     });
