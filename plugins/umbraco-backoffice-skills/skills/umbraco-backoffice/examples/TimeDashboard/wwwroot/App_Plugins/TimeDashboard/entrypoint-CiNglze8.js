@@ -1,5 +1,5 @@
 import { UMB_AUTH_CONTEXT as c } from "@umbraco-cms/backoffice/auth";
-import { c as r } from "./client.gen-DmQNfLcT.js";
+import { c as r } from "./client.gen-CNBehwXG.js";
 const d = (n, a) => {
   console.log("Time Dashboard extension loaded"), n.consumeContext(c, async (t) => {
     if (!t) return;
@@ -23,4 +23,4 @@ export {
   d as onInit,
   g as onUnload
 };
-//# sourceMappingURL=entrypoint-CadrE5P6.js.map
+//# sourceMappingURL=entrypoint-CiNglze8.js.map

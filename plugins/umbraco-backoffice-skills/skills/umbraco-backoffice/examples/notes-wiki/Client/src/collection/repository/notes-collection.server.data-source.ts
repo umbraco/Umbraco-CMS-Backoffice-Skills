@@ -20,7 +20,7 @@ export class NotesCollectionServerDataSource {
     try {
       // If searching, use the search endpoint
       if (filter.filter?.trim()) {
-        const response = await NoteswikiService.searchNotes({
+        const response = await NoteswikiService.getNotesSearch({
           query: { q: filter.filter },
         });
 
@@ -44,14 +44,14 @@ export class NotesCollectionServerDataSource {
       // Otherwise, get tree children (root or folder)
       let response;
       if (!filter.parentUnique) {
-        response = await NoteswikiService.getRoot({
+        response = await NoteswikiService.getTreeRoot({
           query: {
             skip: filter.skip ?? 0,
             take: filter.take ?? 50,
           },
         });
       } else {
-        response = await NoteswikiService.getChildren({
+        response = await NoteswikiService.getTreeChildrenByParentId({
           path: { parentId: filter.parentUnique },
           query: {
             skip: filter.skip ?? 0,

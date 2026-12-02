@@ -45,7 +45,7 @@ export class FolderCreateFolderAction extends UmbWorkspaceActionBase {
       // Create folder via API
       const unique = crypto.randomUUID();
 
-      await NoteswikiService.createFolder({
+      await NoteswikiService.postFolders({
         body: { unique, name: result.name, parentUnique },
       });
 

@@ -61,7 +61,7 @@ export class CreateNotesCollectionActionElement extends UmbLitElement {
       }
 
       // Call API to create folder
-      await NoteswikiService.createFolder({
+      await NoteswikiService.postFolders({
         body: {
           unique,
           name: result.name,

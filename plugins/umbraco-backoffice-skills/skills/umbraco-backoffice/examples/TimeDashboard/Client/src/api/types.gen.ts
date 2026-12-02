@@ -15,59 +15,59 @@ export type ReferenceByIdModel = {
 
 export type TimeTreeItemResponseModel = {
     id: string;
-    parent?: ReferenceByIdModel | null;
+    parent?: null | ReferenceByIdModel;
     name: string;
     type: string;
     hasChildren: boolean;
 };
 
-export type GetDateData = {
+export type GetTimeDateData = {
     body?: never;
     path?: never;
     query?: never;
     url: '/umbraco/timedashboard/api/v1/time/date';
 };
 
-export type GetDateErrors = {
+export type GetTimeDateErrors = {
     /**
      * The resource is protected and requires an authentication token
      */
     401: unknown;
 };
 
-export type GetDateResponses = {
+export type GetTimeDateResponses = {
     /**
      * OK
      */
     200: string;
 };
 
-export type GetDateResponse = GetDateResponses[keyof GetDateResponses];
+export type GetTimeDateResponse = GetTimeDateResponses[keyof GetTimeDateResponses];
 
-export type GetTimeData = {
+export type GetTimeTimeData = {
     body?: never;
     path?: never;
     query?: never;
     url: '/umbraco/timedashboard/api/v1/time/time';
 };
 
-export type GetTimeErrors = {
+export type GetTimeTimeErrors = {
     /**
      * The resource is protected and requires an authentication token
      */
     401: unknown;
 };
 
-export type GetTimeResponses = {
+export type GetTimeTimeResponses = {
     /**
      * OK
      */
     200: string;
 };
 
-export type GetTimeResponse = GetTimeResponses[keyof GetTimeResponses];
+export type GetTimeTimeResponse = GetTimeTimeResponses[keyof GetTimeTimeResponses];
 
-export type GetChildrenData = {
+export type GetTreeData = {
     body?: never;
     path?: never;
     query?: {
@@ -78,23 +78,23 @@ export type GetChildrenData = {
     url: '/umbraco/timedashboard/api/v1/tree';
 };
 
-export type GetChildrenErrors = {
+export type GetTreeErrors = {
     /**
      * The resource is protected and requires an authentication token
      */
     401: unknown;
 };
 
-export type GetChildrenResponses = {
+export type GetTreeResponses = {
     /**
      * OK
      */
     200: PagedTimeTreeItemResponseModel;
 };
 
-export type GetChildrenResponse = GetChildrenResponses[keyof GetChildrenResponses];
+export type GetTreeResponse = GetTreeResponses[keyof GetTreeResponses];
 
-export type GetRootData = {
+export type GetTreeRootData = {
     body?: never;
     path?: never;
     query?: {
@@ -104,18 +104,18 @@ export type GetRootData = {
     url: '/umbraco/timedashboard/api/v1/tree/root';
 };
 
-export type GetRootErrors = {
+export type GetTreeRootErrors = {
     /**
      * The resource is protected and requires an authentication token
      */
     401: unknown;
 };
 
-export type GetRootResponses = {
+export type GetTreeRootResponses = {
     /**
      * OK
      */
     200: PagedTimeTreeItemResponseModel;
 };
 
-export type GetRootResponse = GetRootResponses[keyof GetRootResponses];
+export type GetTreeRootResponse = GetTreeRootResponses[keyof GetTreeRootResponses];

@@ -111,7 +111,7 @@ export class NotesDashboardElement extends UmbLitElement {
   async #loadRecentNotes() {
     this._loading = true;
     try {
-      const response = await NoteswikiService.getRecentNotes({
+      const response = await NoteswikiService.getNotesRecent({
         query: { count: 5 },
       });
       this._recentNotes = response.data ?? [];

@@ -65,7 +65,7 @@ export class FolderWorkspaceContext extends UmbSubmittableWorkspaceContextBase<F
     this.#unique.setValue(unique);
 
     try {
-      const response = await NoteswikiService.getFolder({
+      const response = await NoteswikiService.getFoldersById({
         path: { id: unique },
       });
 

@@ -6,7 +6,7 @@
   "scripts": {
     "watch": "tsc && vite build --watch",
     "build": "tsc && vite build",
-    "generate-client": "node scripts/generate-openapi.js https://localhost:44348/umbraco/swagger/umbtreeclient/swagger.json",
+    "generate-client": "node scripts/generate-openapi.js https://localhost:44325/umbraco/openapi/umbtreeclient.json",
     "test": "web-test-runner",
     "test:watch": "web-test-runner --watch",
     "test:mock-repo": "playwright test --config=tests/mock-repo/playwright.config.ts",
@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "@hey-api/client-fetch": "^0.10.0",
-    "@hey-api/openapi-ts": "^0.97.0",
+    "@hey-api/openapi-ts": "^0.99.0",
     "@open-wc/testing": "^4.0.0",
     "@playwright/test": "^1.65.1",
     "@umbraco-cms/acceptance-test-helpers": "^18.0.1",
