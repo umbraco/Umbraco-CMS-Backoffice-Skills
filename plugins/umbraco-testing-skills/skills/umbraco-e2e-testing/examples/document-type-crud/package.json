@@ -11,12 +11,12 @@
 		"test:report": "playwright show-report"
 	},
 	"dependencies": {
-		"@umbraco/json-models-builders": "^2.0.42",
 		"@umbraco-cms/acceptance-test-helpers": "^17.5.1",
+		"@umbraco/json-models-builders": "^2.0.42",
 		"tslib": "^2.4.0"
 	},
 	"devDependencies": {
-		"@playwright/test": "^1.49.0",
+		"@playwright/test": "^1.65.1",
 		"typescript": "^5.7.2"
 	},
 	"keywords": [

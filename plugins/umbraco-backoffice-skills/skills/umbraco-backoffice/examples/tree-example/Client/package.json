@@ -23,7 +23,7 @@
     "@hey-api/client-fetch": "^0.10.0",
     "@hey-api/openapi-ts": "^0.85.0",
     "@open-wc/testing": "^4.0.0",
-    "@playwright/test": "^1.56.0",
+    "@playwright/test": "^1.65.1",
     "@umbraco-cms/acceptance-test-helpers": "^17.5.1",
     "@umbraco-cms/backoffice": "^*",
     "@web/dev-server-esbuild": "^1.0.0",

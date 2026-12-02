@@ -93,7 +93,7 @@ Add to `package.json`:
 ```json
 {
   "devDependencies": {
-    "@playwright/test": "^1.56",
+    "@playwright/test": "^1.65",
     "@umbraco-cms/acceptance-test-helpers": "^17.5.1",
     "@umbraco/json-models-builders": "^2.0.42",
     "dotenv": "^16.3.1"
@@ -105,6 +105,8 @@ Add to `package.json`:
   }
 }
 ```
+
+> Use Playwright **1.61 or later** on Ubuntu 26.04 (including GitHub's `ubuntu-latest` runners). Older versions don't recognise the OS, so `npx playwright install` fails and tests can't launch a browser.
 
 Then run:
 ```bash
