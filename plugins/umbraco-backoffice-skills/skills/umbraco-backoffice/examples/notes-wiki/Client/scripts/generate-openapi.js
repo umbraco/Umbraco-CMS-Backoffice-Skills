@@ -70,6 +70,7 @@ fetch(swaggerUrl)
         {
           name: "@hey-api/sdk",
           asClass: true,
+          classNameBuilder: "{{name}}Service",
         },
       ],
     });
