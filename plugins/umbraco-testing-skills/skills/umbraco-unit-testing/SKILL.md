@@ -42,10 +42,10 @@ Add to `package.json`:
 {
   "devDependencies": {
     "@open-wc/testing": "^4.0.0",
-    "@web/dev-server-esbuild": "^1.0.0",
-    "@web/dev-server-import-maps": "^0.2.0",
-    "@web/test-runner": "^0.18.0",
-    "@web/test-runner-playwright": "^0.11.0"
+    "@web/dev-server-esbuild": "^2.0.1",
+    "@web/dev-server-import-maps": "^0.3.1",
+    "@web/test-runner": "^1.0.1",
+    "@web/test-runner-playwright": "^1.0.2"
   },
   "scripts": {
     "test": "web-test-runner",
@@ -53,6 +53,8 @@ Add to `package.json`:
   }
 }
 ```
+
+> The `@web/test-runner` 1.x line requires **Node.js 22 or later**.
 
 Then run:
 ```bash
