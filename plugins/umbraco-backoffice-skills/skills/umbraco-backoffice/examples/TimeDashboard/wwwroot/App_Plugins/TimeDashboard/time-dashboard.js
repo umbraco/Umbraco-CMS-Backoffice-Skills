@@ -7,14 +7,14 @@ const d = [
     name: "Time Dashboard Entrypoint",
     alias: "TimeDashboard.Entrypoint",
     type: "backofficeEntryPoint",
-    js: () => import("./entrypoint-CadrE5P6.js")
+    js: () => import("./entrypoint-DXhRhrJy.js")
   }
 ], h = [
   {
     type: "globalContext",
     alias: "time.context",
     name: "Time context",
-    api: () => import("./time.context-BIJ1IR8X.js")
+    api: () => import("./time.context-CSuIAO2y.js")
   }
 ], b = [
   {
@@ -61,12 +61,12 @@ const d = [
       "TimeDashboard.Menu.Main"
     ]
   },
-  element: () => import("./nested-menu.element-BKrWPEgz.js")
+  element: () => import("./nested-menu.element-D75jonpa.js")
 }, n = {
   type: "menu",
   alias: "TimeDashboard.Menu.Nested",
   name: "TimeDashboard Nested Menu",
-  element: () => import("./nested-menu.element-BKrWPEgz.js"),
+  element: () => import("./nested-menu.element-D75jonpa.js"),
   meta: {
     label: "Time zones",
     icon: "icon-alarm-clock",
@@ -109,7 +109,7 @@ const d = [
     name: "TimeDashboard Dashboard",
     alias: "TimeDashboard.Dashboard.Main",
     elementName: "time-dashboard-element",
-    element: () => import("./dashboard.element-DKo0xYIX.js"),
+    element: () => import("./dashboard.element-Bff8sFod.js"),
     weight: -10,
     meta: {
       label: "Time Dashboard",
@@ -128,7 +128,7 @@ const d = [
     type: "workspaceContext",
     alias: "time.workspace.context",
     name: "time workspace context",
-    api: () => import("./context-BPPHcj4a.js"),
+    api: () => import("./context-BThppP71.js"),
     conditions: [
       {
         alias: e,
@@ -140,7 +140,7 @@ const d = [
     type: "workspace",
     alias: t,
     name: "time workspace",
-    element: () => import("./workspace.element-B0UG53Er.js"),
+    element: () => import("./workspace.element-joew-Ayj.js"),
     meta: {
       entityType: "time-workspace"
     }
@@ -149,7 +149,7 @@ const d = [
     type: "workspaceView",
     alias: "time.workspace.defaultTime",
     name: "default view",
-    js: () => import("./defaultWorkspace.element-7IkXAZPv.js"),
+    js: () => import("./defaultWorkspace.element-CBqmzyOB.js"),
     weight: 300,
     meta: {
       icon: "icon-alarm-clock",
@@ -167,7 +167,7 @@ const d = [
     type: "workspaceView",
     alias: "time.workspace.settings",
     name: "setting view",
-    js: () => import("./settingsWorkspace.element-BUTF5a5W.js"),
+    js: () => import("./settingsWorkspace.element-D8S8tpIv.js"),
     weight: 200,
     meta: {
       icon: "icon-settings",
@@ -185,7 +185,7 @@ const d = [
     type: "workspaceView",
     alias: "time.workspace.dialogs",
     name: "dialogs",
-    js: () => import("./dialogworkspace.element-D7KJoU1f.js"),
+    js: () => import("./dialogworkspace.element-ir4qnwVh.js"),
     weight: 50,
     meta: {
       icon: "icon-app",
@@ -204,7 +204,7 @@ const d = [
     type: "workspace",
     alias: s,
     name: "time workspace 2",
-    element: () => import("./workspace2.element-CyLKc_MX.js"),
+    element: () => import("./workspace2.element-UXpSWwuJ.js"),
     meta: {
       entityType: "time-workspace2"
     }
@@ -213,7 +213,7 @@ const d = [
     type: "workspaceView",
     alias: "time.workspace2.main",
     name: "workspace 2 main view",
-    js: () => import("./workspace2View.element-C2lGWsk0.js"),
+    js: () => import("./workspace2View.element-B52ipEL9.js"),
     weight: 300,
     meta: {
       icon: "icon-globe",
@@ -232,7 +232,7 @@ const d = [
     type: "headerApp",
     alias: "time.header.app",
     name: "time app",
-    js: () => import("./time-header-element-Bkftx33C.js"),
+    js: () => import("./time-header-element-pt-S1ifT.js"),
     weight: 850,
     meta: {
       label: "time",
@@ -244,14 +244,14 @@ const d = [
     type: "modal",
     alias: "time.header.modal",
     name: "time header modal",
-    js: () => import("./time-header-modal-PDNRHjor.js")
+    js: () => import("./time-header-modal-BRYQ0MzZ.js")
   }
 ], D = [
   {
     type: "modal",
     alias: "time.custom.modal",
     name: "Time custom modal",
-    js: () => import("./custom-modal-element-D9nt2jeQ.js")
+    js: () => import("./custom-modal-element-CNLadx7o.js")
   }
 ], A = [
   {
@@ -283,7 +283,7 @@ border:none; border-bottom: 1px solid #444;`
     type: "propertyEditorUi",
     alias: "styled.textbox.ui",
     name: "styled textbox",
-    js: () => import("./styledtext.ui.element-B8Wd4CK3.js"),
+    js: () => import("./styledtext.ui.element-rbgqXe0A.js"),
     elementName: "styled-text",
     meta: {
       label: "Styled textbox",
@@ -297,7 +297,7 @@ border:none; border-bottom: 1px solid #444;`
     type: "workspaceView",
     alias: "time.document.workspace",
     name: "time contentapp",
-    js: () => import("./time-workspace-view-DsTXVRf5.js"),
+    js: () => import("./time-workspace-view-B0Y0WaR5.js"),
     weight: 10,
     meta: {
       icon: "icon-alarm-clock",
@@ -390,7 +390,7 @@ const I = [
     meta: {
       culture: "en-us"
     },
-    js: () => import("./en-us-D3ueGTry.js")
+    js: () => import("./en-us-BEb-nH8C.js")
   },
   {
     type: "localization",
@@ -400,7 +400,7 @@ const I = [
     meta: {
       culture: "en-gb"
     },
-    js: () => import("./en-gb-D3ueGTry.js")
+    js: () => import("./en-gb-BL4w0pGI.js")
   }
 ], O = [
   ...d,
