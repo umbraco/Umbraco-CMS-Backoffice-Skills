@@ -75,7 +75,7 @@ export class FolderWorkspaceEditorElement extends UmbLitElement {
     this._loading = true;
 
     try {
-      const response = await NoteswikiService.getChildren({
+      const response = await NoteswikiService.getTreeChildrenByParentId({
         path: { parentId: parentUnique },
       });
 
@@ -143,7 +143,7 @@ export class FolderWorkspaceEditorElement extends UmbLitElement {
       // Create folder via API
       const unique = crypto.randomUUID();
 
-      await NoteswikiService.createFolder({
+      await NoteswikiService.postFolders({
         body: { unique, name: result.name, parentUnique },
       });
 

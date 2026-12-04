@@ -45,7 +45,7 @@ export class DeleteFolderEntityAction extends UmbEntityActionBase<never> {
 
     try {
       // Call API to delete
-      await NoteswikiService.deleteFolder({
+      await NoteswikiService.deleteFoldersById({
         path: { id: unique },
       });
 

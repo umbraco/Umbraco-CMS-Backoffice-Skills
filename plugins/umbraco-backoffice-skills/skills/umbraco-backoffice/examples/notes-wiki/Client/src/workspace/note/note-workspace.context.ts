@@ -275,7 +275,7 @@ export class NoteWorkspaceContext extends UmbSubmittableWorkspaceContextBase<Not
     this.setIsNew(false);
 
     try {
-      const response = await NoteswikiService.getNote({
+      const response = await NoteswikiService.getNotesById({
         path: { id: unique },
       });
 
@@ -360,7 +360,7 @@ export class NoteWorkspaceContext extends UmbSubmittableWorkspaceContextBase<Not
 
     try {
       if (isNew) {
-        await NoteswikiService.createNote({
+        await NoteswikiService.postNotes({
           body: {
             unique,
             parentUnique: this.#parentUnique.getValue() || null,
@@ -370,7 +370,7 @@ export class NoteWorkspaceContext extends UmbSubmittableWorkspaceContextBase<Not
           },
         });
       } else {
-        await NoteswikiService.updateNote({
+        await NoteswikiService.putNotesById({
           path: { id: unique },
           body: {
             title: this.#title.getValue(),

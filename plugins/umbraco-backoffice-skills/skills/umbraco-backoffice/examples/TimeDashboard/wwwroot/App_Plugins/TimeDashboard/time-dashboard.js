@@ -7,14 +7,14 @@ const d = [
     name: "Time Dashboard Entrypoint",
     alias: "TimeDashboard.Entrypoint",
     type: "backofficeEntryPoint",
-    js: () => import("./entrypoint-CadrE5P6.js")
+    js: () => import("./entrypoint-CiNglze8.js")
   }
 ], h = [
   {
     type: "globalContext",
     alias: "time.context",
     name: "Time context",
-    api: () => import("./time.context-BIJ1IR8X.js")
+    api: () => import("./time.context-B2VQAL22.js")
   }
 ], b = [
   {
@@ -109,7 +109,7 @@ const d = [
     name: "TimeDashboard Dashboard",
     alias: "TimeDashboard.Dashboard.Main",
     elementName: "time-dashboard-element",
-    element: () => import("./dashboard.element-DKo0xYIX.js"),
+    element: () => import("./dashboard.element-br96MQXc.js"),
     weight: -10,
     meta: {
       label: "Time Dashboard",

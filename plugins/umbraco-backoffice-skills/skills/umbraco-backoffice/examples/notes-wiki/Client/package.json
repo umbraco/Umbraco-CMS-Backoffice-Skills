@@ -6,17 +6,17 @@
   "scripts": {
     "watch": "tsc && vite build --watch",
     "build": "tsc && vite build",
-    "generate-client": "node scripts/generate-openapi.js https://localhost:44325/umbraco/swagger/noteswiki/swagger.json",
+    "generate-client": "node scripts/generate-openapi.js https://localhost:44325/umbraco/openapi/noteswiki.json",
     "test:e2e": "npx playwright test --config=tests/playwright.e2e.config.ts",
     "test:e2e:headed": "npx playwright test --config=tests/playwright.e2e.config.ts --headed",
     "test:e2e:ui": "npx playwright test --config=tests/playwright.e2e.config.ts --ui"
   },
   "devDependencies": {
     "@hey-api/client-fetch": "^0.10.0",
-    "@hey-api/openapi-ts": "^0.97.0",
-    "@playwright/test": "^1.56.0",
-    "@umbraco-cms/backoffice": "^18.0.0",
+    "@hey-api/openapi-ts": "^0.99.0",
+    "@playwright/test": "^1.65.1",
     "@umbraco-cms/acceptance-test-helpers": "^18.0.1",
+    "@umbraco-cms/backoffice": "^18.0.0",
     "chalk": "^5.4.1",
     "node-fetch": "^3.3.2",
     "typescript": "^5.8.3",

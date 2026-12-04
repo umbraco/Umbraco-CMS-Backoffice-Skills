@@ -86,7 +86,7 @@ class NotesTreeDataSource extends UmbTreeServerDataSourceBase<
   constructor(host: UmbControllerHost) {
     super(host, {
       getRootItems: async (args: UmbTreeRootItemsRequestArgs) => {
-        const response = await NoteswikiService.getRoot({
+        const response = await NoteswikiService.getTreeRoot({
           query: toOffsetQuery(args.paging),
         });
 
@@ -102,7 +102,7 @@ class NotesTreeDataSource extends UmbTreeServerDataSourceBase<
       getChildrenOf: async (args: UmbTreeChildrenOfRequestArgs) => {
         // If parent is null, we're requesting root items
         if (args.parent?.unique === null) {
-          const response = await NoteswikiService.getRoot({
+          const response = await NoteswikiService.getTreeRoot({
             query: toOffsetQuery(args.paging),
           });
           return {
@@ -115,7 +115,7 @@ class NotesTreeDataSource extends UmbTreeServerDataSourceBase<
           };
         }
 
-        const response = await NoteswikiService.getChildren({
+        const response = await NoteswikiService.getTreeChildrenByParentId({
           path: { parentId: args.parent.unique },
           query: toOffsetQuery(args.paging),
         });
@@ -130,7 +130,7 @@ class NotesTreeDataSource extends UmbTreeServerDataSourceBase<
         };
       },
       getAncestorsOf: async (args: UmbTreeAncestorsOfRequestArgs) => {
-        const response = await NoteswikiService.getAncestors({
+        const response = await NoteswikiService.getTreeAncestorsById({
           path: { id: args.treeItem.unique },
         });
 

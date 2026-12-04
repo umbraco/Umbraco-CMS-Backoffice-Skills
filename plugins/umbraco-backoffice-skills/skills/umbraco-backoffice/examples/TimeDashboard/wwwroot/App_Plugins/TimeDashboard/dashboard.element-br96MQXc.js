@@ -1,6 +1,6 @@
 import { html as b, css as f, state as c, customElement as y } from "@umbraco-cms/backoffice/external/lit";
 import { UmbLitElement as x } from "@umbraco-cms/backoffice/lit-element";
-import { TIME_MANAGEMENT_CONTEXT_TOKEN as T } from "./time.context-BIJ1IR8X.js";
+import { TIME_MANAGEMENT_CONTEXT_TOKEN as T } from "./time.context-B2VQAL22.js";
 var w = Object.defineProperty, E = Object.getOwnPropertyDescriptor, v = (e) => {
   throw TypeError(e);
 }, d = (e, t, i, r) => {
@@ -88,4 +88,4 @@ export {
   s as TimeDashboardElement,
   D as default
 };
-//# sourceMappingURL=dashboard.element-DKo0xYIX.js.map
+//# sourceMappingURL=dashboard.element-br96MQXc.js.map

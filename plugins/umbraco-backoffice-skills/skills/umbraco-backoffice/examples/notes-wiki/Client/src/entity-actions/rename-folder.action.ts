@@ -20,7 +20,7 @@ export class RenameFolderEntityAction extends UmbEntityActionBase<never> {
     // Get the current folder data
     let currentName = "";
     try {
-      const response = await NoteswikiService.getFolder({
+      const response = await NoteswikiService.getFoldersById({
         path: { id: unique },
       });
       currentName = response.data.name;
@@ -47,7 +47,7 @@ export class RenameFolderEntityAction extends UmbEntityActionBase<never> {
 
     try {
       // Call API to rename
-      await NoteswikiService.updateFolder({
+      await NoteswikiService.putFoldersById({
         path: { id: unique },
         body: {
           name: result.name,
