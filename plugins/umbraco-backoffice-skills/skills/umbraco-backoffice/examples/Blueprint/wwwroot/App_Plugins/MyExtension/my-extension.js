@@ -4,14 +4,14 @@ const i = [
     name: "Blueprint Entrypoint",
     alias: "Blueprint.Entrypoint",
     type: "backofficeEntryPoint",
-    js: () => import("./entrypoint-CWUPkU2h.js")
+    js: () => import("./entrypoint-BUGhUSv9.js")
   }
 ], a = [
   {
     name: "Blueprint Dashboard",
     alias: "Blueprint.Dashboard",
     type: "dashboard",
-    js: () => import("./dashboard.element--L2h73vx.js"),
+    js: () => import("./dashboard.element-Dyh3fN9q.js"),
     weight: 100,
     meta: {
       label: "Welcome",
@@ -78,7 +78,7 @@ const i = [
     type: "workspace",
     alias: e,
     name: "Blueprint Workspace",
-    element: () => import("./workspace.element-Cqpx0ovr.js"),
+    element: () => import("./workspace.element-pPLODsfn.js"),
     meta: {
       // entityType links this workspace to menu items with the same entityType
       entityType: "blueprint-entity"
@@ -88,7 +88,7 @@ const i = [
     type: "workspaceView",
     alias: "Blueprint.WorkspaceView.Another",
     name: "Blueprint Another View",
-    element: () => import("./anotherWorkspace.element-B92XJiC-.js"),
+    element: () => import("./anotherWorkspace.element-Cfd7NT1g.js"),
     weight: 200,
     meta: {
       icon: "icon-document",
@@ -106,7 +106,7 @@ const i = [
     type: "workspaceView",
     alias: "Blueprint.WorkspaceView.Counter",
     name: "Blueprint Counter View",
-    element: () => import("./defaultWorkspace.element-Dj1vi3Oe.js"),
+    element: () => import("./defaultWorkspace.element-DkyaePn_.js"),
     weight: 100,
     meta: {
       icon: "icon-calculator",
@@ -124,7 +124,7 @@ const i = [
     type: "workspaceContext",
     name: "Blueprint Counter Workspace Context",
     alias: "Blueprint.WorkspaceContext.Counter",
-    api: () => import("./context-CQWPbpYh.js"),
+    api: () => import("./context-DR6nHFuO.js"),
     conditions: [
       {
         alias: n,

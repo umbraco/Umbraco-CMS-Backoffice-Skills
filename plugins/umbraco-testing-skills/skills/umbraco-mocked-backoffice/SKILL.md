@@ -60,7 +60,7 @@ This covers:
 ```json
 {
   "devDependencies": {
-    "@playwright/test": "^1.56"
+    "@playwright/test": "^1.65"
   },
   "scripts": {
     "test:mock-repo": "playwright test --config=tests/mock-repo/playwright.config.ts",

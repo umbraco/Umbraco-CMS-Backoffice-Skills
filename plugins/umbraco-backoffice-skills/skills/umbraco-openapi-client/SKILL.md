@@ -108,7 +108,7 @@ Add to your `Client/package.json`:
   },
   "devDependencies": {
     "@hey-api/client-fetch": "^0.10.0",
-    "@hey-api/openapi-ts": "^0.66.7",
+    "@hey-api/openapi-ts": "^0.99.0",
     "chalk": "^5.4.1",
     "node-fetch": "^3.3.2"
   }
@@ -162,6 +162,8 @@ fetch(swaggerUrl)
         {
           name: "@hey-api/sdk",
           asClass: true,
+          // From @hey-api/openapi-ts 0.98 the class name no longer gets a "Service" suffix by default
+          classNameBuilder: "{{name}}Service",
         },
       ],
     });
