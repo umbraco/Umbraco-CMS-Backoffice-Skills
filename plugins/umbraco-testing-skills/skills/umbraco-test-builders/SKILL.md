@@ -10,13 +10,12 @@ allowed-tools: Read, Write, Edit, WebFetch
 
 ## What is it?
 
-The `@umbraco/json-models-builders` package provides fluent builder classes for creating Umbraco backoffice models. These builders simplify test data creation with sensible defaults and chainable configuration methods.
+The builders (formerly the separate `@umbraco/json-models-builders` package, now deprecated) ship inside `@umbraco-cms/acceptance-test-helpers` and provide fluent builder classes for creating Umbraco backoffice models. These builders simplify test data creation with sensible defaults and chainable configuration methods.
 
 ## Documentation
 
-- **Package**: `@umbraco/json-models-builders`
-- **Repository**: https://github.com/umbraco/Umbraco.JsonModels.Builders
-- **Reference**: `/Users/philw/Projects/Umbraco.JsonModels.Builders`
+- **Package**: `@umbraco-cms/acceptance-test-helpers` (`^19.0.0` for Umbraco 19), which re-exports every builder from the deprecated `@umbraco/json-models-builders`
+- **Source**: https://github.com/umbraco/Umbraco-CMS/tree/main/tests/Umbraco.Tests.AcceptanceTest
 
 ## Related Skills
 
@@ -29,7 +28,7 @@ The `@umbraco/json-models-builders` package provides fluent builder classes for 
 ## Installation
 
 ```bash
-npm install @umbraco/json-models-builders
+npm install --save-dev @umbraco-cms/acceptance-test-helpers
 ```
 
 ---
@@ -66,7 +65,7 @@ const model = new SomeBuilder()
 Create document types with properties, groups, and tabs:
 
 ```typescript
-import { DocumentTypeBuilder } from '@umbraco/json-models-builders';
+import { DocumentTypeBuilder } from '@umbraco-cms/acceptance-test-helpers';
 
 const documentType = new DocumentTypeBuilder()
   .withName('Article')
@@ -109,7 +108,7 @@ const documentType = new DocumentTypeBuilder()
 Create content items:
 
 ```typescript
-import { ContentBuilder } from '@umbraco/json-models-builders';
+import { ContentBuilder } from '@umbraco-cms/acceptance-test-helpers';
 
 const content = new ContentBuilder()
   .withContentTypeAlias('article')
@@ -142,7 +141,7 @@ const content = new ContentBuilder()
 Create media items:
 
 ```typescript
-import { MediaBuilder } from '@umbraco/json-models-builders';
+import { MediaBuilder } from '@umbraco-cms/acceptance-test-helpers';
 
 const media = new MediaBuilder()
   .withName('My Image')
@@ -159,7 +158,7 @@ const media = new MediaBuilder()
 Create data types:
 
 ```typescript
-import { DataTypeBuilder } from '@umbraco/json-models-builders';
+import { DataTypeBuilder } from '@umbraco-cms/acceptance-test-helpers';
 
 const dataType = new DataTypeBuilder()
   .withName('My Text Box')
@@ -232,7 +231,7 @@ documentTypeBuilder
 ### BlockListDataTypeBuilder
 
 ```typescript
-import { BlockListDataTypeBuilder } from '@umbraco/json-models-builders';
+import { BlockListDataTypeBuilder } from '@umbraco-cms/acceptance-test-helpers';
 
 const blockList = new BlockListDataTypeBuilder()
   .withName('Content Blocks')
@@ -253,7 +252,7 @@ const blockList = new BlockListDataTypeBuilder()
 ### BlockGridDataTypeBuilder
 
 ```typescript
-import { BlockGridDataTypeBuilder } from '@umbraco/json-models-builders';
+import { BlockGridDataTypeBuilder } from '@umbraco-cms/acceptance-test-helpers';
 
 const blockGrid = new BlockGridDataTypeBuilder()
   .withName('Page Grid')
@@ -273,7 +272,7 @@ const blockGrid = new BlockGridDataTypeBuilder()
 ### BlockListValueBuilder (for content)
 
 ```typescript
-import { ContentBuilder, BlockListValueBuilder } from '@umbraco/json-models-builders';
+import { ContentBuilder, BlockListValueBuilder } from '@umbraco-cms/acceptance-test-helpers';
 
 const content = new ContentBuilder()
   .withContentTypeAlias('page')
@@ -304,7 +303,7 @@ const content = new ContentBuilder()
 ### UserBuilder
 
 ```typescript
-import { UserBuilder } from '@umbraco/json-models-builders';
+import { UserBuilder } from '@umbraco-cms/acceptance-test-helpers';
 
 const user = new UserBuilder()
   .withName('Test User')
@@ -316,7 +315,7 @@ const user = new UserBuilder()
 ### UserGroupBuilder
 
 ```typescript
-import { UserGroupBuilder } from '@umbraco/json-models-builders';
+import { UserGroupBuilder } from '@umbraco-cms/acceptance-test-helpers';
 
 const userGroup = new UserGroupBuilder()
   .withName('Editors')
@@ -356,7 +355,7 @@ userGroupBuilder
 ### TemplateBuilder
 
 ```typescript
-import { TemplateBuilder } from '@umbraco/json-models-builders';
+import { TemplateBuilder } from '@umbraco-cms/acceptance-test-helpers';
 
 const template = new TemplateBuilder()
   .withName('Article Template')
@@ -369,7 +368,7 @@ const template = new TemplateBuilder()
 ### StylesheetBuilder
 
 ```typescript
-import { StylesheetBuilder } from '@umbraco/json-models-builders';
+import { StylesheetBuilder } from '@umbraco-cms/acceptance-test-helpers';
 
 const stylesheet = new StylesheetBuilder()
   .withName('main.css')
@@ -380,7 +379,7 @@ const stylesheet = new StylesheetBuilder()
 ### ScriptBuilder
 
 ```typescript
-import { ScriptBuilder } from '@umbraco/json-models-builders';
+import { ScriptBuilder } from '@umbraco-cms/acceptance-test-helpers';
 
 const script = new ScriptBuilder()
   .withName('main.js')
@@ -395,7 +394,7 @@ const script = new ScriptBuilder()
 Generate safe aliases from names:
 
 ```typescript
-import { AliasHelper } from '@umbraco/json-models-builders';
+import { AliasHelper } from '@umbraco-cms/acceptance-test-helpers';
 
 // Convert to camelCase alias
 AliasHelper.toAlias('My Page Type');
@@ -425,7 +424,7 @@ AliasHelper.uuidToAlias('123e4567-e89b-12d3-a456-426614174000');
 ### Create Document Type with Properties
 
 ```typescript
-import { DocumentTypeBuilder, AliasHelper } from '@umbraco/json-models-builders';
+import { DocumentTypeBuilder, AliasHelper } from '@umbraco-cms/acceptance-test-helpers';
 
 const name = 'Blog Post';
 const alias = AliasHelper.toAlias(name);

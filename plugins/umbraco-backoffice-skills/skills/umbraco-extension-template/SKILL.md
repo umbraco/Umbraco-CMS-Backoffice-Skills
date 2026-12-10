@@ -14,9 +14,9 @@ The Umbraco Extension Template is the official .NET template for creating backof
 ## Documentation
 Always fetch the latest docs before implementing:
 
-- **Main docs**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/development-flow/umbraco-extension-template
-- **Development Flow**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/development-flow
-- **Foundation**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/foundation
+- **Main docs**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/development-flow/umbraco-extension-template
+- **Development Flow**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/development-flow
+- **Foundation**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/foundation
 
 ## Prerequisites
 

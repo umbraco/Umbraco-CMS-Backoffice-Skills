@@ -15,9 +15,9 @@
  *   3. revert restores every file byte-for-byte.
  *
  * Usage:
- *   node check-anchors.mjs --line 18                     # vNN/dev + latest release-NN.* stable & prerelease tags
- *   node check-anchors.mjs --ref release-18.0.1 --ref v18/dev
- *   node check-anchors.mjs --line 18 --advisory main     # advisory refs are reported but never fail the run
+ *   node check-anchors.mjs --line 19                     # vNN/dev (if it exists) + latest release-NN.* stable & prerelease tags
+ *   node check-anchors.mjs --ref release-19.0.0 --ref v18/dev
+ *   node check-anchors.mjs --line 19 --advisory main     # advisory refs are reported but never fail the run
  *
  * Exit code: 0 = all required refs OK, 1 = a required ref failed, 2 = usage / network error.
  * Writes a Markdown table to $GITHUB_STEP_SUMMARY when set.
@@ -78,7 +78,13 @@ function refsForLine(major) {
 	].sort(compareVersions);
 	const stable = versions.filter((v) => !v.includes('-')).at(-1);
 	const pre = versions.filter((v) => v.includes('-')).at(-1);
-	const refs = [`v${major}/dev`];
+	// The newest major is developed on Umbraco-CMS `main` and has no vNN/dev branch until it
+	// moves to maintenance, so only require vNN/dev when it exists (check `main` via --advisory).
+	const devBranch = `v${major}/dev`;
+	const hasDev = execFileSync('git', ['ls-remote', '--heads', `https://github.com/${REPO}`, devBranch], {
+		encoding: 'utf8',
+	}).trim();
+	const refs = hasDev ? [devBranch] : [];
 	if (stable) refs.push(`release-${stable}`);
 	if (pre && (!stable || compareVersions(pre, stable) > 0)) refs.push(`release-${pre}`);
 	return refs;

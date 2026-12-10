@@ -38,7 +38,7 @@ So pick your install by your site's major:
 | **The latest major** (whatever `main` currently targets) | `/plugin marketplace add umbraco/Umbraco-CMS-Backoffice-Skills` |
 | **An older major `N`** | `/plugin marketplace add https://github.com/umbraco/Umbraco-CMS-Backoffice-Skills.git#vN/main` |
 
-> _Currently `main` targets Umbraco 18, and `v17/main` is available for Umbraco 17. When a
+> _Currently `main` targets Umbraco 19; `v18/main` and `v17/main` are available for Umbraco 18 and 17. When a
 > new major ships, `main` moves to it and the previous major moves to its own `vN/main`._
 
 For the **Vercel Skills CLI** (Cursor/Copilot/Windsurf), point the repo URL at the matching
@@ -346,7 +346,7 @@ Complete testing pyramid for Umbraco extensions:
     └─────────────────────────────────────┘
 ```
 
-**Critical:** E2E tests must use `@umbraco/playwright-testhelpers` and `@umbraco/json-models-builders`. Never write raw Playwright tests for Umbraco.
+**Critical:** E2E tests must use `@umbraco-cms/acceptance-test-helpers` (which also exports the test-data builders). Never write raw Playwright tests for Umbraco.
 
 ```bash
 /umbraco-testing

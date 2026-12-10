@@ -11,7 +11,7 @@ namespace MyExtension.Composers
 
             // Adds a dedicated backoffice OpenAPI document for this package, browsable via Swagger UI and
             // usable to auto-generate a TypeScript client.
-            // See https://docs.umbraco.com/umbraco-cms/extend-your-project/tutorials/creating-a-backoffice-api
+            // See https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/tutorials/creating-a-backoffice-api
             builder.AddBackOfficeOpenApiDocument(
                 Constants.ApiName,
                 document => document

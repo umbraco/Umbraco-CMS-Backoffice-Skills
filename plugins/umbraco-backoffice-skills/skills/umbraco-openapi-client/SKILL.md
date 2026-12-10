@@ -58,7 +58,7 @@ public class MyApiComposer : IComposer
 
         // Registers a dedicated backoffice OpenAPI document, served at
         // /umbraco/openapi/{ApiName}.json and browsable via Swagger UI.
-        // See https://docs.umbraco.com/umbraco-cms/extend-your-project/tutorials/creating-a-backoffice-api
+        // See https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/tutorials/creating-a-backoffice-api
         builder.AddBackOfficeOpenApiDocument(
             Constants.ApiName,
             document => document

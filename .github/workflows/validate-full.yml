@@ -1,7 +1,7 @@
 name: Validate Skills (full — mocked + E2E)
 
 # The heavy half of /validate-skills: the mocked-backoffice and E2E suites. These need an
-# external v18 Umbraco.Web.UI.Client checkout (mocked) and the real .NET host (E2E), so they
+# external v19 Umbraco.Web.UI.Client checkout (mocked) and the real .NET host (E2E), so they
 # run nightly and on demand rather than on every PR. Still no Claude / no tokens — this drives
 # run-tests.ts directly, which auto-starts and stops the Umbraco-CMS.Skills host.
 
@@ -12,7 +12,7 @@ on:
     inputs:
       client_ref:
         description: 'umbraco/Umbraco-CMS ref to build the client from'
-        default: 'release-18.0.1'
+        default: 'release-19.0.0'
         required: false
 
 concurrency:
@@ -23,9 +23,9 @@ permissions:
   contents: read
 
 env:
-  # Stock v18 client tag. The mocked harness patches a stock client and reverts, so no CMS
-  # branch is required — bump this when the repo targets a new v18 patch.
-  CLIENT_REF: ${{ github.event.inputs.client_ref || 'release-18.0.1' }}
+  # Stock v19 client tag. The mocked harness patches a stock client and reverts, so no CMS
+  # branch is required — bump this when the repo targets a new v19 patch.
+  CLIENT_REF: ${{ github.event.inputs.client_ref || 'release-19.0.0' }}
 
 jobs:
   full:
@@ -38,14 +38,14 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
 
-      - name: Setup .NET 10
+      - name: Setup .NET 11
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '11.0.x'
 
-      # --- Umbraco source (v18 client) needed by the mocked-backoffice suites. Cloned BESIDE the
+      # --- Umbraco source (v19 client) needed by the mocked-backoffice suites. Cloned BESIDE the
       # repo (under RUNNER_TEMP, outside GITHUB_WORKSPACE) and cached across runs, so nightly runs
       # skip the slow clone + npm ci. Keeping it out of the workspace also keeps its own
       # examples/**/*.test.ts out of the test runner's discovery/orphan audit.
