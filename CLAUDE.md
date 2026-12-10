@@ -113,6 +113,14 @@ The runner globs `**/examples/**/package.json` and maps script names to suite ty
 - **Backoffice API client** only gets the auth token if a `backofficeEntryPoint` manifest is registered in the bundle the real host loads (`bundle.manifests.ts`), not just the external `index.ts`.
 - **Docs URLs** are pinned to the targeted major: `docs.umbraco.com/umbraco-cms/19.latest/...` on this line (`18.latest/` on `v18/*`). Unversioned `umbraco-cms/...` links always resolve to the *newest* major and silently drift when the next one ships, so never use them. GitBook serves soft 404s (HTTP 200, `<title>Page not found`), so verify paths against the version's sitemap (`docs.umbraco.com/umbraco-cms/[NN.latest/]sitemap-pages.xml`), not by status code.
 
+## Umbraco v19 notes
+
+- **.NET 11 / Node 24.** Umbraco 19 packages target `net11.0` only; the v19 backoffice client and `@umbraco-cms/backoffice` need Node ≥ 24.13.
+- **First boot writes a secret into `appsettings.json`.** v19 generates `Umbraco:CMS:Imaging:HMACSecretKey` and saves it to `Umbraco-CMS.Skills/appsettings.json` (rewriting the file's line endings too). **Never commit it** — `git checkout -- Umbraco-CMS.Skills/appsettings.json` after a run. The `Clean` package also re-copies its views on boot; revert line-ending-only changes under `Umbraco-CMS.Skills/Views/`.
+- **Fresh checkouts/worktrees have no tree-example / notes-wiki frontend.** Their `wwwroot/App_Plugins/` is gitignored, so their real-host E2E finds no extension until you run `npm ci && npm run build` in each `Client/` and then `dotnet build … -p:SkipClientBuild=true` (as `validate-full.yml` does).
+- **Removed config:** `Umbraco:CMS:Content:AllowEditInvariantFromNonDefault` (now a user-group permission).
+- **Health checks** are C# (`HealthCheck` + `[HealthCheck]`, async `GetStatusAsync`/`ExecuteActionAsync`); the docs page still shows the old sync signatures.
+
 ## Releasing
 
 **Branch model.** Each Umbraco major has an integration branch and a stable/released branch:
