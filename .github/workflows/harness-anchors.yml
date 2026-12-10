@@ -15,7 +15,7 @@ on:
   schedule:
     - cron: '30 2 * * *' # 02:30 UTC nightly (before validate-full)
   pull_request:
-    branches: [dev, main, v17/dev, v17/main]
+    branches: [dev, main, v18/dev, v18/main, v17/dev, v17/main]
     paths:
       - 'plugins/umbraco-testing-skills/harness/**'
       - '.github/workflows/harness-anchors.yml'
