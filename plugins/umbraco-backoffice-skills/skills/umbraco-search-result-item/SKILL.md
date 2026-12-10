@@ -14,9 +14,9 @@ A Search Result Item is a custom component that controls how individual search r
 ## Documentation
 Always fetch the latest docs before implementing:
 
-- **Extension Types**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/extending-overview/extension-types
-- **Foundation**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/foundation
-- **Extension Registry**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/extending-overview/extension-registry
+- **Extension Types**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/extending-overview/extension-types
+- **Foundation**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/foundation
+- **Extension Registry**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/extending-overview/extension-registry
 
 ## Related Foundation Skills
 
@@ -34,7 +34,7 @@ Always fetch the latest docs before implementing:
 
 ### Manifest (manifests.ts)
 ```typescript
-import type { ManifestSearchResultItem } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestSearchResultItem } from '@umbraco-cms/backoffice/search';
 
 const manifest: ManifestSearchResultItem = {
   type: 'searchResultItem',
@@ -165,7 +165,7 @@ const manifest: ManifestSearchResultItem = {
 ### Picker Search Result Item
 ```typescript
 // For customizing results in picker search (content pickers, media pickers, etc.)
-import type { ManifestPickerSearchResultItem } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestPickerSearchResultItem } from '@umbraco-cms/backoffice/picker';
 
 const manifest: ManifestPickerSearchResultItem = {
   type: 'pickerSearchResultItem',

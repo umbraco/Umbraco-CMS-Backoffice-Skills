@@ -2,7 +2,7 @@ name: Validate Skills
 
 # Fast, always-on gate. Runs the same deterministic scripts that /validate-skills drives,
 # but directly (no Claude, no tokens) so it can block merges cheaply. The heavy mocked +
-# E2E suites (external v18 client checkout + .NET host) run separately — see validate-full.yml.
+# E2E suites (external v19 client checkout + .NET host) run separately — see validate-full.yml.
 
 on:
   pull_request:
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - name: Install validator deps
         working-directory: .claude/skills/umbraco-skill-validator/scripts
         run: npm install --no-audit --no-fund
@@ -51,7 +51,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - name: Install analyzer deps
         working-directory: .claude/skills/umbraco-skill-code-analyzer/scripts
         run: npm install --no-audit --no-fund
@@ -74,7 +74,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - name: Install test-runner deps
         working-directory: .claude/skills/umbraco-skill-test-runner/scripts
         run: npm install --no-audit --no-fund

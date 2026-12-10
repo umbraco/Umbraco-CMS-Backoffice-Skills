@@ -12,6 +12,6 @@
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
-    "@umbraco-cms/backoffice": "^18.0.0"
+    "@umbraco-cms/backoffice": "^19.0.0"
   }
 }

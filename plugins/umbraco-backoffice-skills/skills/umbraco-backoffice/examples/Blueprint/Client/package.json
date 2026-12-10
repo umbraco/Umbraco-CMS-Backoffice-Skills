@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "@hey-api/openapi-ts": "^0.99.0",
-    "@umbraco-cms/backoffice": "^18.0.0",
+    "@umbraco-cms/backoffice": "^19.0.0",
     "chalk": "^5.6.0",
     "cross-env": "^10.0.0",
     "node-fetch": "^3.3.2",

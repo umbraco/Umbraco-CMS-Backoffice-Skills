@@ -14,10 +14,10 @@ Property Value Presets provide default values when users create new content. The
 ## Documentation
 Always fetch the latest docs before implementing:
 
-- **Main docs**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/extending-overview/extension-types/property-value-preset
-- **Property Editors**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/property-editors
-- **Foundation**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/foundation
-- **Extension Registry**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/extending-overview/extension-registry
+- **Main docs**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/extending-overview/extension-types/property-value-preset
+- **Property Editors**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/property-editors
+- **Foundation**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/foundation
+- **Extension Registry**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/extending-overview/extension-registry
 
 ## Workflow
 
@@ -30,7 +30,7 @@ Always fetch the latest docs before implementing:
 
 ### Manifest (manifests.ts)
 ```typescript
-import type { ManifestPropertyValuePreset } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestPropertyValuePreset } from '@umbraco-cms/backoffice/property';
 
 const manifest: ManifestPropertyValuePreset = {
   type: 'propertyValuePreset',
@@ -45,10 +45,10 @@ export const manifests = [manifest];
 
 ### Preset Implementation (default-text-preset.ts)
 ```typescript
-import type { UmbPropertyValuePresetApi } from '@umbraco-cms/backoffice/property';
+import type { UmbPropertyValuePreset } from '@umbraco-cms/backoffice/property';
 
-export class DefaultTextPreset implements UmbPropertyValuePresetApi {
-  async processValue(value: unknown, config: unknown): Promise<unknown> {
+export class DefaultTextPreset implements UmbPropertyValuePreset<string> {
+  async processValue(value: string | undefined): Promise<string> {
     // Return default if no value exists
     return value ? value : 'Default text value';
   }
@@ -63,14 +63,15 @@ export default DefaultTextPreset;
 
 ### Dynamic Default Based on Config
 ```typescript
-import type { UmbPropertyValuePresetApi, UmbPropertyEditorConfigCollection } from '@umbraco-cms/backoffice/property';
+import type { UmbPropertyValuePreset } from '@umbraco-cms/backoffice/property';
+import type { UmbPropertyEditorConfig } from '@umbraco-cms/backoffice/property-editor';
 
-export class DynamicPreset implements UmbPropertyValuePresetApi {
-  async processValue(value: unknown, config: UmbPropertyEditorConfigCollection): Promise<unknown> {
+export class DynamicPreset implements UmbPropertyValuePreset<string> {
+  async processValue(value: string | undefined, config: UmbPropertyEditorConfig): Promise<string> {
     if (value) return value;
 
-    // Use configuration to determine default
-    const defaultFromConfig = config?.getValueByAlias('defaultValue');
+    // config is the Data Type configuration: an array of { alias, value } entries
+    const defaultFromConfig = config.find((entry) => entry.alias === 'defaultValue')?.value as string | undefined;
     return defaultFromConfig || 'Fallback default';
   }
 
@@ -82,10 +83,10 @@ export default DynamicPreset;
 
 ### Async Default (e.g., from API)
 ```typescript
-import type { UmbPropertyValuePresetApi } from '@umbraco-cms/backoffice/property';
+import type { UmbPropertyValuePreset } from '@umbraco-cms/backoffice/property';
 
-export class ApiPreset implements UmbPropertyValuePresetApi {
-  async processValue(value: unknown, config: unknown): Promise<unknown> {
+export class ApiPreset implements UmbPropertyValuePreset<string> {
+  async processValue(value: string | undefined): Promise<string> {
     if (value) return value;
 
     // Fetch default from server
@@ -136,8 +137,10 @@ const enhancedPreset: ManifestPropertyValuePreset = {
 
 ### Date Default Example
 ```typescript
-export class TodayDatePreset implements UmbPropertyValuePresetApi {
-  async processValue(value: unknown, config: unknown): Promise<unknown> {
+import type { UmbPropertyValuePreset } from '@umbraco-cms/backoffice/property';
+
+export class TodayDatePreset implements UmbPropertyValuePreset<string> {
+  async processValue(value: string | undefined): Promise<string> {
     if (value) return value;
     return new Date().toISOString().split('T')[0]; // Today's date
   }

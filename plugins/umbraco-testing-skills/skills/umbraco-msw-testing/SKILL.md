@@ -101,7 +101,7 @@ export default {
             '@umbraco-cms/backoffice/controller-api':
               '/node_modules/@umbraco-cms/backoffice/dist-cms/libs/controller-api/index.js',
             '@umbraco-cms/backoffice/class-api':
-              '/node_modules/@umbraco-cms/backoffice/dist-cms/packages/core/class-api/index.js',
+              '/node_modules/@umbraco-cms/backoffice/dist-cms/libs/class-api/index.js',
           },
         },
       },

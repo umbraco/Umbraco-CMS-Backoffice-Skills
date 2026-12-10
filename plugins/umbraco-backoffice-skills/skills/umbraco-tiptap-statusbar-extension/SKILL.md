@@ -14,10 +14,10 @@ A Tiptap Statusbar Extension adds components to the status bar at the bottom of 
 ## Documentation
 Always fetch the latest docs before implementing:
 
-- **Extension Types**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/extending-overview/extension-types
-- **Rich Text Editor**: https://docs.umbraco.com/umbraco-cms/model-your-content/property-editors/built-in-umbraco-property-editors/rich-text-editor
+- **Extension Types**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/extending-overview/extension-types
+- **Rich Text Editor**: https://docs.umbraco.com/umbraco-cms/19.latest/model-your-content/property-editors/built-in-umbraco-property-editors/rich-text-editor
 - **Tiptap Docs**: https://tiptap.dev/docs/editor/extensions/overview
-- **Foundation**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/foundation
+- **Foundation**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/foundation
 
 ## Related Skills
 
@@ -41,7 +41,7 @@ Always fetch the latest docs before implementing:
 
 ### Manifest (manifests.ts)
 ```typescript
-import type { ManifestTiptapStatusbarExtension } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestTiptapStatusbarExtension } from '@umbraco-cms/backoffice/tiptap';
 
 const manifest: ManifestTiptapStatusbarExtension = {
   type: 'tiptapStatusbarExtension',

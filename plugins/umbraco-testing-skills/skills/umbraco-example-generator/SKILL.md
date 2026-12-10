@@ -116,7 +116,7 @@ VITE_EXAMPLE_PATH=/path/to/your/extension VITE_UMBRACO_USE_MSW=on npm run dev
 3. `index.ts` imports `<VITE_EXAMPLE_PATH>/index.ts` and registers its exports with `umbExtensionsRegistry`
 4. A shared-package resolver maps `@umbraco-cms/backoffice`, `lit` and `@umbraco-ui/uui` to the client's copy (avoids duplicate Lit/UUI)
 
-Absolute-path support (steps 2 & 4) needs a v18 client built with external-example support. When
+Absolute-path support (steps 2 & 4) needs a v19 client built with external-example support. When
 running this repo's mocked E2E suites, the Playwright harness injects that support into the client
 at `UMBRACO_CLIENT_PATH` automatically and reverts afterwards — see the `umbraco-mocked-backoffice` skill.
 
@@ -207,7 +207,7 @@ export const manifests = [
   "name": "my-extension",
   "type": "module",
   "devDependencies": {
-    "@umbraco-cms/backoffice": "^18.0.0",
+    "@umbraco-cms/backoffice": "^19.0.0",
     "typescript": "~5.8.0"
   }
 }

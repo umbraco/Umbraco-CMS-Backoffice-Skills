@@ -7,7 +7,7 @@ const d = [
     name: "Time Dashboard Entrypoint",
     alias: "TimeDashboard.Entrypoint",
     type: "backofficeEntryPoint",
-    js: () => import("./entrypoint-CiNglze8.js")
+    js: () => import("./entrypoint-DNzvyBaP.js")
   }
 ], h = [
   {
