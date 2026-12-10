@@ -10,7 +10,7 @@ Two plugins (see `.claude-plugin/marketplace.json`):
 - **`umbraco-cms-backoffice-skills`** (`plugins/umbraco-backoffice-skills/`, ~65 skills) — Foundation concepts, Extension Types, Property Editors, Rich Text, Backend, Setup.
 - **`umbraco-cms-backoffice-testing-skills`** (`plugins/umbraco-testing-skills/`, ~8 skills) — unit, MSW/mocked, and E2E testing.
 
-Both are versioned to the targeted Umbraco major (currently **18**). Within a major, each plugin carries its own patch/minor and the two can diverge — a release bumps **only the plugins whose files actually changed** since the last release. A plugin's version must be identical in its own `plugin.json` and its entry in `marketplace.json`. See **Releasing** below.
+Both are versioned to the targeted Umbraco major (**18**). This is the **v18 maintenance line** (`v18/dev` → `v18/main`); `dev`/`main` target v19. Within a major, each plugin carries its own patch/minor and the two can diverge — a release bumps **only the plugins whose files actually changed** since the last release. A plugin's version must be identical in its own `plugin.json` and its entry in `marketplace.json`. See **Releasing** below.
 
 ## Layout
 
@@ -111,7 +111,7 @@ The runner globs `**/examples/**/package.json` and maps script names to suite ty
 - **OpenAPI dropped Swashbuckle**: register a backoffice API document with `builder.AddBackOfficeOpenApiDocument(name, doc => doc.WithTitle(...).WithBackOfficeAuthentication()...)`, not `SwaggerGenOptions`.
 - **Property editor value events**: dispatch `UmbChangeEvent` from `@umbraco-cms/backoffice/event`, not the legacy `property-value-change` CustomEvent.
 - **Backoffice API client** only gets the auth token if a `backofficeEntryPoint` manifest is registered in the bundle the real host loads (`bundle.manifests.ts`), not just the external `index.ts`.
-- **Docs URLs** for backoffice moved to `docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/...` (was `.../customizing/...`).
+- **Docs URLs** are pinned to the v18 docs: `docs.umbraco.com/umbraco-cms/18.latest/...`. Unversioned `umbraco-cms/...` links resolve to the newest major (v19 since 12-2026), so never use them on this line. GitBook serves soft 404s (HTTP 200, `<title>Page not found`), so verify paths by page title, not status code.
 
 ## Releasing
 
@@ -119,7 +119,8 @@ The runner globs `**/examples/**/package.json` and maps script names to suite ty
 
 | Major | Integration (feature PRs land here) | Stable (releases live here) |
 |---|---|---|
-| 18 (current) | `dev` | `main` |
+| 19 (current) | `dev` | `main` |
+| 18 (this branch) | `v18/dev` | `v18/main` |
 | 17 | `v17/dev` | `v17/main` |
 
 Feature PRs merge into the integration branch. A **release promotes the integration branch to
@@ -132,7 +133,7 @@ There are **three** version fields, and the two per-plugin ones must stay paired
 - `.claude-plugin/marketplace.json` → each `plugins[].version` — one per plugin.
 - `plugins/<plugin>/.claude-plugin/plugin.json` → `version` — must equal that plugin's marketplace entry.
 
-Steps (shown for the 18 line — for 17 substitute `v17/dev` / `v17/main`):
+Steps (shown for the v18 line — `v18/dev` → `v18/main`; for 19 use `dev` / `main`, for 17 `v17/dev` / `v17/main`):
 
 1. **Find the last release** and confirm the target version:
    ```bash

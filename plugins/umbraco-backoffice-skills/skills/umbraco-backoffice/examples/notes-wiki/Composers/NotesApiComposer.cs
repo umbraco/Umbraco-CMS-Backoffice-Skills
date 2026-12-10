@@ -19,7 +19,7 @@ public class NotesApiComposer : IComposer
 
         // Add a dedicated backoffice OpenAPI document for the Notes Wiki API.
         // This is available at /umbraco/swagger/noteswiki/swagger.json
-        // See https://docs.umbraco.com/umbraco-cms/extend-your-project/tutorials/creating-a-backoffice-api
+        // See https://docs.umbraco.com/umbraco-cms/18.latest/extend-your-project/tutorials/creating-a-backoffice-api
         builder.AddBackOfficeOpenApiDocument(
             Constants.ApiName,
             document => document
