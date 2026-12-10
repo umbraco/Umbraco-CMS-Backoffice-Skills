@@ -37,7 +37,7 @@ Always fetch the latest docs before implementing:
 
 ### Manifest (manifests.ts)
 ```typescript
-import type { ManifestPackageView } from '@umbraco-cms/backoffice/packages';
+import type { ManifestPackageView } from '@umbraco-cms/backoffice/package';
 
 export const manifests: Array<ManifestPackageView> = [
   {

@@ -74,7 +74,7 @@ export const manifests = [
 ### Interactive Header App Element (header-app.element.ts)
 ```typescript
 import { html, customElement } from '@umbraco-cms/backoffice/external/lit';
-import { UmbHeaderAppButtonElement } from '@umbraco-cms/backoffice/header-app';
+import { UmbHeaderAppButtonElement } from '@umbraco-cms/backoffice/components';
 
 @customElement('my-header-app')
 export class MyHeaderAppElement extends UmbHeaderAppButtonElement {

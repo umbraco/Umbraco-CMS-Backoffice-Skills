@@ -99,7 +99,7 @@ export default {
             '@umbraco-cms/backoffice/controller-api':
               '/node_modules/@umbraco-cms/backoffice/dist-cms/libs/controller-api/index.js',
             '@umbraco-cms/backoffice/class-api':
-              '/node_modules/@umbraco-cms/backoffice/dist-cms/packages/core/class-api/index.js',
+              '/node_modules/@umbraco-cms/backoffice/dist-cms/libs/class-api/index.js',
             // Add other imports as needed
           },
         },
@@ -128,8 +128,8 @@ export default {
 
 | Type | Location | Example |
 |------|----------|---------|
-| **Libs** (low-level APIs) | `dist-cms/libs/` | `element-api`, `observable-api` |
-| **Packages** (features) | `dist-cms/packages/` | `core/lit-element`, `core/class-api` |
+| **Libs** (low-level APIs) | `dist-cms/libs/` | `element-api`, `observable-api`, `class-api` |
+| **Packages** (features) | `dist-cms/packages/` | `core/lit-element` |
 
 **Common mistake**: Using `dist/packages` instead of `dist-cms` causes 404 errors.
 

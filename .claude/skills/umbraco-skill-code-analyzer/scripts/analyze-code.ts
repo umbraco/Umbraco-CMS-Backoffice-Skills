@@ -51,7 +51,21 @@ interface AnalysisReport {
   };
 }
 
-// Known @umbraco-cms/backoffice submodules (common ones)
+// The real @umbraco-cms/backoffice entry points: the `exports` map of the version installed next
+// to this script (it tracks the major these skills target). Import paths are checked against it
+// exactly. Only when it can't be read does the analyzer fall back to the hand-kept list below.
+const INSTALLED_BACKOFFICE_EXPORTS: Set<string> | null = (() => {
+  try {
+    const pkg = JSON.parse(
+      readFileSync(join(__dirname, 'node_modules/@umbraco-cms/backoffice/package.json'), 'utf-8')
+    );
+    return new Set(Object.keys(pkg.exports ?? {}).map(k => k.replace(/^\.\//, '')));
+  } catch {
+    return null;
+  }
+})();
+
+// Fallback list of @umbraco-cms/backoffice submodules (common ones)
 const KNOWN_BACKOFFICE_MODULES = new Set([
   'action',
   'audit-log',
@@ -290,6 +304,19 @@ function analyzeImports(code: string, startLine: number): CodeIssue[] {
     while ((match = importPattern.exec(line)) !== null) {
       const importPath = match[1];
       const modulePath = importPath.replace('@umbraco-cms/backoffice/', '');
+
+      if (INSTALLED_BACKOFFICE_EXPORTS) {
+        if (!INSTALLED_BACKOFFICE_EXPORTS.has(modulePath)) {
+          issues.push({
+            line: lineNum,
+            type: 'invalid-import',
+            value: importPath,
+            message: `Not exported by the installed @umbraco-cms/backoffice: ${importPath}`,
+            severity: 'error',
+          });
+        }
+        continue;
+      }
 
       // Check if module is known
       if (!KNOWN_BACKOFFICE_MODULES.has(modulePath)) {

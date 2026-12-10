@@ -14,7 +14,7 @@ const PROJECT_ROOT = resolve(__dirname, '../../../../');
 // Types
 interface Issue {
   line: number;
-  type: 'broken-url' | 'missing-skill' | 'invalid-path' | 'missing-file' | 'redirect';
+  type: 'broken-url' | 'missing-skill' | 'invalid-path' | 'missing-file' | 'redirect' | 'unversioned-docs-url';
   value: string;
   status: number | null;
   message: string;
@@ -176,6 +176,76 @@ async function checkUrl(url: string): Promise<{ status: number; redirect?: strin
   }
 }
 
+// --- Umbraco CMS docs (docs.umbraco.com/umbraco-cms) -------------------------------------
+// GitBook answers a missing page with HTTP 200 + "Page not found" (a soft 404), and while a
+// major is the newest one its `NN.latest/<path>` URLs 30x to the unversioned `<path>`. So a
+// HEAD check can neither catch a wrong path nor stay quiet on a correct one. Instead, check the
+// path against that version's sitemap (one fetch per version), and require a version segment:
+// unversioned links follow whatever the newest major is and silently drift when one ships.
+const CMS_DOCS_PATTERN = /^https:\/\/docs\.umbraco\.com\/umbraco-cms(?:\/(\d+\.latest))?(?:\/(.*))?$/;
+const sitemapCache = new Map<string, Promise<Set<string> | null>>();
+
+async function fetchText(url: string): Promise<string | null> {
+  try {
+    return await urlRetryPolicy.execute(async () => {
+      const res = await fetch(url);
+      if (res.status >= 500) throw new Error(`Server error: ${res.status}`);
+      return res.ok ? await res.text() : null;
+    });
+  } catch {
+    return null;
+  }
+}
+
+function loadCmsSitemap(version: string | undefined): Promise<Set<string> | null> {
+  const key = version ?? 'current';
+  if (!sitemapCache.has(key)) {
+    sitemapCache.set(key, (async () => {
+      // Versioned sitemaps exist only for majors that are no longer the newest; the newest
+      // major's pages are in the unversioned sitemap (which its NN.latest/ URLs redirect to).
+      const index = (await fetchText('https://docs.umbraco.com/sitemap.xml')) ?? '';
+      const versioned = version && index.includes(`/umbraco-cms/${version}/sitemap-pages.xml`);
+      const base = versioned ? `https://docs.umbraco.com/umbraco-cms/${version}/` : 'https://docs.umbraco.com/umbraco-cms/';
+      const xml = await fetchText(`${base}sitemap-pages.xml`);
+      if (!xml) return null;
+      const paths = new Set<string>();
+      for (const [, loc] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+        if (loc.startsWith(base)) paths.add(loc.slice(base.length).replace(/\/$/, ''));
+      }
+      paths.add('');
+      return paths;
+    })());
+  }
+  return sitemapCache.get(key)!;
+}
+
+/**
+ * Checks a docs.umbraco.com/umbraco-cms URL. Returns null for any other URL. `verified` is false
+ * when the sitemap couldn't be loaded, in which case the caller still runs the HEAD check.
+ */
+async function checkCmsDocsUrl(url: string, line: number): Promise<{ issues: Issue[]; verified: boolean } | null> {
+  const match = CMS_DOCS_PATTERN.exec(url.replace(/[#?].*$/, '').replace(/[.,:;]+$/, ''));
+  if (!match) return null;
+  const [, version, rawPath = ''] = match;
+  const path = rawPath.replace(/\/$/, '');
+  const issues: Issue[] = [];
+  if (!version) {
+    issues.push({
+      line, type: 'unversioned-docs-url', value: url, status: null,
+      message: 'Pin the docs link to the targeted major (umbraco-cms/NN.latest/...): unversioned links follow the newest major'
+    });
+  }
+  const sitemap = await loadCmsSitemap(version);
+  if (!sitemap) return { issues, verified: false };
+  if (!sitemap.has(path)) {
+    issues.push({
+      line, type: 'broken-url', value: url, status: 200,
+      message: `Not in the ${version ?? 'current'} docs sitemap (GitBook serves missing pages as a soft 404)`
+    });
+  }
+  return { issues, verified: true };
+}
+
 // Check if skill exists
 async function checkSkillExists(name: string, allSkillNames: string[]): Promise<boolean> {
   return allSkillNames.includes(name);
@@ -251,6 +321,14 @@ async function validateSkill(
     }
 
     stats.urlsChecked++;
+
+    const docs = await checkCmsDocsUrl(url, line);
+    if (docs) {
+      issues.push(...docs.issues);
+      if (docs.issues.some(i => i.type === 'broken-url')) stats.urlsBroken++;
+      if (docs.verified) continue;
+    }
+
     await new Promise(r => setTimeout(r, URL_BATCH_DELAY)); // Rate limiting
 
     const result = await checkUrl(url);
