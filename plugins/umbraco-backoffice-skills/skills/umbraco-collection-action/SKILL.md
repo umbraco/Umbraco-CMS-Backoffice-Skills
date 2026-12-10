@@ -41,7 +41,7 @@ Always fetch the latest docs before implementing:
 
 ### Manifest (manifests.ts)
 ```typescript
-import type { ManifestCollectionAction } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestCollectionAction } from '@umbraco-cms/backoffice/collection';
 
 const manifest: ManifestCollectionAction = {
   type: 'collectionAction',

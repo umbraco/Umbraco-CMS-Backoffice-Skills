@@ -34,7 +34,7 @@ Always fetch the latest docs before implementing:
 
 ### Manifest (manifests.ts)
 ```typescript
-import type { ManifestTheme } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestTheme } from '@umbraco-cms/backoffice/themes';
 
 export const manifests: Array<ManifestTheme> = [
   {

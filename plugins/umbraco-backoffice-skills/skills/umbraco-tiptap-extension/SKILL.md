@@ -38,7 +38,7 @@ Always fetch the latest docs before implementing:
 
 ### Manifest (manifests.ts)
 ```typescript
-import type { ManifestTiptapExtension } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestTiptapExtension } from '@umbraco-cms/backoffice/tiptap';
 
 const manifest: ManifestTiptapExtension = {
   type: 'tiptapExtension',

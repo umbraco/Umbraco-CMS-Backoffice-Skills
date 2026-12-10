@@ -37,7 +37,7 @@ Always fetch the latest docs before implementing:
 
 ### Manifest (manifests.ts)
 ```typescript
-import type { ManifestSearchProvider } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestSearchProvider } from '@umbraco-cms/backoffice/search';
 
 const manifest: ManifestSearchProvider = {
   type: 'searchProvider',

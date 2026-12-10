@@ -70,7 +70,7 @@ export const manifests = [manifest];
 import { html, css, customElement, property, state } from '@umbraco-cms/backoffice/external/lit';
 import { UmbLitElement } from '@umbraco-cms/backoffice/lit-element';
 import { UMB_NOTIFICATION_CONTEXT } from '@umbraco-cms/backoffice/notification';
-import type { UmbMfaProviderConfigurationElementProps } from '@umbraco-cms/backoffice/user';
+import type { UmbMfaProviderConfigurationElementProps } from '@umbraco-cms/backoffice/current-user';
 
 @customElement('my-mfa-setup')
 export class MyMfaSetupElement extends UmbLitElement implements UmbMfaProviderConfigurationElementProps {

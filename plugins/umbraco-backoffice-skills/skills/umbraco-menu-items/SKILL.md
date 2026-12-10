@@ -34,7 +34,7 @@ If you need to explain these foundational concepts when implementing menu items,
 - **Umbraco Element**: When implementing custom menu item elements, explaining UmbLitElement, or creating menu item components
   - Reference skill: `umbraco-umbraco-element`
 
-- **Controllers**: When implementing UmbMenuItemAction, action logic, execute methods, or menu item behavior
+- **Controllers**: When implementing UmbMenuItemActionApiBase, action logic, execute methods, or menu item behavior
   - Reference skill: `umbraco-controllers`
 
 - **Context API**: When implementing context access or service consumption from menu item actions
@@ -88,9 +88,9 @@ export const manifests = [
 
 ### Action Implementation (menu-item-action.ts)
 ```typescript
-import { UmbMenuItemAction } from '@umbraco-cms/backoffice/menu';
+import { UmbMenuItemActionApiBase } from '@umbraco-cms/backoffice/menu';
 
-export class MyMenuItemAction extends UmbMenuItemAction {
+export class MyMenuItemAction extends UmbMenuItemActionApiBase {
   async execute() {
     console.log('Menu item clicked!');
     // Perform custom logic here

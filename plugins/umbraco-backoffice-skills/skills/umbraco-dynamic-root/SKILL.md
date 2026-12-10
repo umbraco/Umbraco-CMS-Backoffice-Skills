@@ -33,7 +33,7 @@ Always fetch the latest docs before implementing:
 
 ### Dynamic Root Origin Manifest
 ```typescript
-import type { ManifestDynamicRootOrigin } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestDynamicRootOrigin } from '@umbraco-cms/backoffice/dynamic-root';
 
 const manifest: ManifestDynamicRootOrigin = {
   type: 'dynamicRootOrigin',
@@ -52,7 +52,7 @@ export const manifests = [manifest];
 
 ### Dynamic Root Query Step Manifest
 ```typescript
-import type { ManifestDynamicRootQueryStep } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestDynamicRootQueryStep } from '@umbraco-cms/backoffice/dynamic-root';
 
 const manifest: ManifestDynamicRootQueryStep = {
   type: 'dynamicRootQueryStep',
@@ -71,7 +71,7 @@ export const manifests = [manifest];
 
 ### Multiple Origins and Steps
 ```typescript
-import type { ManifestDynamicRootOrigin, ManifestDynamicRootQueryStep } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestDynamicRootOrigin, ManifestDynamicRootQueryStep } from '@umbraco-cms/backoffice/dynamic-root';
 
 const originManifests: ManifestDynamicRootOrigin[] = [
   {

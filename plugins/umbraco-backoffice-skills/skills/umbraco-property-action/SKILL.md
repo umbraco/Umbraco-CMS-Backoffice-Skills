@@ -38,7 +38,7 @@ Always fetch the latest docs before implementing:
 
 ### Manifest (manifests.ts)
 ```typescript
-import type { ManifestPropertyAction } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestPropertyAction } from '@umbraco-cms/backoffice/property-action';
 
 const manifest: ManifestPropertyAction = {
   type: 'propertyAction',

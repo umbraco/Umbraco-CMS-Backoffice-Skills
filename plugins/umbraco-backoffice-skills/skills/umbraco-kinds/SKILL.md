@@ -29,7 +29,7 @@ Always fetch the latest docs before implementing:
 
 ### Registering a Kind
 ```typescript
-import type { UmbExtensionManifestKind } from '@umbraco-cms/backoffice/extension-api';
+import type { UmbExtensionManifestKind } from '@umbraco-cms/backoffice/extension-registry';
 
 export const customButtonKind: UmbExtensionManifestKind = {
   type: 'kind',

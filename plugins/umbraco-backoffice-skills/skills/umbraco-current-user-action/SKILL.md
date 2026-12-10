@@ -37,7 +37,7 @@ Always fetch the latest docs before implementing:
 
 ### Manifest with Default Kind (manifests.ts)
 ```typescript
-import type { ManifestCurrentUserActionDefaultKind } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestCurrentUserActionDefaultKind } from '@umbraco-cms/backoffice/current-user';
 
 const manifest: ManifestCurrentUserActionDefaultKind = {
   type: 'currentUserAction',
@@ -135,7 +135,7 @@ const manifest: ManifestCurrentUserActionDefaultKind = {
 
 ### Custom Element Action
 ```typescript
-import type { ManifestCurrentUserAction } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestCurrentUserAction } from '@umbraco-cms/backoffice/current-user';
 
 const manifest: ManifestCurrentUserAction = {
   type: 'currentUserAction',

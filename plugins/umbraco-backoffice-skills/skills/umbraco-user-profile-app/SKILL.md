@@ -37,7 +37,7 @@ Always fetch the latest docs before implementing:
 
 ### Manifest (manifests.ts)
 ```typescript
-import type { ManifestUserProfileApp } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestUserProfileApp } from '@umbraco-cms/backoffice/current-user';
 
 const manifest: ManifestUserProfileApp = {
   type: 'userProfileApp',

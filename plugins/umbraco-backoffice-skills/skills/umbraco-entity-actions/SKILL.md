@@ -52,7 +52,7 @@ This example shows entity actions integrated with user permission controls.
 
 ### Manifest (manifests.ts)
 ```typescript
-import type { ManifestEntityAction } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestEntityAction } from '@umbraco-cms/backoffice/entity-action';
 import { MyEntityAction } from './my-entity-action.js';
 
 const manifest: ManifestEntityAction = {

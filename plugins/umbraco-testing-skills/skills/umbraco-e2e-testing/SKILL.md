@@ -313,27 +313,53 @@ await umbracoApi.dataType.create('MyType', 'Umbraco.TextBox', 'Umb.PropertyEdito
 For complex test data, use the builders exported by `@umbraco-cms/acceptance-test-helpers`:
 
 ```typescript
-import { DocumentTypeBuilder, DocumentBuilder } from '@umbraco-cms/acceptance-test-helpers';
+import { test, DocumentTypeBuilder, DocumentBuilder } from '@umbraco-cms/acceptance-test-helpers';
 
 test('create complex document type', async ({ umbracoApi }) => {
-  // Build a document type with multiple properties
+  // Properties reference data types by ID
+  const textstring = await umbracoApi.dataType.getByName('Textstring');
+  const richText = await umbracoApi.dataType.getByName('Richtext editor');
+  const groupId = crypto.randomUUID();
+
+  // Build a document type with a group and multiple properties
   const docType = new DocumentTypeBuilder()
     .withName('Article')
     .withAlias('article')
-    .addGroup()
+    .withAllowedAsRoot(true)
+    .addContainer()
+      .withId(groupId)
       .withName('Content')
-      .addTextBoxProperty()
-        .withAlias('title')
-        .withLabel('Title')
-        .done()
-      .addRichTextProperty()
-        .withAlias('body')
-        .withLabel('Body')
-        .done()
+      .withType('Group')
+      .done()
+    .addProperty()
+      .withContainerId(groupId)
+      .withAlias('title')
+      .withName('Title')
+      .withDataTypeId(textstring.id)
+      .done()
+    .addProperty()
+      .withContainerId(groupId)
+      .withAlias('body')
+      .withName('Body')
+      .withDataTypeId(richText.id)
       .done()
     .build();
 
-  await umbracoApi.documentType.create(docType);
+  const documentTypeId = await umbracoApi.documentType.create(docType);
+
+  // Create a document of that type
+  const document = new DocumentBuilder()
+    .withDocumentTypeId(documentTypeId)
+    .addVariant()
+      .withName('My Article')
+      .done()
+    .addValue()
+      .withAlias('title')
+      .withValue('Hello World')
+      .done()
+    .build();
+
+  await umbracoApi.document.create(document);
 });
 ```
 

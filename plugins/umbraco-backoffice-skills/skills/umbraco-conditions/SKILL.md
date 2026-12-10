@@ -165,7 +165,7 @@ const manifest = {
 
 ### Custom Condition Implementation
 ```typescript
-import { UmbConditionBase } from '@umbraco-cms/backoffice/extension-api';
+import { UmbConditionBase } from '@umbraco-cms/backoffice/extension-registry';
 import { UmbControllerHost } from '@umbraco-cms/backoffice/controller-api';
 
 export class MyCustomCondition extends UmbConditionBase<MyConditionConfig> {

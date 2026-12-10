@@ -59,7 +59,7 @@ This example demonstrates a custom block view implementation. Study this for pro
 
 ### Manifest (TypeScript)
 ```typescript
-import type { ManifestBlockEditorCustomView } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestBlockEditorCustomView } from '@umbraco-cms/backoffice/block-custom-view';
 
 const manifest: ManifestBlockEditorCustomView = {
   type: 'blockEditorCustomView',
@@ -77,7 +77,8 @@ export const manifests = [manifest];
 ```typescript
 import { html, css, customElement, property } from '@umbraco-cms/backoffice/external/lit';
 import { UmbLitElement } from '@umbraco-cms/backoffice/lit-element';
-import type { UmbBlockEditorCustomViewElement, UmbBlockDataType } from '@umbraco-cms/backoffice/block';
+import type { UmbBlockDataType } from '@umbraco-cms/backoffice/block';
+import type { UmbBlockEditorCustomViewElement } from '@umbraco-cms/backoffice/block-custom-view';
 
 @customElement('my-hero-block-view')
 export class MyHeroBlockViewElement extends UmbLitElement implements UmbBlockEditorCustomViewElement {

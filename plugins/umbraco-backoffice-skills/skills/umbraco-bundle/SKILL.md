@@ -45,7 +45,7 @@ Always fetch the latest docs before implementing:
 
 ### Bundle File (manifests.ts)
 ```typescript
-import type { UmbExtensionManifest } from '@umbraco-cms/backoffice/extension-api';
+
 
 export const manifests: Array<UmbExtensionManifest> = [
   {

@@ -38,7 +38,7 @@ Always fetch the latest docs before implementing:
 
 ### Manifest (manifests.ts)
 ```typescript
-import type { ManifestEntityCreateOptionAction } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestEntityCreateOptionAction } from '@umbraco-cms/backoffice/entity-create-option-action';
 
 const manifest: ManifestEntityCreateOptionAction = {
   type: 'entityCreateOptionAction',

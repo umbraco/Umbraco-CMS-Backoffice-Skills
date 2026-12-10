@@ -38,7 +38,7 @@ Always fetch the latest docs before implementing:
 
 ### Button Kind Manifest (manifests.ts)
 ```typescript
-import type { ManifestTiptapToolbarExtensionButtonKind } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestTiptapToolbarExtensionButtonKind } from '@umbraco-cms/backoffice/tiptap';
 
 const manifest: ManifestTiptapToolbarExtensionButtonKind = {
   type: 'tiptapToolbarExtension',
@@ -93,7 +93,7 @@ export default class CustomToolbarApi extends UmbTiptapToolbarElementApiBase {
 
 ### Menu Kind Manifest
 ```typescript
-import type { ManifestTiptapToolbarExtensionMenuKind } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestTiptapToolbarExtensionMenuKind } from '@umbraco-cms/backoffice/tiptap';
 
 const manifest: ManifestTiptapToolbarExtensionMenuKind = {
   type: 'tiptapToolbarExtension',
@@ -142,7 +142,7 @@ export default class HeadingsToolbarApi extends UmbTiptapToolbarElementApiBase {
 
 ### Style Menu Kind
 ```typescript
-import type { ManifestTiptapToolbarExtensionStyleMenuKind } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestTiptapToolbarExtensionStyleMenuKind } from '@umbraco-cms/backoffice/tiptap';
 
 const manifest: ManifestTiptapToolbarExtensionStyleMenuKind = {
   type: 'tiptapToolbarExtension',
@@ -176,7 +176,7 @@ const manifest: ManifestTiptapToolbarExtensionStyleMenuKind = {
 
 ### Color Picker Button Kind
 ```typescript
-import type { ManifestTiptapToolbarExtensionColorPickerButtonKind } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestTiptapToolbarExtensionColorPickerButtonKind } from '@umbraco-cms/backoffice/tiptap';
 
 const manifest: ManifestTiptapToolbarExtensionColorPickerButtonKind = {
   type: 'tiptapToolbarExtension',

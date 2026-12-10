@@ -34,7 +34,7 @@ Always fetch the latest docs before implementing:
 
 ### Manifest (manifests.ts)
 ```typescript
-import type { ManifestSearchResultItem } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestSearchResultItem } from '@umbraco-cms/backoffice/search';
 
 const manifest: ManifestSearchResultItem = {
   type: 'searchResultItem',
@@ -165,7 +165,7 @@ const manifest: ManifestSearchResultItem = {
 ### Picker Search Result Item
 ```typescript
 // For customizing results in picker search (content pickers, media pickers, etc.)
-import type { ManifestPickerSearchResultItem } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestPickerSearchResultItem } from '@umbraco-cms/backoffice/picker';
 
 const manifest: ManifestPickerSearchResultItem = {
   type: 'pickerSearchResultItem',

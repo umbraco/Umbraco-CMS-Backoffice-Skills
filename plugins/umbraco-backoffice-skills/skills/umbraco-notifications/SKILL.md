@@ -174,10 +174,10 @@ async saveData() {
 
 ### Notification in Action Handler
 ```typescript
-import { UmbMenuItemAction } from '@umbraco-cms/backoffice/menu';
+import { UmbMenuItemActionApiBase } from '@umbraco-cms/backoffice/menu';
 import { UMB_NOTIFICATION_CONTEXT } from '@umbraco-cms/backoffice/notification';
 
-export class MyAction extends UmbMenuItemAction {
+export class MyAction extends UmbMenuItemActionApiBase {
   async execute() {
     const context = await this.getContext(UMB_NOTIFICATION_CONTEXT);
 
