@@ -100,9 +100,9 @@ const id = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
 **Debug checklist:**
 
 - [ ] Is there a CORS error in the Console?
-- [ ] Check request headers - is Authorization header present?
+- [ ] Check the request sends the auth cookie (`credentials: 'include'`, set by `configureClient()`) — there is no `Authorization` header in Umbraco 19
 - [ ] For custom APIs, verify OpenAPI client is configured
-- [ ] Try refreshing the page to get new auth token
+- [ ] Try refreshing the page to renew the session
 - [ ] Check if API endpoint is correct (no typos in URL)
 
 **If using custom API controllers:**

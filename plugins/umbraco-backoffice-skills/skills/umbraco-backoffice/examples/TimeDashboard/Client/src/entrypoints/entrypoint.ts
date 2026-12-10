@@ -11,25 +11,9 @@ export const onInit: UmbEntryPointOnInit = (_host, _extensionRegistry) => {
   _host.consumeContext(UMB_AUTH_CONTEXT, async (authContext) => {
     if (!authContext) return;
 
-    const config = authContext.getOpenApiConfiguration();
-    if (config) {
-      client.setConfig({
-        baseUrl: config.base ?? '',
-        credentials: config.credentials ?? 'same-origin',
-      });
-
-      // Set up auth interceptor
-      client.interceptors.request.use(async (request) => {
-        const token = config.token;
-        if (token) {
-          const tokenValue = typeof token === 'function' ? await token() : token;
-          if (tokenValue) {
-            request.headers.set('Authorization', `Bearer ${tokenValue}`);
-          }
-        }
-        return request;
-      });
-    }
+    // Sets baseUrl + credentials (the backoffice auth is an httpOnly cookie) and binds the
+    // default interceptors (401 retry, problem-details notifications).
+    authContext.configureClient(client);
   });
 };
 

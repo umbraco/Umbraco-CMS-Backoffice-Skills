@@ -106,7 +106,7 @@ The runner globs `**/examples/**/package.json` and maps script names to suite ty
 
 ## Umbraco v18+ gotchas (learned the hard way — all still apply in v19)
 
-- **Auth is httpOnly-cookie based.** The access token is no longer in `localStorage`; the Management API needs a Bearer token that only the SPA holds. Don't hand-roll cookie API calls (they 401). Use `@umbraco-cms/acceptance-test-helpers` (its `isLoginStateValid` refreshes via the token endpoint).
+- **Auth is httpOnly-cookie based.** The access token is no longer in `localStorage`; in Umbraco 19 the token is not exposed to the browser at all (`getLatestToken` etc. removed); clients send the cookie via `authContext.configureClient(client)` / `credentials: 'include'`. Don't hand-roll cookie API calls (they 401). Use `@umbraco-cms/acceptance-test-helpers` (its `isLoginStateValid` refreshes via the token endpoint).
 - **Tree data-source API changed**: paging moved to `args.paging`; `getRootItems`/`getChildrenOf` return `UmbTargetPagedModel` requiring `totalBefore`/`totalAfter` (pad to `0` for flat trees). The `treeStore` extension type was removed.
 - **OpenAPI dropped Swashbuckle**: register a backoffice API document with `builder.AddBackOfficeOpenApiDocument(name, doc => doc.WithTitle(...).WithBackOfficeAuthentication()...)`, not `SwaggerGenOptions`.
 - **Property editor value events**: dispatch `UmbChangeEvent` from `@umbraco-cms/backoffice/event`, not the legacy `property-value-change` CustomEvent.

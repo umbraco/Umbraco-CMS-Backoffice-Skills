@@ -10,12 +10,12 @@ allowed-tools: Read, Write, Edit, Bash
 
 ## CRITICAL: Why This Matters
 
-**NEVER use raw `fetch()` calls for Umbraco backoffice API communication.** Raw fetch calls will result in 401 Unauthorized errors because they don't include the bearer token authentication that Umbraco requires.
+**NEVER use raw `fetch()` calls for Umbraco backoffice API communication.** Hand-rolled fetch calls easily get the base URL or credentials wrong (401 Unauthorized), and they skip Umbraco's 401-retry and error-notification handling. Backoffice authentication is an httpOnly cookie (no token is exposed to the browser since Umbraco 19), so the client must send credentials.
 
 **ALWAYS use a generated OpenAPI client** configured with Umbraco's auth context. This ensures:
-- Proper bearer token authentication
+- Cookie-based authentication (`credentials` set for you)
 - Type-safe API calls
-- Automatic token refresh handling
+- Session expiry handled by the default interceptors (401 retry)
 
 ## When to Use This
 
@@ -171,7 +171,7 @@ export const onInit: UmbEntryPointOnInit = (host, _extensionRegistry) => {
   host.consumeContext(UMB_AUTH_CONTEXT, (authContext) => {
     if (!authContext) return;
 
-    // configureClient() sets baseUrl/credentials/bearer token AND binds the
+    // configureClient() sets baseUrl and credentials (cookie auth) AND binds the
     // default interceptors (401 retry, problem-details error notifications).
     // It guards against configuring the same client twice, so it's safe to
     // call for umbHttpClient and your own generated client alike.
@@ -197,14 +197,15 @@ const config = authContext.getOpenApiConfiguration();
 
 client.setConfig({
   baseUrl: config.base,
-  credentials: config.credentials,
-  auth: config.token,  // This provides the bearer token!
+  credentials: config.credentials, // 'include': the auth cookie must be sent
 });
 ```
 
 This authenticates correctly, but you lose the 401-retry and problem-details
-error handling that `configureClient()` wires up — and you're coupled to
-today's bearer-token mechanism instead of treating auth as a black box.
+error handling that `configureClient()` wires up. Don't set an `Authorization`
+header or pass `config.token`: Umbraco 19 removed the token accessors
+(`getLatestToken()` and friends), and `config.token` is deprecated and resolves to
+`undefined`.
 
 </details>
 
@@ -266,7 +267,7 @@ const response = await fetch('/umbraco/myextension/api/v1/items', {
 
 ### ✅ CORRECT: Generated OpenAPI client
 ```typescript
-// Client is configured with bearer token in entry point
+// Client is configured with configureClient() in the entry point
 const response = await MyExtensionService.getItems();
 ```
 
