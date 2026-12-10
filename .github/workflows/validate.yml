@@ -6,9 +6,9 @@ name: Validate Skills
 
 on:
   pull_request:
-    branches: [dev, main]
+    branches: [v18/dev, v18/main]
   push:
-    branches: [dev]
+    branches: [v18/dev]
   workflow_dispatch:
 
 concurrency:
