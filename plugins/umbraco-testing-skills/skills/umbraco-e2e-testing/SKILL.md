@@ -17,7 +17,7 @@ Use `@umbraco-cms/acceptance-test-helpers` for **core Umbraco operations**:
 | Package | Purpose | Why Required |
 |---------|---------|--------------|
 | `@umbraco-cms/acceptance-test-helpers` | UI and API helpers | Handles auth, navigation, core entity CRUD |
-| `@umbraco/json-models-builders` | Test data builders | Creates valid Umbraco entities with correct structure |
+| (builders, same package) | Test data builders | Creates valid Umbraco entities with correct structure. The old `@umbraco/json-models-builders` package is deprecated; its builders are exported from `@umbraco-cms/acceptance-test-helpers` |
 
 **Why use testhelpers for core Umbraco?**
 - Umbraco uses `data-mark` instead of `data-testid` - testhelpers handle this
@@ -94,8 +94,7 @@ Add to `package.json`:
 {
   "devDependencies": {
     "@playwright/test": "^1.65",
-    "@umbraco-cms/acceptance-test-helpers": "^18.0.0",
-    "@umbraco/json-models-builders": "^18.0.0",
+    "@umbraco-cms/acceptance-test-helpers": "^19.0.0",
     "dotenv": "^16.3.1"
   },
   "scripts": {
@@ -117,6 +116,7 @@ npx playwright install chromium
 **Version Compatibility**: Match testhelpers to your Umbraco version:
 | Umbraco | Testhelpers |
 |---------|-------------|
+| 19.x | `^19.0.0` |
 | 18.x | `^18.0.0` |
 | 17.x | `^17.0.15` |
 | 14.x | `^14.x` |
@@ -310,30 +310,56 @@ await umbracoApi.dataType.create('MyType', 'Umbraco.TextBox', 'Umb.PropertyEdito
 
 ### Using Builders for Complex Data
 
-For complex test data, use `@umbraco/json-models-builders`:
+For complex test data, use the builders exported by `@umbraco-cms/acceptance-test-helpers`:
 
 ```typescript
-import { DocumentTypeBuilder, DocumentBuilder } from '@umbraco/json-models-builders';
+import { test, DocumentTypeBuilder, DocumentBuilder } from '@umbraco-cms/acceptance-test-helpers';
 
 test('create complex document type', async ({ umbracoApi }) => {
-  // Build a document type with multiple properties
+  // Properties reference data types by ID
+  const textstring = await umbracoApi.dataType.getByName('Textstring');
+  const richText = await umbracoApi.dataType.getByName('Richtext editor');
+  const groupId = crypto.randomUUID();
+
+  // Build a document type with a group and multiple properties
   const docType = new DocumentTypeBuilder()
     .withName('Article')
     .withAlias('article')
-    .addGroup()
+    .withAllowedAsRoot(true)
+    .addContainer()
+      .withId(groupId)
       .withName('Content')
-      .addTextBoxProperty()
-        .withAlias('title')
-        .withLabel('Title')
-        .done()
-      .addRichTextProperty()
-        .withAlias('body')
-        .withLabel('Body')
-        .done()
+      .withType('Group')
+      .done()
+    .addProperty()
+      .withContainerId(groupId)
+      .withAlias('title')
+      .withName('Title')
+      .withDataTypeId(textstring.id)
+      .done()
+    .addProperty()
+      .withContainerId(groupId)
+      .withAlias('body')
+      .withName('Body')
+      .withDataTypeId(richText.id)
       .done()
     .build();
 
-  await umbracoApi.documentType.create(docType);
+  const documentTypeId = await umbracoApi.documentType.create(docType);
+
+  // Create a document of that type
+  const document = new DocumentBuilder()
+    .withDocumentTypeId(documentTypeId)
+    .addVariant()
+      .withName('My Article')
+      .done()
+    .addValue()
+      .withAlias('title')
+      .withValue('Hello World')
+      .done()
+    .build();
+
+  await umbracoApi.document.create(document);
 });
 ```
 

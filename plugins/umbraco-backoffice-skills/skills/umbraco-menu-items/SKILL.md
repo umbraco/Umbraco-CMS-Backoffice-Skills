@@ -14,10 +14,10 @@ Menu items are extension components that appear throughout the Umbraco backoffic
 ## Documentation
 Always fetch the latest docs before implementing:
 
-- **Main docs**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/extending-overview/extension-types/menu-item
-- **Menu**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/extending-overview/extension-types/menu
-- **Foundation**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/foundation
-- **Extension Registry**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/extending-overview/extension-registry
+- **Main docs**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/extending-overview/extension-types/menu-item
+- **Menu**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/extending-overview/extension-types/menu
+- **Foundation**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/foundation
+- **Extension Registry**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/extending-overview/extension-registry
 
 ## Reference Example
 
@@ -34,7 +34,7 @@ If you need to explain these foundational concepts when implementing menu items,
 - **Umbraco Element**: When implementing custom menu item elements, explaining UmbLitElement, or creating menu item components
   - Reference skill: `umbraco-umbraco-element`
 
-- **Controllers**: When implementing UmbMenuItemAction, action logic, execute methods, or menu item behavior
+- **Controllers**: When implementing UmbMenuItemActionApiBase, action logic, execute methods, or menu item behavior
   - Reference skill: `umbraco-controllers`
 
 - **Context API**: When implementing context access or service consumption from menu item actions
@@ -88,9 +88,9 @@ export const manifests = [
 
 ### Action Implementation (menu-item-action.ts)
 ```typescript
-import { UmbMenuItemAction } from '@umbraco-cms/backoffice/menu';
+import { UmbMenuItemActionApiBase } from '@umbraco-cms/backoffice/menu';
 
-export class MyMenuItemAction extends UmbMenuItemAction {
+export class MyMenuItemAction extends UmbMenuItemActionApiBase {
   async execute() {
     console.log('Menu item clicked!');
     // Perform custom logic here

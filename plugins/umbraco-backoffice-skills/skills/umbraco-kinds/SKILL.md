@@ -14,9 +14,9 @@ A Kind is a preset configuration that extensions inherit for consistency. It red
 ## Documentation
 Always fetch the latest docs before implementing:
 
-- **Main docs**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/extending-overview/extension-types/kind
-- **Foundation**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/foundation
-- **Extension Registry**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/extending-overview/extension-registry
+- **Main docs**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/extending-overview/extension-types/kind
+- **Foundation**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/foundation
+- **Extension Registry**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/extending-overview/extension-registry
 
 ## Workflow
 
@@ -29,7 +29,7 @@ Always fetch the latest docs before implementing:
 
 ### Registering a Kind
 ```typescript
-import type { UmbExtensionManifestKind } from '@umbraco-cms/backoffice/extension-api';
+import type { UmbExtensionManifestKind } from '@umbraco-cms/backoffice/extension-registry';
 
 export const customButtonKind: UmbExtensionManifestKind = {
   type: 'kind',

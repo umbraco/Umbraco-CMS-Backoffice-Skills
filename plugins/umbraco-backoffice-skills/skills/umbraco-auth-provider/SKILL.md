@@ -14,9 +14,9 @@ An Auth Provider enables external login (OAuth/SSO) for the Umbraco backoffice. 
 ## Documentation
 Always fetch the latest docs before implementing:
 
-- **External Login Providers**: https://docs.umbraco.com/umbraco-cms/run-in-production/security/external-login-providers
-- **Extension Types**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/extending-overview/extension-types
-- **Foundation**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/foundation
+- **External Login Providers**: https://docs.umbraco.com/umbraco-cms/19.latest/run-in-production/security/external-login-providers
+- **Extension Types**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/extending-overview/extension-types
+- **Foundation**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/foundation
 
 ## Workflow
 
@@ -53,7 +53,7 @@ Always fetch the latest docs before implementing:
 
 ### Manifest (TypeScript)
 ```typescript
-import type { ManifestAuthProvider } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestAuthProvider } from '@umbraco-cms/backoffice/auth';
 
 const manifest: ManifestAuthProvider = {
   type: 'authProvider',
@@ -83,7 +83,7 @@ export const manifests = [manifest];
 
 ### Custom Login Button Element
 ```typescript
-import type { ManifestAuthProvider } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestAuthProvider } from '@umbraco-cms/backoffice/auth';
 
 const manifest: ManifestAuthProvider = {
   type: 'authProvider',
@@ -101,31 +101,24 @@ const manifest: ManifestAuthProvider = {
 ```typescript
 import { html, css, customElement, property } from '@umbraco-cms/backoffice/external/lit';
 import { UmbLitElement } from '@umbraco-cms/backoffice/lit-element';
+import type { ManifestAuthProvider, UmbAuthProviderDefaultProps } from '@umbraco-cms/backoffice/auth';
 
+// The login screen renders this element with the UmbAuthProviderDefaultProps:
+// the provider's `manifest` and an `onSubmit` callback that starts the external login.
 @customElement('my-custom-auth-button')
-export class MyCustomAuthButtonElement extends UmbLitElement {
-  @property({ type: String })
-  providerName = '';
+export class MyCustomAuthButtonElement extends UmbLitElement implements UmbAuthProviderDefaultProps {
+  @property({ attribute: false })
+  manifest!: ManifestAuthProvider;
 
-  @property({ type: String })
-  displayName = '';
-
-  #handleClick() {
-    // Dispatch event to trigger auth flow
-    this.dispatchEvent(
-      new CustomEvent('auth-request', {
-        bubbles: true,
-        composed: true,
-        detail: { providerName: this.providerName },
-      })
-    );
-  }
+  @property({ attribute: false })
+  onSubmit!: (manifest: ManifestAuthProvider) => void;
 
   render() {
+    // Umbraco 19: onSubmit takes the manifest (it took the provider name in earlier versions)
     return html`
-      <button @click=${this.#handleClick}>
+      <button @click=${() => this.onSubmit(this.manifest)}>
         <img src="/App_Plugins/MyAuth/logo.svg" alt="" />
-        <span>${this.displayName}</span>
+        <span>${this.manifest.meta?.label ?? this.manifest.forProviderName}</span>
       </button>
     `;
   }

@@ -8,14 +8,14 @@ name: Mocked-backoffice harness anchors
 # revert, and fails if any required ref no longer patches cleanly. It takes seconds.
 #
 # Scheduled runs only fire from the default branch, so the nightly run checks out BOTH
-# integration branches itself (dev → Umbraco 18 line, v17/dev → Umbraco 17 line). PRs check
+# integration branches itself (dev → Umbraco 19 line, v18/dev → Umbraco 18 line, v17/dev → Umbraco 17 line). PRs check
 # their own head against the line their base branch targets.
 
 on:
   schedule:
     - cron: '30 2 * * *' # 02:30 UTC nightly (before validate-full)
   pull_request:
-    branches: [dev, main, v17/dev, v17/main]
+    branches: [dev, main, v18/dev, v18/main, v17/dev, v17/main]
     paths:
       - 'plugins/umbraco-testing-skills/harness/**'
       - '.github/workflows/harness-anchors.yml'
@@ -33,7 +33,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(github.event_name == 'pull_request' && (startsWith(github.base_ref, 'v17/') && '[{"line":"17","ref":""}]' || '[{"line":"18","ref":""}]') || '[{"line":"18","ref":"dev"},{"line":"17","ref":"v17/dev"}]') }}
+        include: ${{ fromJSON(github.event_name == 'pull_request' && (startsWith(github.base_ref, 'v17/') && '[{"line":"17","ref":""}]' || startsWith(github.base_ref, 'v18/') && '[{"line":"18","ref":""}]' || '[{"line":"19","ref":""}]') || '[{"line":"19","ref":"dev"},{"line":"18","ref":"v18/dev"},{"line":"17","ref":"v17/dev"}]') }}
     steps:
       - name: Checkout skills repo
         uses: actions/checkout@v4
@@ -43,7 +43,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Check harness anchors against Umbraco-CMS
         working-directory: plugins/umbraco-testing-skills/harness/mocked-backoffice

@@ -14,9 +14,9 @@ Notifications provide user feedback in the Umbraco backoffice through the `UMB_N
 ## Documentation
 Always fetch the latest docs before implementing:
 
-- **Context API**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/foundation/context-api
-- **Consume Context**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/foundation/context-api/consume-a-context
-- **Foundation**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/foundation
+- **Context API**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/foundation/context-api
+- **Consume Context**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/foundation/context-api/consume-a-context
+- **Foundation**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/foundation
 
 ## Workflow
 
@@ -174,10 +174,10 @@ async saveData() {
 
 ### Notification in Action Handler
 ```typescript
-import { UmbMenuItemAction } from '@umbraco-cms/backoffice/menu';
+import { UmbMenuItemActionApiBase } from '@umbraco-cms/backoffice/menu';
 import { UMB_NOTIFICATION_CONTEXT } from '@umbraco-cms/backoffice/notification';
 
-export class MyAction extends UmbMenuItemAction {
+export class MyAction extends UmbMenuItemActionApiBase {
   async execute() {
     const context = await this.getContext(UMB_NOTIFICATION_CONTEXT);
 

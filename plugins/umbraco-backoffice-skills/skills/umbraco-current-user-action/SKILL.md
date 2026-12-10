@@ -14,9 +14,9 @@ Current User Actions appear in the user menu (accessed by clicking the user avat
 ## Documentation
 Always fetch the latest docs before implementing:
 
-- **Extension Types**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/extending-overview/extension-types
-- **Foundation**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/foundation
-- **Extension Registry**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/extending-overview/extension-registry
+- **Extension Types**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/extending-overview/extension-types
+- **Foundation**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/foundation
+- **Extension Registry**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/extending-overview/extension-registry
 
 ## Related Foundation Skills
 
@@ -37,7 +37,7 @@ Always fetch the latest docs before implementing:
 
 ### Manifest with Default Kind (manifests.ts)
 ```typescript
-import type { ManifestCurrentUserActionDefaultKind } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestCurrentUserActionDefaultKind } from '@umbraco-cms/backoffice/current-user';
 
 const manifest: ManifestCurrentUserActionDefaultKind = {
   type: 'currentUserAction',
@@ -135,7 +135,7 @@ const manifest: ManifestCurrentUserActionDefaultKind = {
 
 ### Custom Element Action
 ```typescript
-import type { ManifestCurrentUserAction } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestCurrentUserAction } from '@umbraco-cms/backoffice/current-user';
 
 const manifest: ManifestCurrentUserAction = {
   type: 'currentUserAction',

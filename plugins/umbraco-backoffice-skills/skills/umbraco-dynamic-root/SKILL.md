@@ -18,9 +18,9 @@ These enable flexible content picker configurations that adapt based on context.
 ## Documentation
 Always fetch the latest docs before implementing:
 
-- **Extension Types**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/extending-overview/extension-types
-- **Content Picker**: https://docs.umbraco.com/umbraco-cms/model-your-content/property-editors/built-in-umbraco-property-editors/content-picker
-- **Foundation**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/foundation
+- **Extension Types**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/extending-overview/extension-types
+- **Content Picker**: https://docs.umbraco.com/umbraco-cms/19.latest/model-your-content/property-editors/built-in-umbraco-property-editors/content-picker
+- **Foundation**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/foundation
 
 ## Workflow
 
@@ -33,7 +33,7 @@ Always fetch the latest docs before implementing:
 
 ### Dynamic Root Origin Manifest
 ```typescript
-import type { ManifestDynamicRootOrigin } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestDynamicRootOrigin } from '@umbraco-cms/backoffice/dynamic-root';
 
 const manifest: ManifestDynamicRootOrigin = {
   type: 'dynamicRootOrigin',
@@ -52,7 +52,7 @@ export const manifests = [manifest];
 
 ### Dynamic Root Query Step Manifest
 ```typescript
-import type { ManifestDynamicRootQueryStep } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestDynamicRootQueryStep } from '@umbraco-cms/backoffice/dynamic-root';
 
 const manifest: ManifestDynamicRootQueryStep = {
   type: 'dynamicRootQueryStep',
@@ -71,7 +71,7 @@ export const manifests = [manifest];
 
 ### Multiple Origins and Steps
 ```typescript
-import type { ManifestDynamicRootOrigin, ManifestDynamicRootQueryStep } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestDynamicRootOrigin, ManifestDynamicRootQueryStep } from '@umbraco-cms/backoffice/dynamic-root';
 
 const originManifests: ManifestDynamicRootOrigin[] = [
   {

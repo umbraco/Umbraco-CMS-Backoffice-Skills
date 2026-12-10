@@ -10,7 +10,7 @@ Two plugins (see `.claude-plugin/marketplace.json`):
 - **`umbraco-cms-backoffice-skills`** (`plugins/umbraco-backoffice-skills/`, ~65 skills) — Foundation concepts, Extension Types, Property Editors, Rich Text, Backend, Setup.
 - **`umbraco-cms-backoffice-testing-skills`** (`plugins/umbraco-testing-skills/`, ~8 skills) — unit, MSW/mocked, and E2E testing.
 
-Both are versioned to the targeted Umbraco major (currently **18**). Within a major, each plugin carries its own patch/minor and the two can diverge — a release bumps **only the plugins whose files actually changed** since the last release. A plugin's version must be identical in its own `plugin.json` and its entry in `marketplace.json`. See **Releasing** below.
+Both are versioned to the targeted Umbraco major (currently **19**). Within a major, each plugin carries its own patch/minor and the two can diverge — a release bumps **only the plugins whose files actually changed** since the last release. A plugin's version must be identical in its own `plugin.json` and its entry in `marketplace.json`. See **Releasing** below.
 
 ## Layout
 
@@ -24,7 +24,7 @@ Both are versioned to the targeted Umbraco major (currently **18**). Within a ma
 ```bash
 dotnet build Umbraco-CMS.Skills/Umbraco-CMS.Skills.csproj -c Debug
 ```
-This restores v18 NuGet, compiles all example C# projects, and builds each example's `Client/` via vite (output committed under each example's `wwwroot/App_Plugins/`). Targets `net10.0` (unchanged from v17). The `Clean` starter-kit package must match the Umbraco major (v18 → `Clean 8.0.0`).
+This restores v19 NuGet, compiles all example C# projects, and builds each example's `Client/` via vite (output committed under each example's `wwwroot/App_Plugins/`). Targets `net10.0` (unchanged since v17). The `Clean` starter-kit package must match the Umbraco major (v18 → `Clean 8.0.x`; v19 → `Clean 19.0.0-rc04`, the only v19 build on NuGet as of 10-12-2026 — move to `19.0.0` stable once it ships). The v19 `@umbraco-cms/backoffice` package and client need **Node ≥ 24.13** (`engines`); CI uses Node 24.
 
 ## Run the instance
 
@@ -62,7 +62,7 @@ includes running the Umbraco instance and ALL E2E tests** — it is not a pass i
 `https://localhost:44325`) when it isn't already up and stops it afterward, but it only
 runs E2E when the credentials above are supplied (repo defaults: `admin@example.com` /
 `1234567890`). The mocked-backoffice suites additionally need `UMBRACO_CLIENT_PATH`
-pointing at a built v18 client. If you'd rather run the host yourself, start it with the
+pointing at a built v19 client (e.g. `git clone --depth 1 --branch release-19.0.0` of `Umbraco-CMS`, then `npm ci` in `src/Umbraco.Web.UI.Client` under Node 24). If you'd rather run the host yourself, start it with the
 `dotnet run` command in "Run the instance" above, then run the suite.
 
 Notes:
@@ -73,10 +73,10 @@ Notes:
 
 Example test suites (under each example's `Client/tests/` or the testing-skill `examples/`):
 - **Unit** — `@open-wc/testing` via web-test-runner (`npm test`). No instance needed.
-- **Mocked backoffice** — Playwright against the **Umbraco client dev server** (MSW). Requires `UMBRACO_CLIENT_PATH` pointing at a built `Umbraco.Web.UI.Client`, launched via `VITE_EXAMPLE_PATH=<abs> VITE_UMBRACO_USE_MSW=on npm run dev`. A self-contained harness (`plugins/umbraco-testing-skills/harness/mocked-backoffice/`, wired as Playwright `globalSetup`/`globalTeardown`) **patches a stock client and reverts afterward** — so a stock v18 client works, no CMS branch required. It injects **both** halves of the unmerged `external-extension-dev-support` work: (1) external-extension loading (absolute `VITE_EXAMPLE_PATH` via `/@fs/` + shared-package resolver in `index.ts`/`vite.config.ts`), and (2) `window.MockServiceWorker.addMockHandlers(...)` in `mocks/index.ts`, which an example needs to mock its **own** custom API endpoint (e.g. a custom tree). Omitting (2) makes such an example load but silently render nothing. First cold run may re-optimize deps (flaky first navigation); configs set `retries`.
+- **Mocked backoffice** — Playwright against the **Umbraco client dev server** (MSW). Requires `UMBRACO_CLIENT_PATH` pointing at a built `Umbraco.Web.UI.Client`, launched via `VITE_EXAMPLE_PATH=<abs> VITE_UMBRACO_USE_MSW=on npm run dev`. A self-contained harness (`plugins/umbraco-testing-skills/harness/mocked-backoffice/`, wired as Playwright `globalSetup`/`globalTeardown`) **patches a stock client and reverts afterward** — so a stock v19 (or v18) client works, no CMS branch required. It injects **both** halves of the unmerged `external-extension-dev-support` work: (1) external-extension loading (absolute `VITE_EXAMPLE_PATH` via `/@fs/` + shared-package resolver in `index.ts`/`vite.config.ts`), and (2) `window.MockServiceWorker.addMockHandlers(...)` in `mocks/index.ts`, which an example needs to mock its **own** custom API endpoint (e.g. a custom tree). Omitting (2) makes such an example load but silently render nothing. First cold run may re-optimize deps (flaky first navigation); configs set `retries`.
 - **E2E** — Playwright against the **real running instance** at `https://localhost:44325`. Run with `URL=https://localhost:44325 UMBRACO_USER_LOGIN=admin@example.com UMBRACO_USER_PASSWORD=1234567890 npx playwright test`.
 
-Testhelpers package: **`@umbraco-cms/acceptance-test-helpers`** (v18 rename of the old `@umbraco/playwright-testhelpers`). Use the renamed package for v18.
+Testhelpers package: **`@umbraco-cms/acceptance-test-helpers`** (the rename of the old `@umbraco/playwright-testhelpers`, versioned with the CMS). Use `^19.0.0` for v19. `@umbraco/json-models-builders` is deprecated (no v19 release); its builders are exported from `@umbraco-cms/acceptance-test-helpers` — import them from there.
 
 ### Test suite inventory
 
@@ -104,14 +104,22 @@ The runner globs `**/examples/**/package.json` and maps script names to suite ty
 
 **Adding a new suite** = add a script whose name matches the above (or teach `discoverTestableExamples()` a new name). Interactive variants (`:watch` / `:headed` / `:ui` / `:debug` / `:report`) are intentionally ignored. A **coverage guard** (`auditTestCoverage()`) fails the run (exit 2, `orphans` in `test-report.json`) if any `test*` script that invokes playwright/web-test-runner, or any `*.spec.ts`/`*.test.ts` under `examples/`, isn't covered by a discovered suite — so a silently-skipped suite (as `test:msw`/`test:mock-repo` once were) can't recur.
 
-## Umbraco v18 gotchas (learned the hard way)
+## Umbraco v18+ gotchas (learned the hard way — all still apply in v19)
 
-- **Auth is httpOnly-cookie based.** The access token is no longer in `localStorage`; the Management API needs a Bearer token that only the SPA holds. Don't hand-roll cookie API calls (they 401). Use `@umbraco-cms/acceptance-test-helpers` (its `isLoginStateValid` refreshes via the token endpoint).
+- **Auth is httpOnly-cookie based.** The access token is no longer in `localStorage`; in Umbraco 19 the token is not exposed to the browser at all (`getLatestToken` etc. removed); clients send the cookie via `authContext.configureClient(client)` / `credentials: 'include'`. Don't hand-roll cookie API calls (they 401). Use `@umbraco-cms/acceptance-test-helpers` (its `isLoginStateValid` refreshes via the token endpoint).
 - **Tree data-source API changed**: paging moved to `args.paging`; `getRootItems`/`getChildrenOf` return `UmbTargetPagedModel` requiring `totalBefore`/`totalAfter` (pad to `0` for flat trees). The `treeStore` extension type was removed.
 - **OpenAPI dropped Swashbuckle**: register a backoffice API document with `builder.AddBackOfficeOpenApiDocument(name, doc => doc.WithTitle(...).WithBackOfficeAuthentication()...)`, not `SwaggerGenOptions`.
 - **Property editor value events**: dispatch `UmbChangeEvent` from `@umbraco-cms/backoffice/event`, not the legacy `property-value-change` CustomEvent.
 - **Backoffice API client** only gets the auth token if a `backofficeEntryPoint` manifest is registered in the bundle the real host loads (`bundle.manifests.ts`), not just the external `index.ts`.
-- **Docs URLs** for backoffice moved to `docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/...` (was `.../customizing/...`).
+- **Docs URLs** are pinned to the targeted major: `docs.umbraco.com/umbraco-cms/19.latest/...` on this line (`18.latest/` on `v18/*`). Unversioned `umbraco-cms/...` links always resolve to the *newest* major and silently drift when the next one ships, so never use them. GitBook serves soft 404s (HTTP 200, `<title>Page not found`), so verify paths against the version's sitemap (`docs.umbraco.com/umbraco-cms/[NN.latest/]sitemap-pages.xml`), not by status code.
+
+## Umbraco v19 notes
+
+- **.NET 11 / Node 24.** Umbraco 19 packages target `net11.0` only; the v19 backoffice client and `@umbraco-cms/backoffice` need Node ≥ 24.13.
+- **First boot writes a secret into `appsettings.json`.** v19 generates `Umbraco:CMS:Imaging:HMACSecretKey` and saves it to `Umbraco-CMS.Skills/appsettings.json` (rewriting the file's line endings too). **Never commit it** — `git checkout -- Umbraco-CMS.Skills/appsettings.json` after a run. The `Clean` package also re-copies its views on boot; revert line-ending-only changes under `Umbraco-CMS.Skills/Views/`.
+- **Fresh checkouts/worktrees have no tree-example / notes-wiki frontend.** Their `wwwroot/App_Plugins/` is gitignored, so their real-host E2E finds no extension until you run `npm ci && npm run build` in each `Client/` and then `dotnet build … -p:SkipClientBuild=true` (as `validate-full.yml` does).
+- **Removed config:** `Umbraco:CMS:Content:AllowEditInvariantFromNonDefault` (now a user-group permission).
+- **Health checks** are C# (`HealthCheck` + `[HealthCheck]`, async `GetStatusAsync`/`ExecuteActionAsync`); the docs page still shows the old sync signatures.
 
 ## Releasing
 
@@ -119,7 +127,8 @@ The runner globs `**/examples/**/package.json` and maps script names to suite ty
 
 | Major | Integration (feature PRs land here) | Stable (releases live here) |
 |---|---|---|
-| 18 (current) | `dev` | `main` |
+| 19 (current) | `dev` | `main` |
+| 18 | `v18/dev` | `v18/main` |
 | 17 | `v17/dev` | `v17/main` |
 
 Feature PRs merge into the integration branch. A **release promotes the integration branch to
@@ -132,18 +141,18 @@ There are **three** version fields, and the two per-plugin ones must stay paired
 - `.claude-plugin/marketplace.json` → each `plugins[].version` — one per plugin.
 - `plugins/<plugin>/.claude-plugin/plugin.json` → `version` — must equal that plugin's marketplace entry.
 
-Steps (shown for the 18 line — for 17 substitute `v17/dev` / `v17/main`):
+Steps (shown for the 19 line — for older lines substitute `vNN/dev` / `vNN/main`):
 
 1. **Find the last release** and confirm the target version:
    ```bash
-   git tag --sort=-v:refname | head -1        # e.g. v18.0.0  (empty = this is the first tag)
+   git tag --sort=-v:refname | head -1        # e.g. v19.0.0  (empty = this is the first tag)
    ```
    The Umbraco **major** is fixed by what the skills target; bump patch/minor for a normal release.
 
 2. **See what changed per plugin** since the last release (substitute the tag; for the
    first-ever release, diff from the commit that set the previous version):
    ```bash
-   LAST=v18.0.0   # or a commit SHA if no tag exists yet
+   LAST=v19.0.0   # or a commit SHA if no tag exists yet
    for p in plugins/umbraco-backoffice-skills plugins/umbraco-testing-skills; do
      echo "== $p =="
      git log --oneline "$LAST"..HEAD -- "$p"
@@ -174,9 +183,9 @@ Steps (shown for the 18 line — for 17 substitute `v17/dev` / `v17/main`):
 
 8. **Tag the release on the stable branch** and create the GitHub release:
    ```bash
-   gh release create v<version> --target main --title "v<version> — Umbraco 18 line" --notes "…"
+   gh release create v<version> --target main --title "v<version> — Umbraco 19 line" --notes "…"
    ```
-   Mark the highest active major `--latest`; older lines (e.g. `v17.x`) use `--latest=false`.
+   Mark the highest active major `--latest`; older lines (e.g. `v18.x`, `v17.x`) use `--latest=false`.
    The tag is what the *next* release diffs against — don't skip it.
 
 ## Conventions

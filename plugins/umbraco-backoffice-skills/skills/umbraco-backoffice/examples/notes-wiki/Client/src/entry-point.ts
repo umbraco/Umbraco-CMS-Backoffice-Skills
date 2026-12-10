@@ -43,10 +43,10 @@ import { client } from "./api/client.gen.js";
  *
  * **Why is this needed?**
  *
- * The Notes Wiki API requires authentication. Umbraco's auth context
- * provides the bearer token and base URL configuration. We pass these
- * to the hey-api generated client so all API calls include proper
- * authentication headers.
+ * The Notes Wiki API requires authentication. The backoffice signs in with an
+ * httpOnly cookie, so the hey-api generated client must send credentials and use
+ * the backoffice base URL. `configureClient()` sets both and binds Umbraco's
+ * default interceptors (401 retry, problem-details notifications).
  *
  * @param {UmbControllerHost} host - The controller host for context consumption
  * @param {UmbExtensionRegistry} _extensionRegistry - Extension registry (unused)
@@ -63,17 +63,8 @@ export const onInit: UmbEntryPointOnInit = (host, _extensionRegistry) => {
       return;
     }
 
-    // Get the OpenAPI configuration from Umbraco's auth context
-    // This includes: base URL, credentials mode, and token getter
-    const config = authContext.getOpenApiConfiguration();
-
-    // Configure the hey-api client with auth settings
-    // After this, all API calls will include the bearer token
-    client.setConfig({
-      baseUrl: config.base,
-      credentials: config.credentials,
-      auth: config.token,
-    });
+    // Configure the hey-api client: base URL, cookie credentials, default interceptors
+    authContext.configureClient(client);
 
     console.log("Notes Wiki: API client configured");
   });

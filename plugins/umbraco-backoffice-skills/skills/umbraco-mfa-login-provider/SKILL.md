@@ -14,9 +14,9 @@ An MFA Login Provider is the UI component for Two-Factor Authentication (2FA) in
 ## Documentation
 Always fetch the latest docs before implementing:
 
-- **Two-Factor Authentication**: https://docs.umbraco.com/umbraco-cms/run-in-production/security/two-factor-authentication
-- **Extension Types**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/extending-overview/extension-types
-- **Foundation**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/foundation
+- **Two-Factor Authentication**: https://docs.umbraco.com/umbraco-cms/19.latest/run-in-production/security/two-factor-authentication
+- **Extension Types**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/extending-overview/extension-types
+- **Foundation**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/foundation
 
 ## Workflow
 
@@ -70,7 +70,7 @@ export const manifests = [manifest];
 import { html, css, customElement, property, state } from '@umbraco-cms/backoffice/external/lit';
 import { UmbLitElement } from '@umbraco-cms/backoffice/lit-element';
 import { UMB_NOTIFICATION_CONTEXT } from '@umbraco-cms/backoffice/notification';
-import type { UmbMfaProviderConfigurationElementProps } from '@umbraco-cms/backoffice/user';
+import type { UmbMfaProviderConfigurationElementProps } from '@umbraco-cms/backoffice/current-user';
 
 @customElement('my-mfa-setup')
 export class MyMfaSetupElement extends UmbLitElement implements UmbMfaProviderConfigurationElementProps {

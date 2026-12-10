@@ -1,7 +1,7 @@
 /**
  * Canonical "external example" support overlay for the Umbraco backoffice client.
  *
- * Stock released Umbraco v18 only loads an example from a path RELATIVE to the client's
+ * Stock released Umbraco (v18, v19) only loads an example from a path RELATIVE to the client's
  * own ./examples dir. To run this repo's mocked-backoffice E2E suites we need to load an
  * extension from an ABSOLUTE path outside the client. This overlay reproduces the changes
  * from the Umbraco `external-extension-dev-support` work, so the mocked suites are
@@ -117,7 +117,7 @@ export const VITE_CONFIG = {
 };
 
 // --- mocks/index.ts: runtime MSW mock injection (window.MockServiceWorker.addMockHandlers) ---
-// The other half of the `external-extension-dev-support` work: stock v18 exposes the MSW
+// The other half of the `external-extension-dev-support` work: stock v18+ exposes the MSW
 // primitives on window.MockServiceWorker but no way to add handlers to the running worker.
 // An external example that mocks its OWN API endpoints (e.g. a custom tree data source)
 // needs this hook. Uses MSW's native worker.use() so injected handlers take priority over

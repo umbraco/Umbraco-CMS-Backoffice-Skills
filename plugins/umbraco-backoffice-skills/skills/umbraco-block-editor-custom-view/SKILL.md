@@ -14,9 +14,9 @@ A Block Editor Custom View provides a custom visual representation for blocks in
 ## Documentation
 Always fetch the latest docs before implementing:
 
-- **Main docs**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/extending-overview/extension-types/block-custom-view
-- **Block Editor**: https://docs.umbraco.com/umbraco-cms/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor
-- **Foundation**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/foundation
+- **Main docs**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/extending-overview/extension-types/block-custom-view
+- **Block Editor**: https://docs.umbraco.com/umbraco-cms/19.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor
+- **Foundation**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/foundation
 
 ## Related Foundation Skills
 
@@ -59,7 +59,7 @@ This example demonstrates a custom block view implementation. Study this for pro
 
 ### Manifest (TypeScript)
 ```typescript
-import type { ManifestBlockEditorCustomView } from '@umbraco-cms/backoffice/extension-registry';
+import type { ManifestBlockEditorCustomView } from '@umbraco-cms/backoffice/block-custom-view';
 
 const manifest: ManifestBlockEditorCustomView = {
   type: 'blockEditorCustomView',
@@ -77,7 +77,8 @@ export const manifests = [manifest];
 ```typescript
 import { html, css, customElement, property } from '@umbraco-cms/backoffice/external/lit';
 import { UmbLitElement } from '@umbraco-cms/backoffice/lit-element';
-import type { UmbBlockEditorCustomViewElement, UmbBlockDataType } from '@umbraco-cms/backoffice/block';
+import type { UmbBlockDataType } from '@umbraco-cms/backoffice/block';
+import type { UmbBlockEditorCustomViewElement } from '@umbraco-cms/backoffice/block-custom-view';
 
 @customElement('my-hero-block-view')
 export class MyHeroBlockViewElement extends UmbLitElement implements UmbBlockEditorCustomViewElement {

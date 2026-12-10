@@ -52,7 +52,7 @@ npx tsx run-tests.ts
 This runs every test suite discovered under `**/examples/**`:
 - **Unit tests** - Component tests with `@open-wc/testing` (no instance needed)
 - **Mocked tests** - Playwright against the Umbraco **client dev server** (MSW). Needs
-  `UMBRACO_CLIENT_PATH` pointing at a built v18 `Umbraco.Web.UI.Client`.
+  `UMBRACO_CLIENT_PATH` pointing at a built v19 `Umbraco.Web.UI.Client`.
 - **E2E tests** - Playwright against the **real running instance** (auto-started). Needs
   the credentials above.
 
@@ -163,7 +163,7 @@ Only execute fixes the user explicitly approves.
 | `UMBRACO_USER_LOGIN` | - | Admin email for E2E test authentication (repo default: `admin@example.com`) |
 | `UMBRACO_USER_PASSWORD` | - | Admin password for E2E test authentication (repo default: `1234567890`) |
 | `URL` / `UMBRACO_URL` | `https://localhost:44325` | Umbraco instance URL for E2E tests |
-| `UMBRACO_CLIENT_PATH` | - | Path to a built v18 `Umbraco.Web.UI.Client` — required for the mocked-backoffice suites |
+| `UMBRACO_CLIENT_PATH` | - | Path to a built v19 `Umbraco.Web.UI.Client` — required for the mocked-backoffice suites |
 
 ## Report Files
 
@@ -201,4 +201,4 @@ npx tsx run-tests.ts
 E2E is a **required** part of validation — a run where E2E is `skipped` is not a pass.
 Unit and mocked tests don't need credentials, but the full `/validate-skills` run does.
 (The mocked-backoffice suites additionally need `UMBRACO_CLIENT_PATH` to point at a built
-v18 client; without it those suites are skipped.)
+v19 client; without it those suites are skipped.)

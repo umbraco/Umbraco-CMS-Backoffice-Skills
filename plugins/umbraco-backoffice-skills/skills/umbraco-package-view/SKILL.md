@@ -14,9 +14,9 @@ Package Views provide custom UI panels for installed packages in Umbraco. They a
 ## Documentation
 Always fetch the latest docs before implementing:
 
-- **Foundation**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/foundation
-- **Extension Registry**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/extending-overview/extension-registry
-- **Umbraco Element**: https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/foundation/umbraco-element
+- **Foundation**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/foundation
+- **Extension Registry**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/extending-overview/extension-registry
+- **Umbraco Element**: https://docs.umbraco.com/umbraco-cms/19.latest/extend-your-project/backoffice-extensions/foundation/umbraco-element
 
 ## Related Foundation Skills
 
@@ -37,7 +37,7 @@ Always fetch the latest docs before implementing:
 
 ### Manifest (manifests.ts)
 ```typescript
-import type { ManifestPackageView } from '@umbraco-cms/backoffice/packages';
+import type { ManifestPackageView } from '@umbraco-cms/backoffice/package';
 
 export const manifests: Array<ManifestPackageView> = [
   {
