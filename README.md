@@ -6,9 +6,12 @@ A Claude Code plugin marketplace with 67 skills for Umbraco backoffice customiza
 
 ## Quick Start
 
-Add the marketplace:
+> **This is the Umbraco 18 line.** These skills target Umbraco 18 and install from the `v18/main` branch.
+> For the latest Umbraco major, use the README on [`main`](https://github.com/umbraco/Umbraco-CMS-Backoffice-Skills).
+
+Add the marketplace (pinned to the `v18/main` branch):
 ```bash
-/plugin marketplace add umbraco/Umbraco-CMS-Backoffice-Skills
+/plugin marketplace add https://github.com/umbraco/Umbraco-CMS-Backoffice-Skills.git#v18/main
 ```
 
 Install the plugins:
@@ -38,11 +41,13 @@ So pick your install by your site's major:
 | **The latest major** (whatever `main` currently targets) | `/plugin marketplace add umbraco/Umbraco-CMS-Backoffice-Skills` |
 | **An older major `N`** | `/plugin marketplace add https://github.com/umbraco/Umbraco-CMS-Backoffice-Skills.git#vN/main` |
 
-> _Currently `main` targets Umbraco 18, and `v17/main` is available for Umbraco 17. When a
-> new major ships, `main` moves to it and the previous major moves to its own `vN/main`._
+> _Currently `main` targets Umbraco 19, `v18/main` (this branch) targets Umbraco 18, and `v17/main`
+> targets Umbraco 17. When a new major ships, `main` moves to it and the previous major moves to its
+> own `vN/main`._
 
 For the **Vercel Skills CLI** (Cursor/Copilot/Windsurf), point the repo URL at the matching
-branch — `main` for the latest major, or `.../tree/vN/main/...` for an older one.
+branch with a `#vN/main` suffix (e.g. `umbraco/Umbraco-CMS-Backoffice-Skills#v18/main`). Don't use a `.../tree/vN/main/...`
+URL: the CLI reads the branch only up to the first `/`, so it would look for a `vN` branch.
 
 **Not sure which major your site is?** Check the `Umbraco.Cms` version in your project's
 `.csproj`, or the `@umbraco-cms/backoffice` version in your `Client/package.json`.
@@ -65,27 +70,27 @@ These skills use the open [SKILL.md](https://agentskills.io/home) format, which 
 Install all skills for your editor:
 ```bash
 # For Cursor
-npx skills add umbraco/Umbraco-CMS-Backoffice-Skills --skill '*' -a cursor
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills#v18/main --skill '*' -a cursor
 
 # For GitHub Copilot
-npx skills add umbraco/Umbraco-CMS-Backoffice-Skills --skill '*' -a github-copilot
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills#v18/main --skill '*' -a github-copilot
 
 # For Windsurf
-npx skills add umbraco/Umbraco-CMS-Backoffice-Skills --skill '*' -a windsurf
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills#v18/main --skill '*' -a windsurf
 ```
 
 Or install each skill set separately:
 ```bash
 # Backoffice extension skills (59 skills)
-npx skills add https://github.com/umbraco/Umbraco-CMS-Backoffice-Skills/tree/main/plugins/umbraco-backoffice-skills/skills -a cursor
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills/plugins/umbraco-backoffice-skills/skills#v18/main -a cursor
 
 # Testing skills (8 skills) - optional but recommended
-npx skills add https://github.com/umbraco/Umbraco-CMS-Backoffice-Skills/tree/main/plugins/umbraco-testing-skills/skills -a cursor
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills/plugins/umbraco-testing-skills/skills#v18/main -a cursor
 ```
 
 ```bash
 # Install specific skills
-npx skills add umbraco/Umbraco-CMS-Backoffice-Skills --skill umbraco-dashboard --skill umbraco-tree -a cursor
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills#v18/main --skill umbraco-dashboard --skill umbraco-tree -a cursor
 ```
 
 ### Editor Requirements
