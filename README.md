@@ -6,9 +6,12 @@ A Claude Code plugin marketplace with 66 skills for Umbraco backoffice customiza
 
 ## Quick Start
 
-Add the marketplace:
+> **This is the Umbraco 17 line.** These skills target Umbraco 17 and install from the `v17/main` branch.
+> For the latest Umbraco major, use the README on [`main`](https://github.com/umbraco/Umbraco-CMS-Backoffice-Skills).
+
+Add the marketplace (pinned to the `v17/main` branch):
 ```bash
-/plugin marketplace add umbraco/Umbraco-CMS-Backoffice-Skills
+/plugin marketplace add https://github.com/umbraco/Umbraco-CMS-Backoffice-Skills.git#v17/main
 ```
 
 Install the plugins:
@@ -31,27 +34,27 @@ These skills use the open [SKILL.md](https://agentskills.io/home) format, which 
 Install all skills for your editor:
 ```bash
 # For Cursor
-npx skills add umbraco/Umbraco-CMS-Backoffice-Skills --skill '*' -a cursor
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills#v17/main --skill '*' -a cursor
 
 # For GitHub Copilot
-npx skills add umbraco/Umbraco-CMS-Backoffice-Skills --skill '*' -a github-copilot
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills#v17/main --skill '*' -a github-copilot
 
 # For Windsurf
-npx skills add umbraco/Umbraco-CMS-Backoffice-Skills --skill '*' -a windsurf
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills#v17/main --skill '*' -a windsurf
 ```
 
 Or install each skill set separately:
 ```bash
 # Backoffice extension skills (58 skills)
-npx skills add https://github.com/umbraco/Umbraco-CMS-Backoffice-Skills/tree/main/plugins/umbraco-backoffice-skills/skills -a cursor
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills/plugins/umbraco-backoffice-skills/skills#v17/main -a cursor
 
 # Testing skills (8 skills) - optional but recommended
-npx skills add https://github.com/umbraco/Umbraco-CMS-Backoffice-Skills/tree/main/plugins/umbraco-testing-skills/skills -a cursor
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills/plugins/umbraco-testing-skills/skills#v17/main -a cursor
 ```
 
 ```bash
 # Install specific skills
-npx skills add umbraco/Umbraco-CMS-Backoffice-Skills --skill umbraco-dashboard --skill umbraco-tree -a cursor
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills#v17/main --skill umbraco-dashboard --skill umbraco-tree -a cursor
 ```
 
 ### Editor Requirements
