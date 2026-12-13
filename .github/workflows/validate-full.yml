@@ -15,8 +15,11 @@ on:
         default: 'release-18.0.1'
         required: false
 
+# One group per branch: main's nightly starts this workflow on every vN/main line at once
+# (GitHub only fires `schedule` on the default branch), and a shared group would make those
+# runs cancel each other.
 concurrency:
-  group: validate-full
+  group: validate-full-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
