@@ -42,7 +42,9 @@ So pick your install by your site's major:
 > new major ships, `main` moves to it and the previous major moves to its own `vN/main`._
 
 For the **Vercel Skills CLI** (Cursor/Copilot/Windsurf), point the repo URL at the matching
-branch — `main` for the latest major, or `.../tree/vN/main/...` for an older one.
+branch — the plain repo for the latest major, or a `#vN/main` suffix for an older one
+(e.g. `umbraco/Umbraco-CMS-Backoffice-Skills#v18/main`). Don't use a `.../tree/vN/main/...` URL: the
+CLI reads the branch only up to the first `/`, so it would look for a `vN` branch.
 
 **Not sure which major your site is?** Check the `Umbraco.Cms` version in your project's
 `.csproj`, or the `@umbraco-cms/backoffice` version in your `Client/package.json`.

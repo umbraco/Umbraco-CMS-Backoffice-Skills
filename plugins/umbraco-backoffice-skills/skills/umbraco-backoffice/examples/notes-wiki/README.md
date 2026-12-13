@@ -144,6 +144,7 @@ notes-wiki/
 │
 ├── Composers/                   # DI and Swagger setup
 ├── Controllers/                 # API endpoints
+├── Migrations/                  # Package migration: grants the Notes section to Administrators
 ├── Models/                      # Data models
 ├── Services/                    # Business logic + JSON persistence
 ├── Constants.cs                 # C# constants
