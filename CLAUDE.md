@@ -66,6 +66,7 @@ pointing at a built v19 client (e.g. `git clone --depth 1 --branch release-19.0.
 `dotnet run` command in "Run the instance" above, then run the suite.
 
 Notes:
+- **Nightly full validation** (`.github/workflows/validate-full.yml`, 03:00 UTC) runs on `main` and, via its `older-lines` job, starts each `vN/main` line's own copy of the workflow. GitHub only fires `schedule` on the default branch, so an older line's cron never runs by itself. Run every line on demand with `gh workflow run validate-full.yml -f all_lines=true`.
 - The analyzer is a **heuristic checker** with hardcoded `KNOWN_BACKOFFICE_MODULES` / `KNOWN_EXTENSION_TYPES` / `DEPRECATED_PATTERNS` in `analyze-code.ts` — update these lists when the backoffice API changes (it does not type-check against the real client).
 - The validator's 3 `missing-skill` warnings for `umbraco-extension-reviewer` are **false positives** — it's an agent (`plugins/umbraco-backoffice-skills/agents/`), not a skill.
 

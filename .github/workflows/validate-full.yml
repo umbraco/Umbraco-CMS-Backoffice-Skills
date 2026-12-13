@@ -14,9 +14,15 @@ on:
         description: 'umbraco/Umbraco-CMS ref to build the client from'
         default: 'release-19.0.0'
         required: false
+      all_lines:
+        description: 'Also start full validation on every older line (vN/main), as the nightly does'
+        type: boolean
+        default: false
 
+# One group per branch: the nightly also starts this workflow on each older line's vN/main
+# (see older-lines below), and a shared group would make those runs cancel each other.
 concurrency:
-  group: validate-full
+  group: validate-full-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -28,6 +34,30 @@ env:
   CLIENT_REF: ${{ github.event.inputs.client_ref || 'release-19.0.0' }}
 
 jobs:
+  # GitHub only runs `schedule` triggers on the default branch (main), so the nightly cron in
+  # the older lines' own copies of this workflow never fires. This job starts each older line's
+  # copy (with that line's .NET version and client ref) on its vN/main branch instead. The
+  # branches are discovered, so nothing needs editing when a new major moves main on.
+  older-lines:
+    name: Start older lines (vN/main)
+    if: github.event_name == 'schedule' || inputs.all_lines
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Dispatch validate-full on each vN/main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          branches=$(gh api "repos/$REPO/branches" --paginate --jq '.[].name | select(test("^v[0-9]+/main$"))')
+          if [ -z "$branches" ]; then echo "no vN/main branches"; exit 0; fi
+          for b in $branches; do
+            echo "starting validate-full on $b"
+            gh workflow run validate-full.yml --repo "$REPO" --ref "$b"
+          done
+
   full:
     name: Mocked + E2E
     runs-on: ubuntu-latest
