@@ -35,12 +35,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 100
     env:
-      WORK: ${{ runner.temp }}/smoke-work
-      ART: ${{ runner.temp }}/smoke-artifacts
       CHECK_DIR: ${{ github.workspace }}/smoke/quickstart
     steps:
       - name: Checkout skills repo
         uses: actions/checkout@v4
+
+      # The runner context isn't available in a job-level env, so set these here.
+      - name: Set work paths
+        run: |
+          echo "WORK=$RUNNER_TEMP/smoke-work" >> "$GITHUB_ENV"
+          echo "ART=$RUNNER_TEMP/smoke-artifacts" >> "$GITHUB_ENV"
 
       - name: Require ANTHROPIC_API_KEY
         env:
