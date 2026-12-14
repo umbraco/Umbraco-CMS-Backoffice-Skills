@@ -197,7 +197,9 @@ If browser automation IS available:
 - [ ] Navigate to backoffice login (`<url from "Now listening on">/umbraco`; the port is assigned per site, so never assume one)
 - [ ] Login with credentials
 - [ ] Navigate to extension location
-- [ ] Verify: no console errors, UI renders, interactions work
+- [ ] Verify: no console errors, UI renders, interactions work (for notifications, see
+      "Notifications" in the `umbraco-backoffice` skill's POST-BUILD-VALIDATION.md: toasts close
+      quickly and their text is in nested shadow DOM)
 - [ ] Take screenshot of working extension
 
 If NO browser automation available, output manual testing steps for user.

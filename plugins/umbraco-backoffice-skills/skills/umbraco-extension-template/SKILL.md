@@ -60,6 +60,7 @@ a generated TypeScript client wired up in the entry point:
 ```
 MyExtension/
 ├── MyExtension.csproj
+├── Directory.Packages.props            # Central package versions for the extension
 ├── Constants.cs
 ├── README.txt
 ├── Composers/
