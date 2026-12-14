@@ -59,6 +59,10 @@ psw -d -n ProjectName -s ProjectName -u --database-type SQLite --admin-email adm
 ## IMPORTANT
 Do not use characters that are escapable in passwords or usernames
 
+**Global side effect:** the generated script runs `dotnet new install Umbraco.Templates --force`,
+which replaces the machine-wide `Umbraco.Templates` with the latest version. Tell the user
+before running it if they rely on an older template version (for example for another major).
+
 ## Key Options
 
 | Flag | Description |
