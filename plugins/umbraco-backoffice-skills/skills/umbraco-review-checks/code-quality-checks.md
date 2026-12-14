@@ -88,6 +88,10 @@ this.consumeContext(UMB_NOTIFICATION_CONTEXT, (context) => {
 
 **Detection:** Direct service instantiation instead of context consumption
 
+Both of these are correct, so don't report either one:
+- `consumeContext()` in the constructor, storing the context and calling it with `?.`
+- `await this.getContext(...)` at the point of use (e.g. in a click handler)
+
 **Reference:** `umbraco-context-api` skill
 
 ---

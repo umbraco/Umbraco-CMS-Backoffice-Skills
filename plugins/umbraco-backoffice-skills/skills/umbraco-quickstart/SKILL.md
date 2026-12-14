@@ -50,7 +50,8 @@ unattended runs (CI, scheduled smoke tests) use the skill:
 
 - Never ask questions. Use the given names; if a name is missing, derive one from `--build`
   (e.g. `SmokeSite` / `SmokeExtension`). Treat the `--build` text as the user's answer to
-  "What would you like to build?" and as the approved requirements.
+  "What would you like to build?" and as the approved requirements. When a sub-skill's
+  workflow says "Ask questions", answer them from the `--build` text instead of asking.
 - On a version-guard mismatch, stop and report it as a failure instead of asking to continue.
 - Do the planning in step 5, but write it to `PLAN.md` in the working directory instead of
   entering plan mode, and do not wait for approval — continue straight to the build.
@@ -81,6 +82,8 @@ find . -name "umbraco-package.json" 2>/dev/null | head -10
 **If no Umbraco instance:**
 - Use the provided name (first argument) or prompt for one
 - Create with `/package-script-writer [ProjectName]`
+- Then run `umbraco-version-guard` again: the check in step 2 found no site to compare, so
+  this is the first real check of the site you just created
 
 **If no extension:**
 - Use the provided name (second argument) or prompt for one
