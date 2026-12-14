@@ -59,6 +59,10 @@ psw -d -n ProjectName -s ProjectName -u --database-type SQLite --admin-email adm
 ## IMPORTANT
 Do not use characters that are escapable in passwords or usernames
 
+**Global side effect:** the generated script runs `dotnet new install Umbraco.Templates --force`,
+which replaces the machine-wide `Umbraco.Templates` with the latest version. Tell the user
+before running it if they rely on an older template version (for example for another major).
+
 ## Key Options
 
 | Flag | Description |
@@ -77,19 +81,19 @@ Do not use characters that are escapable in passwords or usernames
 
 ## Waiting for Umbraco to Start
 
-After running the command in background, poll for readiness:
+Run the command in the background with its output going to a log file, then wait for the log
+to say the site is up. The port is assigned per site, so read it from the log rather than
+assuming one:
 
 ```bash
-# Check the output for the port number (e.g., "Now listening on: https://localhost:44356")
-# Then poll until ready:
-for i in {1..30}; do
-  if nc -z localhost 44356 2>/dev/null; then
-    echo "Umbraco is ready!"
-    break
-  fi
-  sleep 2
-done
+# psw.log is the file the background command writes to
+timeout 300 bash -c 'until grep -q "Application started" psw.log; do sleep 3; done'
+sed -n 's/.*Now listening on: //p' psw.log | head -1   # e.g. https://localhost:44356
 ```
+
+During the first start, the log may show `SQLite Error 14: unable to open database file`
+warnings before the unattended install creates the database. They are harmless if the site
+then starts.
 
 ## Other Commands
 

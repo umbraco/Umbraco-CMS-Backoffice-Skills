@@ -403,7 +403,7 @@ See **umbraco-e2e-testing** for full test examples and templates.
 ## Source Reference
 
 - **Repository**: https://github.com/umbraco/Umbraco.Playwright.Testhelpers
-- **Local path**: `/Users/philw/Projects/Umbraco.Playwright.Testhelpers/`
+- **Local path**: if a checkout is in the workspace (added with `/add-dir`), prefer it
 - **Main files**:
   - `lib/helpers/ApiHelpers.ts` - API helper class
   - `lib/helpers/UiHelpers.ts` - UI helper class
