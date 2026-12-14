@@ -1,0 +1,11 @@
+{
+  "name": "quickstart-smoke-check",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}
