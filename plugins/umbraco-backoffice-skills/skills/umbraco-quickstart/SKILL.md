@@ -167,15 +167,17 @@ When the user describes what they want:
 - [ ] Verify build still succeeds
 
 ### Step 4: Restart Umbraco
-- [ ] Stop the running Umbraco instance
-- [ ] Run `dotnet run` to restart
-- [ ] Wait for startup to complete
+- [ ] Stop the running Umbraco instance by its PID (the background task, or the PID listening
+      on its port: `lsof -ti tcp:<port>` / `ss -ltnp`). Don't use `pkill -f <SiteName>`: the
+      pattern also matches your own shell and agent command lines.
+- [ ] Run `dotnet run` in the background, writing output to a log file
+- [ ] Wait for `Application started` in the log and note the URL from `Now listening on: …`
 
 ### Step 5: Browser Validation
 Check if browser automation is available (any of: `dev-browser` skill, Playwright MCP, Claude computer use).
 
 If browser automation IS available:
-- [ ] Navigate to backoffice login (http://localhost:5000/umbraco)
+- [ ] Navigate to backoffice login (`<url from "Now listening on">/umbraco`; the port is assigned per site, so never assume one)
 - [ ] Login with credentials
 - [ ] Navigate to extension location
 - [ ] Verify: no console errors, UI renders, interactions work

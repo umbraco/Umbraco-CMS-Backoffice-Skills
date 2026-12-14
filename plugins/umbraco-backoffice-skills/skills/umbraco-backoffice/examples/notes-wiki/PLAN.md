@@ -444,17 +444,19 @@ export class UmbNoteWorkspaceContext
 
 ## Reference Files to Study
 
-Before implementation, read these Umbraco source files:
+Before implementation, read these files. Umbraco source paths are relative to
+`Umbraco-CMS/src/Umbraco.Web.UI.Client/` (add the checkout with `/add-dir`); example paths are
+relative to the `umbraco-backoffice` skill.
 
-1. **Workspace Context Pattern**: `/Users/philw/Projects/Umbraco-CMS/src/Umbraco.Web.UI.Client/src/packages/dictionary/workspace/dictionary-workspace.context.ts`
+1. **Workspace Context Pattern**: `src/packages/dictionary/workspace/dictionary-workspace.context.ts`
 
-2. **Tree Data Source**: `/Users/philw/Projects/Umbraco-CMS/src/Umbraco.Web.UI.Client/src/packages/dictionary/tree/dictionary-tree.server.data-source.ts`
+2. **Tree Data Source**: `src/packages/dictionary/tree/dictionary-tree.server.data-source.ts`
 
-3. **Section Constants**: `/Users/philw/Projects/Umbraco-CMS/src/Umbraco.Web.UI.Client/src/packages/user/section/constants.ts`
+3. **Section Constants**: `src/packages/user/section/constants.ts`
 
-4. **Existing Blueprint Example**: `/Users/philw/Projects/UmbracoCMS_Skills/.claude/skills/umbraco-backoffice/examples/Section_Sidebase_Menu_Workspace/`
+4. **Existing Blueprint Example**: `examples/Blueprint/`
 
-5. **MyExtension Tree Example**: `/Users/philw/Projects/UmbracoCMS_Skills/MyExtension/Client/src/trees/`
+5. **Tree Example**: `examples/tree-example/Client/src/settingsTree/`
 
 ---
 
