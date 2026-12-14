@@ -77,7 +77,7 @@ jobs:
       - name: Install check deps + Chromium
         working-directory: smoke/quickstart
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
           CHROMIUM=$(node -e "import('@playwright/test').then(m=>console.log(m.chromium.executablePath()))")
           cat > "$RUNNER_TEMP/mcp.json" <<JSON
