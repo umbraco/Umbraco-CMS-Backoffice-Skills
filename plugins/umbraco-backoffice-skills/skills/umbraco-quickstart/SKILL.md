@@ -55,6 +55,8 @@ unattended runs (CI, scheduled smoke tests) use the skill:
   When a sub-skill says to fetch the latest docs and you can't or it would only slow the run,
   checking the APIs against the installed `@umbraco-cms/backoffice` typings in
   `Client/node_modules` is an acceptable substitute. Note it in the report.
+- If a reviewer fix would break the `--build` requirements (for example, exact label text),
+  don't apply it. List it in the report as deliberately not fixed, with the reason.
 - On a version-guard mismatch, stop and report it as a failure instead of asking to continue.
 - Do the planning in step 5, but write it to `PLAN.md` in the working directory instead of
   entering plan mode, and do not wait for approval — continue straight to the build.
@@ -170,7 +172,7 @@ When the user describes what they want:
 
 ### Step 2: Code Review
 - [ ] Spawn `umbraco-extension-reviewer` agent
-- [ ] Fix all Critical/High severity issues
+- [ ] Fix all Critical/High/Medium severity issues
 
 ### Step 3: Rebuild (if fixes were made)
 - [ ] Run `npm run build` again
