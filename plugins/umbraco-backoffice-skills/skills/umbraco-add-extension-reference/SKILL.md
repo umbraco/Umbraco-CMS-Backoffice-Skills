@@ -29,12 +29,17 @@ The main Umbraco instance `.csproj` file must be discovered dynamically. Search 
 # Find all .csproj files
 Glob: **/*.csproj
 
-# Then search for the one containing Umbraco.Cms package reference
-Grep: Umbraco\.Cms" Version  (in *.csproj files)
+# Then search for the one referencing the Umbraco.Cms package itself
+Grep: Include="Umbraco\.Cms"  (in *.csproj files)
 ```
 
+Don't search for `Umbraco.Cms" Version`: sites created by `psw` or `dotnet new umbraco` use
+central package management, so the `.csproj` has `<PackageReference Include="Umbraco.Cms" />`
+with no version (the version lives in `Directory.Packages.props`). Extension projects reference
+`Umbraco.Cms.*` sub-packages instead, so the closing quote after `Umbraco.Cms` tells them apart.
+
 The main Umbraco project will have:
-- A `<PackageReference Include="Umbraco.Cms" ...>` entry
+- A `<PackageReference Include="Umbraco.Cms" ...>` entry (with or without `Version`)
 - SDK of `Microsoft.NET.Sdk.Web`
 - Usually located at the solution root or in a dedicated folder
 
