@@ -8,10 +8,11 @@ const __dirname = dirname(__filename);
 // Path to this extension (parent of tests directory)
 const EXTENSION_PATH = resolve(__dirname, '..');
 
-// Path to Umbraco.Web.UI.Client - use environment variable or default location
-// Set UMBRACO_CLIENT_PATH if your Umbraco-CMS is in a different location
-const UMBRACO_CLIENT_PATH = process.env.UMBRACO_CLIENT_PATH ||
-	'/Users/philw/Projects/Umbraco-CMS/src/Umbraco.Web.UI.Client';
+// Path to Umbraco.Web.UI.Client - set via the UMBRACO_CLIENT_PATH env var
+const UMBRACO_CLIENT_PATH = process.env.UMBRACO_CLIENT_PATH;
+if (!UMBRACO_CLIENT_PATH) {
+	throw new Error('UMBRACO_CLIENT_PATH environment variable is required (path to Umbraco-CMS/src/Umbraco.Web.UI.Client)');
+}
 
 // Use port 5174 to avoid conflict with other dev servers.
 // Overridable (DEV_SERVER_PORT env) so concurrent worktrees don't clash on this port.

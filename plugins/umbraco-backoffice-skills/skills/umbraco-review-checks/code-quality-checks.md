@@ -150,9 +150,11 @@ Extensions must follow Umbraco naming conventions.
 | Context | `*.context.ts` | `*Context` | - |
 | Controller | `*.controller.ts` | `*Controller` | - |
 | Repository | `*.repository.ts` | `*Repository` | - |
-| Manifest | `manifests.ts` | - | `Vendor.Name` |
+| Manifest | `manifests.ts` or `manifest.ts` | - | `Vendor.Name` |
 
-**Detection:** Files/classes not following naming patterns
+**Detection:** Files/classes not following naming patterns. Core uses `manifests.ts`; the
+`dotnet new umbraco-extension` template uses `manifest.ts` — accept either, but be consistent
+within one extension.
 
 ---
 
@@ -166,8 +168,8 @@ Extensions using conditions must reference valid condition types.
 // BAD - Invalid condition
 conditions: [{ alias: 'Umb.Condition.DoesNotExist' }]
 
-// GOOD - Valid condition
-conditions: [{ alias: 'Umb.Condition.SectionUserPermission' }]
+// GOOD - Valid condition (match is required)
+conditions: [{ alias: 'Umb.Condition.SectionUserPermission', match: 'Umb.Section.Content' }]
 ```
 
 **Detection:** Unknown condition aliases in manifests
@@ -194,16 +196,37 @@ meta: {
 }
 ```
 
-**Detection:** `propertyEditorSchemaAlias` value not in built-in list:
-- `Umbraco.Plain.String`
-- `Umbraco.Integer`
-- `Umbraco.Decimal`
-- `Umbraco.Plain.Json`
-- `Umbraco.DateTime`
-- `Umbraco.TrueFalse`
-- `Umbraco.TextBox`
-- `Umbraco.TextArea`
+**Detection:** `propertyEditorSchemaAlias` value is not a built-in schema. Common built-ins
+include `Umbraco.Plain.String`, `Umbraco.Integer`, `Umbraco.Decimal`, `Umbraco.Plain.Json`,
+`Umbraco.DateTime`, `Umbraco.TrueFalse`, `Umbraco.TextBox` and `Umbraco.TextArea` — this list
+is **not exhaustive**. Before flagging an `Umbraco.*` alias, check the installed client:
+
+```bash
+grep -rhoE "propertyEditorSchemaAlias: ?['\"]Umbraco\.[A-Za-z.]+" \
+  Client/node_modules/@umbraco-cms/backoffice/dist-cms/packages | sort -u
+```
 
 If custom alias used, verify corresponding C# `DataEditor` exists in project.
 
 **Reference:** `umbraco-property-editor-ui`, `umbraco-property-editor-schema` skills
+
+---
+
+## CQ-10: Outdated API Usage (pre-v18 patterns)
+
+**Severity:** High | **Auto-Fix:** No
+
+Code copied from older majors compiles poorly or fails silently on current Umbraco.
+
+| Outdated pattern | Use instead |
+|------------------|-------------|
+| `new CustomEvent('property-value-change')` in a property editor | `this.dispatchEvent(new UmbChangeEvent())` from `@umbraco-cms/backoffice/event` |
+| Reading a token (`getLatestToken`, `OpenAPI.TOKEN`, `localStorage`) for a custom API client | `authContext.configureClient(client)` in a `backofficeEntryPoint` (auth is httpOnly-cookie based) |
+| `backofficeEntryPoint` that configures the API client but is not in the bundle `umbraco-package.json` loads | Register the entry point in `bundle.manifests.ts` |
+| Tree data source reading `args.skip` / `args.take`, or results without `totalBefore` / `totalAfter` | `args.paging`; return `UmbTargetPagedModel` (pad `totalBefore`/`totalAfter` to `0` for flat trees) |
+| `type: 'treeStore'` manifest | Removed — drop it |
+| C# `SwaggerGenOptions` / Swashbuckle registration | `builder.AddBackOfficeOpenApiDocument(name, doc => doc.WithTitle(...).WithBackOfficeAuthentication())` |
+
+**Detection:** Search the extension for the patterns in the left column.
+
+**Reference:** `umbraco-property-editor-ui`, `umbraco-openapi-client`, `umbraco-entry-point`, `umbraco-tree` skills

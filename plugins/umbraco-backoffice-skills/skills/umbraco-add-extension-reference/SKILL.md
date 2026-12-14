@@ -11,7 +11,7 @@ allowed-tools: Read, Edit, Glob, Grep, Bash
 ## What is it?
 After creating a new Umbraco backoffice extension project, it must be added as a project reference in the main Umbraco instance's `.csproj` file. Without this reference, the extension will not be loaded when running the Umbraco site.
 
-If a solution file (`.sln`) exists, the extension should also be added to it for proper IDE support (Visual Studio, Rider). This is optional - the extension will work without being in the solution.
+If a solution file (`.sln` or `.slnx`) exists, the extension should also be added to it for proper IDE support (Visual Studio, Rider). This is optional - the extension will work without being in the solution.
 
 ## When to Use
 Use this skill after:
@@ -29,12 +29,17 @@ The main Umbraco instance `.csproj` file must be discovered dynamically. Search 
 # Find all .csproj files
 Glob: **/*.csproj
 
-# Then search for the one containing Umbraco.Cms package reference
-Grep: Umbraco\.Cms" Version  (in *.csproj files)
+# Then search for the one referencing the Umbraco.Cms package itself
+Grep: Include="Umbraco\.Cms"  (in *.csproj files)
 ```
 
+Don't search for `Umbraco.Cms" Version`: sites created by `psw` or `dotnet new umbraco` use
+central package management, so the `.csproj` has `<PackageReference Include="Umbraco.Cms" />`
+with no version (the version lives in `Directory.Packages.props`). Extension projects reference
+`Umbraco.Cms.*` sub-packages instead, so the closing quote after `Umbraco.Cms` tells them apart.
+
 The main Umbraco project will have:
-- A `<PackageReference Include="Umbraco.Cms" ...>` entry
+- A `<PackageReference Include="Umbraco.Cms" ...>` entry (with or without `Version`)
 - SDK of `Microsoft.NET.Sdk.Web`
 - Usually located at the solution root or in a dedicated folder
 
@@ -72,26 +77,27 @@ If there's already an `<ItemGroup>` with `<ProjectReference>` entries, add to th
 
 ### Step 5: Add Extension to Solution File (Optional)
 
-If a solution file (`.sln`) exists, the extension project should be added to it for proper IDE support. This step is optional - not all projects use solution files.
+If a solution file (`.sln` or `.slnx`) exists, the extension project should be added to it for proper IDE support. This step is optional - not all projects use solution files.
 
 **Find the solution file:**
 ```bash
-# Find any .sln files in the workspace
+# Find any .sln or .slnx files in the workspace (new templates create .slnx)
 Glob: **/*.sln
+Glob: **/*.slnx
 ```
 
 **Scenarios to handle:**
 
 | Scenario | Action |
 |----------|--------|
-| No `.sln` file found | Skip this step - it's not required |
-| One `.sln` file found | Add the extension to it |
-| Multiple `.sln` files found | Ask the user which solution to use |
+| No solution file found | Skip this step - it's not required |
+| One solution file found | Add the extension to it |
+| Multiple solution files found | Ask the user which solution to use |
 | Extension already in solution | `dotnet sln add` will report this - safe to ignore |
 
 **Add the extension project to the solution:**
 ```bash
-dotnet sln <path-to-solution.sln> add <path-to-extension.csproj>
+dotnet sln <path-to-solution.sln|.slnx> add <path-to-extension.csproj>
 ```
 
 Example:
@@ -149,7 +155,7 @@ When a solution file exists, adding the extension ensures:
 3. [ ] **Calculate** relative path from main project to new extension
 4. [ ] **Verify** the extension `.csproj` file exists at the calculated path
 5. [ ] **Edit** the main project file to add `<ProjectReference>`
-6. [ ] **Check** for a solution file (`.sln`) using Glob
+6. [ ] **Check** for a solution file (`.sln` or `.slnx`) using Glob
 7. [ ] **If found**, add the extension to the solution using `dotnet sln add`
 8. [ ] **Ask user** to verify with `dotnet build`
 

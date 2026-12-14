@@ -55,7 +55,7 @@ Identify `uui-*` components needed for your UI:
 - **Feedback**: `uui-loader`, `uui-badge`, `uui-tag`
 - **Navigation**: `uui-tab-group`, `uui-pagination`
 
-**Reference**: Browse the Umbraco.UI source at `/Users/philw/Projects/Umbraco.UI/` for component implementations and available properties.
+**Reference**: If the Umbraco.UI source is in the workspace (added with `/add-dir`), browse it for component implementations and available properties; otherwise use https://uui.umbraco.com/.
 
 ## 4. Data Flow Mapping
 
