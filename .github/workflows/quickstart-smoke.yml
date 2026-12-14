@@ -20,7 +20,7 @@ on:
       max_budget_usd:
         description: 'Hard spend cap for the agent run, in USD'
         required: false
-        default: '15'
+        default: '5'
 
 concurrency:
   group: quickstart-smoke-${{ github.ref }}
@@ -110,7 +110,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MODEL: ${{ inputs.model }}
-          BUDGET: ${{ inputs.max_budget_usd || '15' }}
+          BUDGET: ${{ inputs.max_budget_usd || '5' }}
         run: |
           set -o pipefail
           claude -p "$(cat "$CHECK_DIR/prompt.md")" \
