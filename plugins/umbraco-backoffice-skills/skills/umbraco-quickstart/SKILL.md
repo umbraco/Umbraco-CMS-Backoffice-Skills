@@ -52,6 +52,9 @@ unattended runs (CI, scheduled smoke tests) use the skill:
   (e.g. `SmokeSite` / `SmokeExtension`). Treat the `--build` text as the user's answer to
   "What would you like to build?" and as the approved requirements. When a sub-skill's
   workflow says "Ask questions", answer them from the `--build` text instead of asking.
+  When a sub-skill says to fetch the latest docs and you can't or it would only slow the run,
+  checking the APIs against the installed `@umbraco-cms/backoffice` typings in
+  `Client/node_modules` is an acceptable substitute. Note it in the report.
 - On a version-guard mismatch, stop and report it as a failure instead of asking to continue.
 - Do the planning in step 5, but write it to `PLAN.md` in the working directory instead of
   entering plan mode, and do not wait for approval — continue straight to the build.
