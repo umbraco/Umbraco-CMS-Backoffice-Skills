@@ -1,0 +1,196 @@
+name: Quickstart smoke (agent)
+
+# Weekly smoke test of the skills themselves: a Claude Code agent runs the
+# `umbraco-quickstart` skill from this checkout to build a small extension on a brand-new
+# Umbraco site, exactly as a user would. Pass/fail is decided afterwards by a fixed
+# Playwright check (smoke/quickstart/) against the site the agent built — never by the agent's
+# own report. Unlike validate-full.yml this costs API tokens, hence weekly, with a budget cap.
+#
+# Needs the ANTHROPIC_API_KEY repository secret.
+
+on:
+  schedule:
+    - cron: '0 5 * * 1' # Mondays 05:00 UTC (scheduled runs use the default branch, main)
+  workflow_dispatch:
+    inputs:
+      model:
+        description: 'Claude model for the agent (blank = Claude Code default)'
+        required: false
+        default: ''
+      max_budget_usd:
+        description: 'Hard spend cap for the agent run, in USD'
+        required: false
+        default: '5'
+
+concurrency:
+  group: quickstart-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Agent runs umbraco-quickstart
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      CHECK_DIR: ${{ github.workspace }}/smoke/quickstart
+    steps:
+      - name: Checkout skills repo
+        uses: actions/checkout@v4
+
+      # The runner context isn't available in a job-level env, so set these here.
+      - name: Set work paths
+        run: |
+          echo "WORK=$RUNNER_TEMP/smoke-work" >> "$GITHUB_ENV"
+          echo "ART=$RUNNER_TEMP/smoke-artifacts" >> "$GITHUB_ENV"
+
+      - name: Require ANTHROPIC_API_KEY
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::ANTHROPIC_API_KEY repository secret is not set"
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # .NET 11 for Umbraco 19; .NET 10 because the psw tool (package-script-writer) targets it.
+      - name: Setup .NET 10 + 11
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+
+      - name: Install tools (Claude Code, psw, dev cert)
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude --version
+          dotnet tool install --global PackageScriptWriter.Cli
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+          dotnet dev-certs https
+          mkdir -p "$WORK" "$ART"
+
+      # One Chromium serves both the agent (Playwright MCP, for the skill's browser-validation
+      # step) and the pass/fail check below.
+      - name: Install check deps + Chromium
+        working-directory: smoke/quickstart
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          CHROMIUM=$(node -e "import('@playwright/test').then(m=>console.log(m.chromium.executablePath()))")
+          cat > "$RUNNER_TEMP/mcp.json" <<JSON
+          {
+            "mcpServers": {
+              "playwright": {
+                "command": "npx",
+                "args": ["--yes", "@playwright/mcp@0.0.87", "--headless", "--isolated",
+                         "--ignore-https-errors", "--no-sandbox",
+                         "--executable-path", "$CHROMIUM",
+                         "--output-dir", "$ART/playwright-mcp"]
+              }
+            }
+          }
+          JSON
+          cat "$RUNNER_TEMP/mcp.json"
+
+      # The agent must test the skills as shipped, not "fix" them mid-run.
+      - name: Make plugin sources read-only
+        run: chmod -R a-w plugins
+
+      - name: Agent runs the quickstart skill
+        id: agent
+        working-directory: ${{ runner.temp }}/smoke-work
+        timeout-minutes: 75
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODEL: ${{ inputs.model }}
+          BUDGET: ${{ inputs.max_budget_usd || '5' }}
+        run: |
+          set -o pipefail
+          claude -p "$(cat "$CHECK_DIR/prompt.md")" \
+            --plugin-dir "$GITHUB_WORKSPACE/plugins" \
+            --mcp-config "$RUNNER_TEMP/mcp.json" --strict-mcp-config \
+            --dangerously-skip-permissions \
+            --max-budget-usd "$BUDGET" \
+            --output-format stream-json --verbose \
+            ${MODEL:+--model "$MODEL"} \
+            > "$ART/transcript.jsonl"
+
+      - name: Agent summary
+        if: always()
+        run: |
+          {
+            echo "## Agent run"
+            jq -r 'select(.type=="result") | "- result: \(.subtype)\n- turns: \(.num_turns)\n- cost (USD): \(.total_cost_usd)"' "$ART/transcript.jsonl" 2>/dev/null || echo "- no result event (agent did not finish)"
+            echo
+            if [ -f "$WORK/report.md" ]; then echo "## Agent report"; cat "$WORK/report.md"; else echo "_No report.md written._"; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Start the site the agent built
+        run: |
+          csproj=$(find "$WORK" -name SmokeSite.csproj -not -path '*/bin/*' -not -path '*/obj/*' | head -1)
+          if [ -z "$csproj" ]; then echo "::error::The agent did not create SmokeSite"; exit 1; fi
+          nohup dotnet run --project "$csproj" > "$ART/site.log" 2>&1 &
+          for i in $(seq 1 120); do
+            url=$(grep -oE 'Now listening on: https://[^ ]+' "$ART/site.log" | head -1 | sed 's/Now listening on: //')
+            [ -n "$url" ] && break
+            sleep 2
+          done
+          if [ -z "$url" ]; then echo "::error::Site did not start"; tail -50 "$ART/site.log"; exit 1; fi
+          echo "SMOKE_URL=$url" >> "$GITHUB_ENV"
+          echo "Site: $url"
+
+      - name: Check the extension (pass/fail)
+        working-directory: smoke/quickstart
+        run: npx playwright test
+
+      - name: Collect artifacts
+        if: always()
+        run: |
+          cp "$WORK/report.md" "$WORK/PLAN.md" "$ART/" 2>/dev/null || true
+          # The extension's source, without dependencies or build output.
+          ext=$(find "$WORK" -maxdepth 3 -name SmokeExtension.csproj -not -path '*/obj/*' | head -1)
+          if [ -n "$ext" ]; then
+            rsync -a --exclude node_modules --exclude bin --exclude obj --exclude wwwroot \
+              "$(dirname "$ext")/" "$ART/SmokeExtension/"
+          fi
+          cp -r smoke/quickstart/playwright-report smoke/quickstart/test-results "$ART/" 2>/dev/null || true
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quickstart-smoke
+          path: ${{ runner.temp }}/smoke-artifacts
+          retention-days: 14
+
+  report:
+    name: Report failure
+    needs: smoke
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the failure issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Weekly quickstart smoke failed"
+          body="The agent-driven quickstart smoke test failed: $RUN_URL
+
+          Download the \`quickstart-smoke\` artifact for the agent transcript, its report.md, the site log and the Playwright report."
+          num=$(gh issue list --repo "$REPO" --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --repo "$REPO" --body "Failed again: $RUN_URL"
+          else
+            gh issue create --repo "$REPO" --title "$title" --body "$body"
+          fi
