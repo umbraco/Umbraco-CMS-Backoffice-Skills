@@ -39,6 +39,19 @@ jobs:
       - name: Checkout skills repo
         uses: actions/checkout@v4
 
+      # The host binds 44325 (https) and 60290 (http) from launchSettings.json. Both are inside
+      # Linux's ephemeral port range (32768-60999), so an outgoing connection made by an earlier
+      # step can hold one and the host dies with "address already in use". Reserved ports are
+      # never handed out as ephemeral ports, but an explicit bind still works.
+      - name: Reserve the host's ports
+        run: |
+          sudo sysctl -w net.ipv4.ip_local_reserved_ports=44325,60290
+          for p in 44325 60290; do
+            if ss -Htln "sport = :$p" | grep -q .; then
+              echo "::error::port $p is already in use"; ss -tlnp "sport = :$p"; exit 1
+            fi
+          done
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22

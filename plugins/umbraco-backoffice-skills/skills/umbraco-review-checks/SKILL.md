@@ -14,7 +14,7 @@ Reference skill containing all review checks for the `umbraco-extension-reviewer
 
 | Category | File | Checks |
 |----------|------|--------|
-| Code Quality | `code-quality-checks.md` | CQ-1 to CQ-9 |
+| Code Quality | `code-quality-checks.md` | CQ-1 to CQ-10 |
 | Architecture | `architecture-checks.md` | AR-1 to AR-6 |
 | UI Patterns | `ui-pattern-checks.md` | UI-1 to UI-7 |
 
@@ -32,6 +32,7 @@ Reference skill containing all review checks for the `umbraco-extension-reviewer
 | CQ-7 | Naming Conventions | Low | No |
 | CQ-8 | Conditions | Low | No |
 | CQ-9 | Property Editor Schema Alias | Critical | No |
+| CQ-10 | Outdated API Usage (pre-v18 patterns) | High | No |
 | **Architecture** ||||
 | AR-1 | Direct API Client Access | High | No |
 | AR-2 | No Workspace Context | High | No |
@@ -71,6 +72,14 @@ Read the relevant category file(s) based on extension type:
 | Localization | `umbraco-localization` |
 
 ## Source References
+
+### Confirm the source matches the target major first
+
+Local source checkouts are often on a different branch than the site. Before using one,
+read its `package.json` version (e.g. `Umbraco-CMS/src/Umbraco.Web.UI.Client/package.json`)
+and confirm the major matches the site (see `umbraco-version-guard`). If it doesn't, or no
+checkout exists, verify APIs against the extension's own installed typings in
+`Client/node_modules/@umbraco-cms/backoffice/` instead — those always match the site.
 
 ### UUI Library
 
