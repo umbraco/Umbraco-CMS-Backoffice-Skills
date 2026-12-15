@@ -60,6 +60,7 @@ a generated TypeScript client wired up in the entry point:
 ```
 MyExtension/
 ├── MyExtension.csproj
+├── Directory.Packages.props            # Central package versions for the extension
 ├── Constants.cs
 ├── README.txt
 ├── Composers/
@@ -109,6 +110,11 @@ published and pin the newest version of the same major in `Client/package.json`:
 ```bash
 npm view @umbraco-cms/backoffice versions --json
 ```
+
+**`npm install` warns that install scripts are "not yet covered by allowScripts"**
+Newer npm versions warn when a dependency (e.g. `esbuild`) has an install script that the
+project hasn't explicitly allowed. It's a warning, not an error: if `npm run build` succeeds,
+no action is needed.
 
 ## Build and Deploy
 
