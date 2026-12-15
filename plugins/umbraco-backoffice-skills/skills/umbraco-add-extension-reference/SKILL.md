@@ -33,9 +33,9 @@ Glob: **/*.csproj
 Grep: Include="Umbraco\.Cms"  (in *.csproj files)
 ```
 
-Don't search for `Umbraco.Cms" Version`: sites created by `psw` or `dotnet new umbraco` use
-central package management, so the `.csproj` has `<PackageReference Include="Umbraco.Cms" />`
-with no version (the version lives in `Directory.Packages.props`). Extension projects reference
+Don't search for `Umbraco.Cms" Version`: a site that uses central package management has
+`<PackageReference Include="Umbraco.Cms" />` with no version in its `.csproj` (the version
+lives in `Directory.Packages.props`). Extension projects reference
 `Umbraco.Cms.*` sub-packages instead, so the closing quote after `Umbraco.Cms` tells them apart.
 
 The main Umbraco project will have:
