@@ -32,8 +32,16 @@ Generate and run Umbraco CMS installation scripts using the `psw` CLI tool.
 
 ```bash
 export PATH="$PATH:$HOME/.dotnet/tools"
-psw -d -n ProjectName -s ProjectName -u --database-type SQLite --admin-email admin@test.com --admin-password SecurePass1234 --auto-run
+# Newest stable Umbraco 18.x template and Clean 8.x starter kit (Clean 8 is the Umbraco 18 build)
+TPL=$(curl -s https://api.nuget.org/v3-flatcontainer/umbraco.templates/index.json | grep -oE '"18\.[0-9]+\.[0-9]+"' | tr -d '"' | tail -1)
+CLEAN=$(curl -s https://api.nuget.org/v3-flatcontainer/clean/index.json | grep -oE '"8\.[0-9]+\.[0-9]+"' | tr -d '"' | tail -1)
+psw -d -n ProjectName -s ProjectName -u --database-type SQLite --admin-email admin@test.com --admin-password SecurePass1234 -t "Umbraco.Templates|$TPL" -k "clean|$CLEAN" --auto-run
 ```
+
+**Always pin `-t` and `-k` to Umbraco 18**, the major these skills target. Without `-t`, psw
+installs the newest `Umbraco.Templates`, which is a later major, and `umbraco-version-guard` then
+rejects the site. `-d` also adds the Clean starter kit; unpinned it resolves to a build for a
+later major and the restore fails with `NU1107`. Keep both flags in every psw command below.
 
 Run this with `run_in_background: true` since Umbraco is a long-running web server.
 
@@ -48,20 +56,20 @@ Run this with `run_in_background: true` since Umbraco is a long-running web serv
 ## With Packages
 
 ```bash
-psw -d -n ProjectName -s ProjectName -u --database-type SQLite --admin-email admin@test.com --admin-password "SecurePass1234" -p "uSync,Umbraco.Forms" --auto-run
+psw -d -n ProjectName -s ProjectName -u --database-type SQLite --admin-email admin@test.com --admin-password "SecurePass1234" -p "uSync,Umbraco.Forms" -t "Umbraco.Templates|$TPL" -k "clean|$CLEAN" --auto-run
 ```
 
 With specific versions:
 ```bash
-psw -d -n ProjectName -s ProjectName -u --database-type SQLite --admin-email admin@test.com --admin-password "SecurePass1234" -p "uSync|18.0.0,Umbraco.Forms|18.0.0" --auto-run
+psw -d -n ProjectName -s ProjectName -u --database-type SQLite --admin-email admin@test.com --admin-password "SecurePass1234" -p "uSync|18.0.0,Umbraco.Forms|18.0.0" -t "Umbraco.Templates|$TPL" -k "clean|$CLEAN" --auto-run
 ```
 
 ## IMPORTANT
 Do not use characters that are escapable in passwords or usernames
 
 **Global side effect:** the generated script runs `dotnet new install Umbraco.Templates --force`,
-which replaces the machine-wide `Umbraco.Templates` with the latest version. Tell the user
-before running it if they rely on an older template version (for example for another major).
+which replaces the machine-wide `Umbraco.Templates` with the pinned 18.x version. Tell the user
+before running it if they rely on a different template version (for example for another major).
 
 ## Key Options
 

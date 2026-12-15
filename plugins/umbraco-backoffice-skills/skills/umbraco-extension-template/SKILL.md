@@ -27,7 +27,7 @@ Always fetch the latest docs before implementing:
 
 0. **Version guard**: Invoke `umbraco-version-guard` first to confirm the target site's
    Umbraco major matches the major these skills target. Stop on a mismatch.
-1. **Install template** (one-time): `dotnet new install Umbraco.Templates`
+1. **Install template** (one-time): `dotnet new install Umbraco.Templates@<newest 18.x>`; see below
 2. **Create extension**: `dotnet new umbraco-extension -n MyExtension`
 3. **Install dependencies**: `cd MyExtension/Client && npm install`
 4. **Start development**: `npm run watch`
@@ -37,8 +37,14 @@ Always fetch the latest docs before implementing:
 
 ### Install the Template
 ```bash
-dotnet new install Umbraco.Templates
+# Newest stable Umbraco 18.x template
+TPL=$(curl -s https://api.nuget.org/v3-flatcontainer/umbraco.templates/index.json | grep -oE '"18\.[0-9]+\.[0-9]+"' | tr -d '"' | tail -1)
+dotnet new install Umbraco.Templates@$TPL
 ```
+
+Pin the version: an unpinned install gets the newest major's template, and the extension
+would then target that major's `@umbraco-cms/backoffice`. If `package-script-writer` has just
+installed the 18.x templates for the site, skip this step.
 
 ### Create New Extension (Basic)
 ```bash
