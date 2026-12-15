@@ -213,24 +213,3 @@ grep -rhoE "propertyEditorSchemaAlias: ?['\"]Umbraco\.[A-Za-z.]+" \
 If custom alias used, verify corresponding C# `DataEditor` exists in project.
 
 **Reference:** `umbraco-property-editor-ui`, `umbraco-property-editor-schema` skills
-
----
-
-## CQ-10: Outdated API Usage (pre-v18 patterns)
-
-**Severity:** High | **Auto-Fix:** No
-
-Code copied from older majors compiles poorly or fails silently on current Umbraco.
-
-| Outdated pattern | Use instead |
-|------------------|-------------|
-| `new CustomEvent('property-value-change')` in a property editor | `this.dispatchEvent(new UmbChangeEvent())` from `@umbraco-cms/backoffice/event` |
-| Reading a token (`getLatestToken`, `OpenAPI.TOKEN`, `localStorage`) for a custom API client | `authContext.configureClient(client)` in a `backofficeEntryPoint` (auth is httpOnly-cookie based) |
-| `backofficeEntryPoint` that configures the API client but is not in the bundle `umbraco-package.json` loads | Register the entry point in `bundle.manifests.ts` |
-| Tree data source reading `args.skip` / `args.take`, or results without `totalBefore` / `totalAfter` | `args.paging`; return `UmbTargetPagedModel` (pad `totalBefore`/`totalAfter` to `0` for flat trees) |
-| `type: 'treeStore'` manifest | Removed — drop it |
-| C# `SwaggerGenOptions` / Swashbuckle registration | `builder.AddBackOfficeOpenApiDocument(name, doc => doc.WithTitle(...).WithBackOfficeAuthentication())` |
-
-**Detection:** Search the extension for the patterns in the left column.
-
-**Reference:** `umbraco-property-editor-ui`, `umbraco-openapi-client`, `umbraco-entry-point`, `umbraco-tree` skills
