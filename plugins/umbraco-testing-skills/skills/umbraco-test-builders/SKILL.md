@@ -16,7 +16,6 @@ The `@umbraco/json-models-builders` package provides fluent builder classes for 
 
 - **Package**: `@umbraco/json-models-builders`
 - **Repository**: https://github.com/umbraco/Umbraco.JsonModels.Builders
-- **Reference**: `/Users/philw/Projects/Umbraco.JsonModels.Builders`
 
 ## Related Skills
 
