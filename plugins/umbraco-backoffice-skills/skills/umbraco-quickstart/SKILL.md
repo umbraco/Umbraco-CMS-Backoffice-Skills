@@ -2,7 +2,7 @@
 name: umbraco-quickstart
 description: Quick setup for Umbraco extension development - creates instance, extension, and registers it
 version: 1.1.0
-argument-hint: "[UmbracoProjectName] [ExtensionName] [--email admin@example.com] [--password Admin123456]"
+argument-hint: "[UmbracoProjectName] [ExtensionName] [--email admin@example.com] [--password Admin123456] [--build \"what to build\"]"
 allowed-tools: Bash, Read, Write, Edit, Glob, Grep
 user_invocable: true
 ---
@@ -25,6 +25,9 @@ Sets up everything needed for Umbraco extension development in one command.
 
 # No arguments (will detect existing or prompt for names)
 /umbraco-quickstart
+
+# Non-interactive: say what to build up front (no questions, no plan approval)
+/umbraco-quickstart MyUmbracoSite MyExtension --build "A dashboard in Content that greets the current user"
 ```
 
 ## Workflow
@@ -35,8 +38,27 @@ Sets up everything needed for Umbraco extension development in one command.
 - **Second argument**: Extension name (e.g., "MyExtension")
 - **`--email`** (optional): Admin email (default: `admin@test.com`)
 - **`--password`** (optional): Admin password (default: `SecurePass1234`)
+- **`--build`** (optional): Description of the extension to build. Turns on **non-interactive
+  mode** (see below).
 
 If arguments not provided, check what exists and prompt for missing names.
+
+### Non-interactive mode (`--build`)
+
+When `--build` is given, run the whole workflow without stopping for input — this is how
+unattended runs (CI, scheduled smoke tests) use the skill:
+
+- Never ask questions. Use the given names; if a name is missing, derive one from `--build`
+  (e.g. `SmokeSite` / `SmokeExtension`). Treat the `--build` text as the user's answer to
+  "What would you like to build?" and as the approved requirements.
+- On a version-guard mismatch, stop and report it as a failure instead of asking to continue.
+- Do the planning in step 5, but write it to `PLAN.md` in the working directory instead of
+  entering plan mode, and do not wait for approval — continue straight to the build.
+- Run every Post-Build Validation step. If no browser automation is available, say so in the
+  final report rather than printing manual steps as if they had passed.
+- Stop any Umbraco instance you started before finishing.
+- End with a short report: what was built (files), build result, reviewer findings, browser
+  validation result, and every problem hit along the way (including workarounds applied).
 
 ### 2. Check what exists
 
@@ -92,7 +114,8 @@ Check extended workspace (including `/add-dir` directories) and warn if missing:
 
 ### 5. MANDATORY: Enter Plan Mode
 
-**Do NOT proceed to building until this step is complete.**
+**Do NOT proceed to building until this step is complete.** (In non-interactive mode, write
+the plan to `PLAN.md` and continue without approval — see "Non-interactive mode" above.)
 
 1. Tell the user setup is complete and show the login credentials
 2. Read `PRE-BUILD-PLANNING.md` from the `umbraco-backoffice` skill
