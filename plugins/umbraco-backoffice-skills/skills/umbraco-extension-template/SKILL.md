@@ -49,47 +49,39 @@ dotnet new umbraco-extension -n MyExtension
 ```bash
 dotnet new umbraco-extension -n MyExtension -ex
 ```
-The `-ex` flag adds example code including:
-- Sample API controller
-- Swagger API registration
-- Example dashboard component
-- Generated API client
+The `-ex` flag adds an example dashboard (`Client/src/dashboards/`) that calls the example API,
+plus a sample response model (`ViewModels/`).
 
 ## Project Structure
 
 ### Basic Template
-```
-MyExtension/
-├── MyExtension.csproj        # .NET project file
-├── Constants.cs              # Extension constants
-├── README.md                 # Setup instructions
-└── Client/                   # TypeScript source
-    ├── package.json
-    ├── tsconfig.json
-    ├── vite.config.ts
-    └── src/
-        └── ...               # Your extension code
-```
-
-### With Examples (-ex flag)
+The basic template already includes a backoffice API controller, its OpenAPI registration and
+a generated TypeScript client wired up in the entry point:
 ```
 MyExtension/
 ├── MyExtension.csproj
+├── Directory.Packages.props            # Central package versions for the extension
 ├── Constants.cs
-├── README.md
-├── Composers/                # C# composers
-│   └── SwaggerComposer.cs    # API documentation setup
-├── Controllers/              # C# API controllers
-│   └── MyExtensionController.cs
+├── README.txt
+├── Composers/
+│   └── MyExtensionApiComposer.cs      # Registers the backoffice OpenAPI document
+├── Controllers/
+│   ├── MyExtensionApiController.cs
+│   └── MyExtensionApiControllerBase.cs
 └── Client/
     ├── package.json
     ├── tsconfig.json
     ├── vite.config.ts
+    ├── public/umbraco-package.json     # Loads the bundle
     └── src/
-        ├── api/              # Generated API client
-        ├── dashboards/       # Example dashboard
-        └── entrypoints/      # Extension entry point
+        ├── api/                        # Generated API client
+        ├── bundle.manifests.ts         # Collates all manifests
+        └── entrypoints/                # Entry point (configures the API client)
 ```
+
+### With Examples (-ex flag)
+Same as above, plus `Client/src/dashboards/` (example dashboard calling the API) and
+`ViewModels/` (sample response model).
 
 ## Development Commands
 
@@ -109,6 +101,20 @@ npm run build
 # Type checking
 npm run check
 ```
+
+## Troubleshooting
+
+**`npm install` fails with `ETARGET` / "No matching version found for @umbraco-cms/backoffice"**
+The template can reference a client version that isn't published to npm yet. Check what is
+published and pin the newest version of the same major in `Client/package.json`:
+```bash
+npm view @umbraco-cms/backoffice versions --json
+```
+
+**`npm install` warns that install scripts are "not yet covered by allowScripts"**
+Newer npm versions warn when a dependency (e.g. `esbuild`) has an install script that the
+project hasn't explicitly allowed. It's a warning, not an error: if `npm run build` succeeds,
+no action is needed.
 
 ## Build and Deploy
 

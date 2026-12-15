@@ -28,8 +28,9 @@ it and take the leading number:
 ```bash
 # Primary: the installed plugin's version. First path is the Claude Code plugin layout;
 # the greps are fallbacks for when the skill was copied flat into an editor's skills dir.
-cat "${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json" 2>/dev/null \
-  || cat ../../.claude-plugin/plugin.json 2>/dev/null \
+# The braces matter: without them the pipe binds only to the fallback `cat`.
+{ cat "${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json" 2>/dev/null \
+  || cat ../../.claude-plugin/plugin.json 2>/dev/null; } \
   | grep -m1 '"version"' | grep -oE '[0-9]+' | head -1
 ```
 
