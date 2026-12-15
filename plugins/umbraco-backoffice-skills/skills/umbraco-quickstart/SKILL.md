@@ -50,7 +50,13 @@ unattended runs (CI, scheduled smoke tests) use the skill:
 
 - Never ask questions. Use the given names; if a name is missing, derive one from `--build`
   (e.g. `SmokeSite` / `SmokeExtension`). Treat the `--build` text as the user's answer to
-  "What would you like to build?" and as the approved requirements.
+  "What would you like to build?" and as the approved requirements. When a sub-skill's
+  workflow says "Ask questions", answer them from the `--build` text instead of asking.
+  When a sub-skill says to fetch the latest docs and you can't or it would only slow the run,
+  checking the APIs against the installed `@umbraco-cms/backoffice` typings in
+  `Client/node_modules` is an acceptable substitute. Note it in the report.
+- If a reviewer fix would break the `--build` requirements (for example, exact label text),
+  don't apply it. List it in the report as deliberately not fixed, with the reason.
 - On a version-guard mismatch, stop and report it as a failure instead of asking to continue.
 - Do the planning in step 5, but write it to `PLAN.md` in the working directory instead of
   entering plan mode, and do not wait for approval — continue straight to the build.
@@ -81,6 +87,8 @@ find . -name "umbraco-package.json" 2>/dev/null | head -10
 **If no Umbraco instance:**
 - Use the provided name (first argument) or prompt for one
 - Create with `/package-script-writer [ProjectName]`
+- Then run `umbraco-version-guard` again: the check in step 2 found no site to compare, so
+  this is the first real check of the site you just created
 
 **If no extension:**
 - Use the provided name (second argument) or prompt for one
@@ -164,7 +172,7 @@ When the user describes what they want:
 
 ### Step 2: Code Review
 - [ ] Spawn `umbraco-extension-reviewer` agent
-- [ ] Fix all Critical/High severity issues
+- [ ] Fix all Critical/High/Medium severity issues
 
 ### Step 3: Rebuild (if fixes were made)
 - [ ] Run `npm run build` again
@@ -189,7 +197,9 @@ If browser automation IS available:
 - [ ] Navigate to backoffice login (`<url from "Now listening on">/umbraco`; the port is assigned per site, so never assume one)
 - [ ] Login with credentials
 - [ ] Navigate to extension location
-- [ ] Verify: no console errors, UI renders, interactions work
+- [ ] Verify: no console errors, UI renders, interactions work (for notifications, see
+      "Notifications" in the `umbraco-backoffice` skill's POST-BUILD-VALIDATION.md: toasts close
+      quickly and their text is in nested shadow DOM)
 - [ ] Take screenshot of working extension
 
 If NO browser automation available, output manual testing steps for user.
