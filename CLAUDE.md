@@ -80,7 +80,10 @@ with Playwright MCP for its browser step. Pass/fail comes from `smoke/quickstart
 check run afterwards against the agent's site — not from the agent's report. The agent's task
 and acceptance criteria are in `smoke/quickstart/prompt.md`; keep it and `quickstart.spec.ts`
 in sync. Costs API tokens (`ANTHROPIC_API_KEY` secret, `--max-budget-usd` cap); scheduled
-failures open/update a "Weekly quickstart smoke failed" issue. `smoke/` sits outside
+failures open/update a "Weekly quickstart smoke failed (<branch>)" issue. Like validate-full,
+main's weekly run starts the same workflow on every `vN/main` line (`older-lines` job); start
+all lines by hand with `gh workflow run quickstart-smoke.yml -f all_lines=true`. Keep the
+workflow and `smoke/` identical on every line. `smoke/` sits outside
 `examples/`, so the test-runner's discovery and coverage guard ignore it.
 
 To debug the check locally against any running site: `cd smoke/quickstart && npm install &&
