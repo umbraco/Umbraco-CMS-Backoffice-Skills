@@ -2,7 +2,7 @@
 name: umbraco-quickstart
 description: Quick setup for Umbraco extension development - creates instance, extension, and registers it
 version: 1.1.0
-argument-hint: "[UmbracoProjectName] [ExtensionName] [--email admin@example.com] [--password Admin123456]"
+argument-hint: "[UmbracoProjectName] [ExtensionName] [--email admin@example.com] [--password Admin123456] [--build \"what to build\"]"
 allowed-tools: Bash, Read, Write, Edit, Glob, Grep
 user_invocable: true
 ---
@@ -25,6 +25,9 @@ Sets up everything needed for Umbraco extension development in one command.
 
 # No arguments (will detect existing or prompt for names)
 /umbraco-quickstart
+
+# Non-interactive: say what to build up front (no questions, no plan approval)
+/umbraco-quickstart MyUmbracoSite MyExtension --build "A dashboard in Content that greets the current user"
 ```
 
 ## Workflow
@@ -35,10 +38,39 @@ Sets up everything needed for Umbraco extension development in one command.
 - **Second argument**: Extension name (e.g., "MyExtension")
 - **`--email`** (optional): Admin email (default: `admin@test.com`)
 - **`--password`** (optional): Admin password (default: `SecurePass1234`)
+- **`--build`** (optional): Description of the extension to build. Turns on **non-interactive
+  mode** (see below).
 
 If arguments not provided, check what exists and prompt for missing names.
 
+### Non-interactive mode (`--build`)
+
+When `--build` is given, run the whole workflow without stopping for input — this is how
+unattended runs (CI, scheduled smoke tests) use the skill:
+
+- Never ask questions. Use the given names; if a name is missing, derive one from `--build`
+  (e.g. `SmokeSite` / `SmokeExtension`). Treat the `--build` text as the user's answer to
+  "What would you like to build?" and as the approved requirements. When a sub-skill's
+  workflow says "Ask questions", answer them from the `--build` text instead of asking.
+  When a sub-skill says to fetch the latest docs and you can't or it would only slow the run,
+  checking the APIs against the installed `@umbraco-cms/backoffice` typings in
+  `Client/node_modules` is an acceptable substitute. Note it in the report.
+- If a reviewer fix would break the `--build` requirements (for example, exact label text),
+  don't apply it. List it in the report as deliberately not fixed, with the reason.
+- On a version-guard mismatch, stop and report it as a failure instead of asking to continue.
+- Do the planning in step 5, but write it to `PLAN.md` in the working directory instead of
+  entering plan mode, and do not wait for approval — continue straight to the build.
+- Run every Post-Build Validation step. If no browser automation is available, say so in the
+  final report rather than printing manual steps as if they had passed.
+- Stop any Umbraco instance you started before finishing.
+- End with a short report: what was built (files), build result, reviewer findings, browser
+  validation result, and every problem hit along the way (including workarounds applied).
+
 ### 2. Check what exists
+
+**Version guard (run first):** Before building anything, invoke `umbraco-version-guard`
+to confirm the site's Umbraco major matches the major these skills target. On a mismatch,
+stop and point the user at the matching skill line — do not generate code.
 
 **Check for Umbraco instance:**
 ```bash
@@ -55,6 +87,8 @@ find . -name "umbraco-package.json" 2>/dev/null | head -10
 **If no Umbraco instance:**
 - Use the provided name (first argument) or prompt for one
 - Create with `/package-script-writer [ProjectName]`
+- Then run `umbraco-version-guard` again: the check in step 2 found no site to compare, so
+  this is the first real check of the site you just created
 
 **If no extension:**
 - Use the provided name (second argument) or prompt for one
@@ -92,7 +126,8 @@ Check extended workspace (including `/add-dir` directories) and warn if missing:
 
 ### 5. MANDATORY: Enter Plan Mode
 
-**Do NOT proceed to building until this step is complete.**
+**Do NOT proceed to building until this step is complete.** (In non-interactive mode, write
+the plan to `PLAN.md` and continue without approval — see "Non-interactive mode" above.)
 
 1. Tell the user setup is complete and show the login credentials
 2. Read `PRE-BUILD-PLANNING.md` from the `umbraco-backoffice` skill
@@ -137,25 +172,29 @@ When the user describes what they want:
 
 ### Step 2: Code Review
 - [ ] Spawn `umbraco-extension-reviewer` agent
-- [ ] Fix all Critical/High severity issues
+- [ ] Fix all Critical/High/Medium severity issues
 
 ### Step 3: Rebuild (if fixes were made)
 - [ ] Run `npm run build` again
 - [ ] Verify build still succeeds
 
 ### Step 4: Restart Umbraco
-- [ ] Stop the running Umbraco instance
-- [ ] Run `dotnet run` to restart
-- [ ] Wait for startup to complete
+- [ ] Stop the running Umbraco instance by its PID (the background task, or the PID listening
+      on its port: `lsof -ti tcp:<port>` / `ss -ltnp`). Don't use `pkill -f <SiteName>`: the
+      pattern also matches your own shell and agent command lines.
+- [ ] Run `dotnet run` in the background, writing output to a log file
+- [ ] Wait for `Application started` in the log and note the URL from `Now listening on: …`
 
 ### Step 5: Browser Validation
 Check if browser automation is available (any of: `dev-browser` skill, Playwright MCP, Claude computer use).
 
 If browser automation IS available:
-- [ ] Navigate to backoffice login (http://localhost:5000/umbraco)
+- [ ] Navigate to backoffice login (`<url from "Now listening on">/umbraco`; the port is assigned per site, so never assume one)
 - [ ] Login with credentials
 - [ ] Navigate to extension location
-- [ ] Verify: no console errors, UI renders, interactions work
+- [ ] Verify: no console errors, UI renders, interactions work (for notifications, see
+      "Notifications" in the `umbraco-backoffice` skill's POST-BUILD-VALIDATION.md: toasts close
+      quickly and their text is in nested shadow DOM)
 - [ ] Take screenshot of working extension
 
 If NO browser automation available, output manual testing steps for user.

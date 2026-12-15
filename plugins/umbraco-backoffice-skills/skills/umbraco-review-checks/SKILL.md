@@ -72,6 +72,14 @@ Read the relevant category file(s) based on extension type:
 
 ## Source References
 
+### Confirm the source matches the target major first
+
+Local source checkouts are often on a different branch than the site. Before using one,
+read its `package.json` version (e.g. `Umbraco-CMS/src/Umbraco.Web.UI.Client/package.json`)
+and confirm the major matches the site (see `umbraco-version-guard`). If it doesn't, or no
+checkout exists, verify APIs against the extension's own installed typings in
+`Client/node_modules/@umbraco-cms/backoffice/` instead — those always match the site.
+
 ### UUI Library
 
 For UI pattern checks, refer to the UUI (Umbraco UI) library for component best practices.
