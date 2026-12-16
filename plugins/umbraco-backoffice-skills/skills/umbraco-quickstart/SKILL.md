@@ -183,7 +183,7 @@ When the user describes what they want:
       on its port: `lsof -ti tcp:<port>` / `ss -ltnp`). Don't use `pkill -f <SiteName>`: the
       pattern also matches your own shell and agent command lines.
 - [ ] Run `dotnet run` in the background, writing output to a log file
-- [ ] Wait for `Application started` in the log and note the URL from `Now listening on: …`
+- [ ] Wait for `Application started` in the log and note the HTTPS URL from `Now listening on: …` (login over the HTTP one fails)
 
 ### Step 5: Browser Validation
 Check if browser automation is available (any of: `dev-browser` skill, Playwright MCP, Claude computer use).
@@ -194,7 +194,7 @@ find/read_page tools and raw screenshots are unreliable; that skill provides the
 shadow-DOM-piercing helpers and navigation playbook needed to validate it.
 
 If browser automation IS available:
-- [ ] Navigate to backoffice login (`<url from "Now listening on">/umbraco`; the port is assigned per site, so never assume one)
+- [ ] Navigate to backoffice login (`<HTTPS URL from "Now listening on">/umbraco`; the port is assigned per site, so never assume one)
 - [ ] Login with credentials
 - [ ] Navigate to extension location
 - [ ] Verify: no console errors, UI renders, interactions work (for notifications, see
