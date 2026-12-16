@@ -7,6 +7,10 @@ name: Quickstart smoke (agent)
 # own report. Unlike validate-full.yml this costs API tokens, hence weekly, with a budget cap.
 #
 # Needs the ANTHROPIC_API_KEY repository secret.
+#
+# Every skill line runs it: GitHub only fires `schedule` on the default branch, so main's
+# weekly run starts this workflow on each vN/main line too (the `older-lines` job), as
+# validate-full.yml does. Keep this file identical on every line.
 
 on:
   schedule:
@@ -21,6 +25,14 @@ on:
         description: 'Hard spend cap for the agent run, in USD'
         required: false
         default: '5'
+      all_lines:
+        description: 'Also start this workflow on every vN/main line'
+        type: boolean
+        default: false
+      report_failure:
+        description: 'Open/update the failure issue if this run fails (set by the scheduled run)'
+        type: boolean
+        default: false
 
 concurrency:
   group: quickstart-smoke-${{ github.ref }}
@@ -30,6 +42,34 @@ permissions:
   contents: read
 
 jobs:
+  older-lines:
+    name: Start older lines (vN/main)
+    if: github.event_name == 'schedule' || inputs.all_lines
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Dispatch quickstart-smoke on each vN/main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          # Scheduled runs report failures as issues; manual all-lines runs don't.
+          REPORT: ${{ github.event_name == 'schedule' }}
+          BUDGET: ${{ inputs.max_budget_usd || '5' }}
+          MODEL: ${{ inputs.model }}
+        run: |
+          branches=$(gh api "repos/$REPO/branches" --paginate --jq '.[].name | select(test("^v[0-9]+/main$"))')
+          if [ -z "$branches" ]; then echo "no vN/main branches"; exit 0; fi
+          for b in $branches; do
+            if ! gh api "repos/$REPO/contents/.github/workflows/quickstart-smoke.yml?ref=$b" --silent 2>/dev/null; then
+              echo "::warning::$b has no quickstart-smoke.yml yet; skipped"; continue
+            fi
+            echo "starting quickstart-smoke on $b"
+            gh workflow run quickstart-smoke.yml --repo "$REPO" --ref "$b" \
+              -f max_budget_usd="$BUDGET" -f model="$MODEL" -f report_failure="$REPORT"
+          done
+
   smoke:
     name: Agent runs umbraco-quickstart
     runs-on: ubuntu-latest
@@ -173,7 +213,7 @@ jobs:
   report:
     name: Report failure
     needs: smoke
-    if: failure() && github.event_name == 'schedule'
+    if: failure() && (github.event_name == 'schedule' || inputs.report_failure)
     runs-on: ubuntu-latest
     permissions:
       issues: write
@@ -182,10 +222,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          title="Weekly quickstart smoke failed"
-          body="The agent-driven quickstart smoke test failed: $RUN_URL
+          title="Weekly quickstart smoke failed ($BRANCH)"
+          body="The agent-driven quickstart smoke test failed on \`$BRANCH\`: $RUN_URL
 
           Download the \`quickstart-smoke\` artifact for the agent transcript, its report.md, the site log and the Playwright report."
           num=$(gh issue list --repo "$REPO" --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
