@@ -70,6 +70,26 @@ Notes:
 - The analyzer is a **heuristic checker** with hardcoded `KNOWN_BACKOFFICE_MODULES` / `KNOWN_EXTENSION_TYPES` / `DEPRECATED_PATTERNS` in `analyze-code.ts` — update these lists when the backoffice API changes (it does not type-check against the real client).
 - The validator's 3 `missing-skill` warnings for `umbraco-extension-reviewer` are **false positives** — it's an agent (`plugins/umbraco-backoffice-skills/agents/`), not a skill.
 
+## Weekly quickstart smoke (agent)
+
+`.github/workflows/quickstart-smoke.yml` (Mondays, plus manual dispatch) tests the **skills
+themselves** rather than the committed examples: a Claude Code agent loads the plugins from the
+checkout (`--plugin-dir plugins`, made read-only), runs `umbraco-quickstart` non-interactively
+(`--build`) in an empty directory, and builds a fixed dashboard on a brand-new Umbraco site
+with Playwright MCP for its browser step. Pass/fail comes from `smoke/quickstart/` — a Playwright
+check run afterwards against the agent's site — not from the agent's report. The agent's task
+and acceptance criteria are in `smoke/quickstart/prompt.md`; keep it and `quickstart.spec.ts`
+in sync. Costs API tokens (`ANTHROPIC_API_KEY` secret, `--max-budget-usd` cap); scheduled
+failures open/update a "Weekly quickstart smoke failed (<branch>)" issue. Like validate-full,
+main's weekly run starts the same workflow on every `vN/main` line (`older-lines` job); start
+all lines by hand with `gh workflow run quickstart-smoke.yml -f all_lines=true`. Keep the
+workflow and `smoke/` identical on every line. `smoke/` sits outside
+`examples/`, so the test-runner's discovery and coverage guard ignore it.
+
+To debug the check locally against any running site: `cd smoke/quickstart && npm install &&
+SMOKE_URL=https://localhost:<port> npx playwright test` (the `SMOKE_*` env vars override the
+expected labels).
+
 ## Testing model
 
 Example test suites (under each example's `Client/tests/` or the testing-skill `examples/`):

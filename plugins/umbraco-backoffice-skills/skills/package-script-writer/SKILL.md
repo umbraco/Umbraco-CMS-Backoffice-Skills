@@ -32,8 +32,16 @@ Generate and run Umbraco CMS installation scripts using the `psw` CLI tool.
 
 ```bash
 export PATH="$PATH:$HOME/.dotnet/tools"
-psw -d -n ProjectName -s ProjectName -u --database-type SQLite --admin-email admin@test.com --admin-password SecurePass1234 --auto-run
+# Newest stable Umbraco 17.x template and Clean 7.x starter kit (Clean 7 is the Umbraco 17 build)
+TPL=$(curl -s https://api.nuget.org/v3-flatcontainer/umbraco.templates/index.json | grep -oE '"17\.[0-9]+\.[0-9]+"' | tr -d '"' | tail -1)
+CLEAN=$(curl -s https://api.nuget.org/v3-flatcontainer/clean/index.json | grep -oE '"7\.[0-9]+\.[0-9]+"' | tr -d '"' | tail -1)
+psw -d -n ProjectName -s ProjectName -u --database-type SQLite --admin-email admin@test.com --admin-password SecurePass1234 -t "Umbraco.Templates|$TPL" -k "clean|$CLEAN" --auto-run
 ```
+
+**Always pin `-t` and `-k` to Umbraco 17**, the major these skills target. Without `-t`, psw
+installs the newest `Umbraco.Templates`, which is a later major, and `umbraco-version-guard` then
+rejects the site. `-d` also adds the Clean starter kit; unpinned it resolves to a build for a
+later major and the restore fails with `NU1107`. Keep both flags in every psw command below.
 
 Run this with `run_in_background: true` since Umbraco is a long-running web server.
 
@@ -48,16 +56,20 @@ Run this with `run_in_background: true` since Umbraco is a long-running web serv
 ## With Packages
 
 ```bash
-psw -d -n ProjectName -s ProjectName -u --database-type SQLite --admin-email admin@test.com --admin-password "SecurePass1234" -p "uSync,Umbraco.Forms" --auto-run
+psw -d -n ProjectName -s ProjectName -u --database-type SQLite --admin-email admin@test.com --admin-password "SecurePass1234" -p "uSync,Umbraco.Forms" -t "Umbraco.Templates|$TPL" -k "clean|$CLEAN" --auto-run
 ```
 
 With specific versions:
 ```bash
-psw -d -n ProjectName -s ProjectName -u --database-type SQLite --admin-email admin@test.com --admin-password "SecurePass1234" -p "uSync|17.0.0,Umbraco.Forms|17.0.1" --auto-run
+psw -d -n ProjectName -s ProjectName -u --database-type SQLite --admin-email admin@test.com --admin-password "SecurePass1234" -p "uSync|17.0.0,Umbraco.Forms|17.0.1" -t "Umbraco.Templates|$TPL" -k "clean|$CLEAN" --auto-run
 ```
 
 ## IMPORTANT
 Do not use characters that are escapable in passwords or usernames
+
+**Global side effect:** the generated script runs `dotnet new install Umbraco.Templates --force`,
+which replaces the machine-wide `Umbraco.Templates` with the pinned 17.x version. Tell the user
+before running it if they rely on a different template version (for example for another major).
 
 ## Key Options
 
@@ -77,19 +89,19 @@ Do not use characters that are escapable in passwords or usernames
 
 ## Waiting for Umbraco to Start
 
-After running the command in background, poll for readiness:
+Run the command in the background with its output going to a log file, then wait for the log
+to say the site is up. The port is assigned per site, so read it from the log rather than
+assuming one:
 
 ```bash
-# Check the output for the port number (e.g., "Now listening on: https://localhost:44356")
-# Then poll until ready:
-for i in {1..30}; do
-  if nc -z localhost 44356 2>/dev/null; then
-    echo "Umbraco is ready!"
-    break
-  fi
-  sleep 2
-done
+# psw.log is the file the background command writes to
+timeout 300 bash -c 'until grep -q "Application started" psw.log; do sleep 3; done'
+sed -n 's/.*Now listening on: //p' psw.log | head -1   # e.g. https://localhost:44356
 ```
+
+During the first start, the log may show `SQLite Error 14: unable to open database file`
+warnings before the unattended install creates the database. They are harmless if the site
+then starts.
 
 ## Other Commands
 

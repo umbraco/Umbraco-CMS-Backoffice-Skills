@@ -100,6 +100,13 @@ Open the backoffice and navigate to where your extension should appear.
 | **Interactions work** | Buttons, inputs, navigation function |
 | **Data flows** | API calls succeed, data displays |
 | **Context available** | No "context not found" errors |
+| **Notifications** | Read the toast straight after the action that raises it (see below) |
+
+Notifications from `peek()` close after a few seconds, and their text sits inside nested
+shadow DOM. Check for the toast immediately after the click, by its text. Playwright
+locators pierce open shadow DOM, so `page.getByText('Saved').first()` works; `.first()` is
+needed because the text also appears in an aria-live region. A `textContent` read on the
+outer `uui-toast-notification` can come back empty.
 
 ### 4. Browser DevTools Checks
 
