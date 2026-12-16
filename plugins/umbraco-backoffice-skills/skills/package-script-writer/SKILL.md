@@ -88,8 +88,11 @@ assuming one:
 ```bash
 # psw.log is the file the background command writes to
 timeout 300 bash -c 'until grep -q "Application started" psw.log; do sleep 3; done'
-sed -n 's/.*Now listening on: //p' psw.log | head -1   # e.g. https://localhost:44356
+sed -n 's/.*Now listening on: \(https:.*\)/\1/p' psw.log | head -1   # e.g. https://localhost:44356
 ```
+
+The site listens on an HTTPS and an HTTP URL. Use the HTTPS one: backoffice login over HTTP
+fails with `ID2083: This server only accepts HTTPS requests`.
 
 During the first start, the log may show `SQLite Error 14: unable to open database file`
 warnings before the unattended install creates the database. They are harmless if the site
