@@ -1,6 +1,7 @@
 #!/usr/bin/env npx tsx
 
 import { readFileSync, existsSync, writeFileSync } from 'fs';
+import { execFileSync } from 'child_process';
 import { glob } from 'glob';
 import { dirname, resolve, join, basename } from 'path';
 import { fileURLToPath } from 'url';
@@ -14,7 +15,7 @@ const PROJECT_ROOT = resolve(__dirname, '../../../../');
 // Types
 interface Issue {
   line: number;
-  type: 'broken-url' | 'missing-skill' | 'invalid-path' | 'missing-file' | 'redirect' | 'unversioned-docs-url';
+  type: 'broken-url' | 'missing-skill' | 'invalid-path' | 'missing-file' | 'redirect' | 'unversioned-docs-url' | 'local-user-path';
   value: string;
   status: number | null;
   message: string;
@@ -414,6 +415,40 @@ async function validateSkill(
   return { skillPath, skillName, issues };
 }
 
+// Machine-specific absolute paths (e.g. /Users/<name>/..., /home/<name>/..., C:\Users\<name>\...)
+// leak a contributor's home directory into shipped skills and don't exist on anyone else's
+// machine. Scans every git-tracked text file under plugins/, not just SKILL.md.
+const LOCAL_USER_PATH = /(?:\/Users\/|\/home\/|[A-Za-z]:\\Users\\)[A-Za-z0-9._-]+[\/\\]/;
+const LOCAL_PATH_SKIP = /(^|\/)(wwwroot|obj|bin|node_modules)\/|package-lock\.json$|\.(png|jpe?g|gif|ico|woff2?|ttf|map)$/;
+
+function findLocalUserPaths(basePath: string): SkillValidation[] {
+  let files: string[] = [];
+  try {
+    files = execFileSync('git', ['ls-files', 'plugins'], { cwd: basePath, encoding: 'utf-8' })
+      .split('\n').filter(f => f && !LOCAL_PATH_SKIP.test(f));
+  } catch {
+    console.error('git ls-files failed; skipping local-user-path check');
+    return [];
+  }
+  const results: SkillValidation[] = [];
+  for (const file of files) {
+    let content: string;
+    try { content = readFileSync(join(basePath, file), 'utf-8'); } catch { continue; }
+    const issues: Issue[] = [];
+    content.split('\n').forEach((text, i) => {
+      const m = text.match(LOCAL_USER_PATH);
+      if (m) {
+        issues.push({
+          line: i + 1, type: 'local-user-path', value: m[0], status: null,
+          message: 'Machine-specific absolute path; use a relative path, an env var, or "added with /add-dir"',
+        });
+      }
+    });
+    if (issues.length) results.push({ skillPath: join(basePath, file), skillName: file, issues });
+  }
+  return results;
+}
+
 // Main validation function
 async function validate(): Promise<ValidationReport> {
   const basePath = PROJECT_ROOT;
@@ -450,6 +485,10 @@ async function validate(): Promise<ValidationReport> {
       skills.push(result);
     }
   }
+
+  const localPathResults = findLocalUserPaths(basePath);
+  if (localPathResults.length) console.error(`Local user paths found in ${localPathResults.length} file(s)`);
+  skills.push(...localPathResults);
 
   const report: ValidationReport = {
     timestamp: new Date().toISOString(),

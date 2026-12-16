@@ -55,33 +55,41 @@ If you need to explain these foundational concepts when implementing dashboards,
 
 ## Minimal Examples
 
-### Manifest (umbraco-package.json)
-```json
-{
-  "type": "dashboard",
-  "alias": "my.dashboard",
-  "name": "My Dashboard",
-  "element": "/App_Plugins/MyDashboard/dashboard.js",
-  "meta": {
-    "label": "My Dashboard",
-    "pathname": "my-dashboard"
+These match the TypeScript/Vite project that `umbraco-extension-template` creates: the
+manifest lives in `Client/src/`, the element is lazy-loaded, and the manifest array is
+added to `Client/src/bundle.manifests.ts`.
+
+### Manifest (`Client/src/dashboards/manifest.ts`)
+```typescript
+export const manifests: Array<UmbExtensionManifest> = [
+  {
+    type: 'dashboard',
+    alias: 'My.Dashboard',
+    name: 'My Dashboard',
+    element: () => import('./my-dashboard.element.js'),
+    weight: 100,
+    meta: {
+      label: 'My Dashboard',
+      pathname: 'my-dashboard',
+    },
+    conditions: [
+      {
+        alias: 'Umb.Condition.SectionAlias',
+        match: 'Umb.Section.Content',
+      },
+    ],
   },
-  "conditions": [
-    {
-      "alias": "Umb.Condition.SectionAlias",
-      "match": "Umb.Section.Content"
-    }
-  ]
-}
+];
 ```
 
-### Implementation (dashboard.js)
-```javascript
-import { LitElement, html, css } from '@umbraco-cms/backoffice/external/lit';
-import { UmbElementMixin } from '@umbraco-cms/backoffice/element-api';
+### Element (`Client/src/dashboards/my-dashboard.element.ts`)
+```typescript
+import { css, customElement, html } from '@umbraco-cms/backoffice/external/lit';
+import { UmbLitElement } from '@umbraco-cms/backoffice/lit-element';
 
-export default class MyDashboardElement extends UmbElementMixin(LitElement) {
-  render() {
+@customElement('my-dashboard')
+export class MyDashboardElement extends UmbLitElement {
+  override render() {
     return html`
       <uui-box headline="My Dashboard">
         <p>Dashboard content goes here</p>
@@ -89,15 +97,31 @@ export default class MyDashboardElement extends UmbElementMixin(LitElement) {
     `;
   }
 
-  static styles = css`
+  static override styles = css`
     :host {
       display: block;
-      padding: var(--uui-size-space-4);
+      padding: var(--uui-size-layout-1);
     }
   `;
 }
 
-customElements.define('my-dashboard', MyDashboardElement);
+export default MyDashboardElement;
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'my-dashboard': MyDashboardElement;
+  }
+}
+```
+
+### Register it (`Client/src/bundle.manifests.ts`)
+```typescript
+import { manifests as dashboards } from './dashboards/manifest.js';
+
+export const manifests: Array<UmbExtensionManifest> = [
+  // ...the manifests already listed here
+  ...dashboards,
+];
 ```
 
 That's it! Always fetch fresh docs, keep examples minimal, generate complete working code.

@@ -74,8 +74,8 @@ Extensions should follow patterns established in Umbraco source code.
 
 | Extension Type | Reference Pattern |
 |----------------|-------------------|
-| Dashboard | `src/packages/*/dashboards/` |
-| Property Editor | `src/packages/*/property-editors/` |
+| Dashboard | `src/packages/*/dashboard/` (e.g. `core/dashboard/`, `dictionary/dashboard/`) |
+| Property Editor | `src/packages/property-editors/`, `src/packages/*/property-editors/` |
 | Workspace | `src/packages/*/workspace/` |
 | Collection | `src/packages/*/collection/` |
 | Tree | `src/packages/*/tree/` |
