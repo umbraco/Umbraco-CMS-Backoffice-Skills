@@ -58,15 +58,7 @@ Extension Built
 │  - Auto-fix High/Medium issues        │
 └───────────────────────────────────────┘
         ↓
-┌───────────────────────────────────────┐
-│  AGENT: skill-quality-reviewer        │
-│  - Fix outdated imports/types         │
-│  - Apply documentation-based fixes    │
-└───────────────────────────────────────┘
-        ↓
 Browser Testing
-        ↓
-Run validate-skills
 ```
 
 ## Agent Summary
@@ -74,7 +66,6 @@ Run validate-skills
 | Agent | Purpose | Trigger Point |
 |-------|---------|---------------|
 | `umbraco-extension-reviewer` | QA review for best practices | After any umbraco-* skill generates code |
-| `skill-quality-reviewer` | Fix code patterns, imports, types | After extension build/load, before validation |
 
 ## Browser Testing Workflow
 
@@ -108,7 +99,9 @@ Open the backoffice and navigate to where your extension should appear.
 | **Interactions work** | Buttons, inputs, navigation function |
 | **Data flows** | API calls succeed, data displays |
 | **Context available** | No "context not found" errors |
-| **Notifications** | Read the toast straight after the action that raises it (see below) |
+| **Notifications** | Read the toast straight after the action that raises it (see [Notifications](#notifications)) |
+
+#### Notifications
 
 Notifications from `peek()` close after a few seconds, and their text sits inside nested
 shadow DOM. Check for the toast immediately after the click, by its text. Playwright
@@ -162,8 +155,6 @@ Open DevTools (F12) and verify:
 4. Fix issues ──► Auto-fix High/Medium severity
         ↓
 5. Browser test ──► Verify extension works
-        ↓
-6. Validate ──► Run validate-skills
 ```
 
 > **TIP**: The `umbraco-extension-reviewer` agent should run automatically after any umbraco-* skill generates code. This ensures extensions follow Umbraco's architecture and best practices.
